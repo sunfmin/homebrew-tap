@@ -1,19 +1,12 @@
 class Wxread < Formula
   desc "Agent CLI that reads WeChat for Mac 4.x directly"
   homepage "https://github.com/sunfmin/wxread"
-  version "0.1.8"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/wxread-v0.1.9/wxread-0.1.9-macos-universal.tar.gz"
+  sha256 "f90beea7cd426179662db803a7391e0a8792a67528988ff5883b28d3c0f51ffc"
+  version "0.1.9"
   license "Apache-2.0"
 
   depends_on :macos
-
-  on_arm do
-    url "https://github.com/sunfmin/wxread/releases/download/v0.1.8/wxread-0.1.8-macos-arm64.tar.gz"
-    sha256 "de6dfa03132d06e94112e7d76241d82c41cc010d90424690b42fb56c289aaa60"
-  end
-  on_intel do
-    url "https://github.com/sunfmin/wxread/releases/download/v0.1.8/wxread-0.1.8-macos-x86_64.tar.gz"
-    sha256 "8bbfca3f7fd2913f9165c86870234a1726c7653df1ffc0a55fb590a81b486283"
-  end
 
   def install
     bin.install "wxread"
