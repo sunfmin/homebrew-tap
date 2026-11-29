@@ -1,9 +1,9 @@
 class Stablehand < Formula
   desc "One home for agent engine accounts: their logins and usage windows"
   homepage "https://github.com/sunfmin/stablehand"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/stablehand-v0.1.31/stablehand-0.1.31-macos-universal.tar.gz"
-  sha256 "e74965183f2ea3fb08e1ffed5d7cf6d8ad2494f250a217e7a73c8f18f70b9882"
-  version "0.1.31"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/stablehand-v0.1.32/stablehand-0.1.32-macos-universal.tar.gz"
+  sha256 "4234ea3db5f91baf766c8a881d77a38207646a3729f6d42d1715684324ea8b67"
+  version "0.1.32"
 
   depends_on :macos
 
