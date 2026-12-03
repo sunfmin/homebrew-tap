@@ -1,9 +1,9 @@
 class Sesame < Formula
   desc "Sign in to SaaS APIs from the terminal via OAuth and call their REST APIs"
   homepage "https://github.com/sunfmin/sesame"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/sesame-v0.1.60/sesame-0.1.60-macos-universal.tar.gz"
-  sha256 "dabd6392d54016f7b6a8bc614db67eeb84cbbdc6a382aa72cac60c3fabeb3b15"
-  version "0.1.60"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/sesame-v0.1.61/sesame-0.1.61-macos-universal.tar.gz"
+  sha256 "4334ef558e9760d655450bd52bdb6281fe9e37bb0ac978be4ad21a8926481256"
+  version "0.1.61"
 
   depends_on :macos
 
