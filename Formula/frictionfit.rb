@@ -1,20 +1,20 @@
 class Frictionfit < Formula
   desc "The frictionfit binary: parses a command into a Request, carries it to handle, prints its Answer"
   homepage "https://github.com/sunfmin/frictionfit"
-  version "0.1.5"
+  version "0.1.6"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.5/frictionfit-0.1.5-macos-universal.tar.gz"
-    sha256 "d332884809accbdddb1ffdafbb83e97f723eed4cb18437853403a249467ead61"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.6/frictionfit-0.1.6-macos-universal.tar.gz"
+    sha256 "d5a0c2c9c938c51645d22b2be807a6d8318bb90fbbbb6884642daab7974d66b3"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.5/frictionfit-0.1.5-linux-arm64.tar.gz"
-      sha256 "94a5b5bb2ac96ae8db3f9ba39030a6a45f70c7ba1cf5137c90a58f0072162bc6"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.6/frictionfit-0.1.6-linux-arm64.tar.gz"
+      sha256 "8f6df981079ea91c5fe558c9b9ece858b9f1fe508aad6ecf9f144d415d5eb58f"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.5/frictionfit-0.1.5-linux-x86_64.tar.gz"
-      sha256 "4a54de70ab68efa6a8c304c5534b4e0e443c961193aea50d9de4bb43d2e79cdc"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.6/frictionfit-0.1.6-linux-x86_64.tar.gz"
+      sha256 "e335e966f084660963a7775f412805560114d47c70c15b419fe16ee761170851"
     end
   end
 
