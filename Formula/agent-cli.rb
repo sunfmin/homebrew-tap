@@ -1,20 +1,20 @@
 class AgentCli < Formula
   desc "How every command-line tool is built here, as a tool whose help is the manual"
   homepage "https://github.com/sunfmin/agent-cli"
-  version "0.1.27"
+  version "0.1.28"
   license "MIT"
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-cli-v0.1.27/agent-cli-0.1.27-macos-universal.tar.gz"
-    sha256 "a32f953fdb1e0c9f6edc94d07b649fa5b84efd40a969239236b97a9bb219df59"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-cli-v0.1.28/agent-cli-0.1.28-macos-universal.tar.gz"
+    sha256 "ccbf32a26b71066d5a244f14dafceec53e2933462bde86f17fd95a6bdea5c6c3"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-cli-v0.1.27/agent-cli-0.1.27-linux-arm64.tar.gz"
-      sha256 "965e894db64bea72b9c21c6f8591c529b079ad52d20e0b038696a360294009e3"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-cli-v0.1.28/agent-cli-0.1.28-linux-arm64.tar.gz"
+      sha256 "f5d3c7721e32713a3aa81f2518b68e10a4771d1db59a35f42550a6f87ba3abbc"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-cli-v0.1.27/agent-cli-0.1.27-linux-x86_64.tar.gz"
-      sha256 "8072ab380db935e1a0d3c96b46435e04d5a83e3948d1578b9d356b7b0aeb9b43"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-cli-v0.1.28/agent-cli-0.1.28-linux-x86_64.tar.gz"
+      sha256 "ad40bbe9ce4f7b4279b6a0d63ab8a67a303bee4fefafdd14f955ed17841385cd"
     end
   end
 
