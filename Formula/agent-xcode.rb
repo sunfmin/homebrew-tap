@@ -1,20 +1,20 @@
 class AgentXcode < Formula
   desc "The agent-xcode binary: parses a command into a Request, carries it to handle, prints its Answer"
   homepage "https://github.com/sunfmin/agent-xcode"
-  version "0.1.20"
+  version "0.1.21"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.20/agent-xcode-0.1.20-macos-universal.tar.gz"
-    sha256 "6fc76d0c5611e91446fa0805a544ac09d8eab530e79ab04d0f60bba105036502"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.21/agent-xcode-0.1.21-macos-universal.tar.gz"
+    sha256 "2604fd4bf93c996b5e8ec144e41d3263a17842f01e6d9f7708a69106e83d3e07"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.20/agent-xcode-0.1.20-linux-arm64.tar.gz"
-      sha256 "65640bbdfb31ea4ab983c636804d8b48920b9db022322ae8766fe9434b6d204b"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.21/agent-xcode-0.1.21-linux-arm64.tar.gz"
+      sha256 "9861dac22c03f58c5e22c76e84515cc3848dc0ac442b5137e971c8d2b44f39c6"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.20/agent-xcode-0.1.20-linux-x86_64.tar.gz"
-      sha256 "5adb9e8cf8e0b1d69b6facfe94d1fb0f8c6c7232d9e610dff86a72fe5b4a9cf1"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.21/agent-xcode-0.1.21-linux-x86_64.tar.gz"
+      sha256 "6919de75f4144526dc7914553aa80fd2077a25b8ee6c60462bc73e311c66d0d8"
     end
   end
 
