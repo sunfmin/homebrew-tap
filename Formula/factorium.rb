@@ -1,9 +1,9 @@
 class Factorium < Formula
   desc "Runs AI coding agents on one machine while nobody watches"
   homepage "https://github.com/sunfmin/factorium"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-v0.1.198/factorium-0.1.198-macos-universal.tar.gz"
-  sha256 "b3f32fa15fe1b6f2ed1c19f2fa1b5242d6d5e9287f9a7186f8c38b9f488e8517"
-  version "0.1.198"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-v0.1.199/factorium-0.1.199-macos-universal.tar.gz"
+  sha256 "80214576f20525c7671e935ebb184a27917ba49e227dbc3d424c8e433c123a06"
+  version "0.1.199"
 
   depends_on :macos
 
