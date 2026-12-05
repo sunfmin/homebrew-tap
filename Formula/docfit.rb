@@ -1,9 +1,9 @@
 class Docfit < Formula
   desc "Keeps a repo's documents each in its one home, within its budget"
   homepage "https://github.com/sunfmin/docfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.48/docfit-0.1.48-macos-universal.tar.gz"
-  sha256 "daac07e329d65c157ce9d3ac9bcd774445aad84da027213adec76f8ad05df610"
-  version "0.1.48"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.49/docfit-0.1.49-macos-universal.tar.gz"
+  sha256 "b247936f592570be66deedcf5b3644a1af3d2ae0cf76977eb22fc9f4e87b66d1"
+  version "0.1.49"
 
   depends_on :macos
 
