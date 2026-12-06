@@ -1,9 +1,9 @@
 class TideCli < Formula
   desc "tide-cli: agent-cli for MoonBit, the rules and the generator of command-line tools read first by an AI agent"
   homepage "https://github.com/sunfmin/tide-cli"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-cli-v0.1.4/tide-cli-0.1.4-macos-arm64.tar.gz"
-  sha256 "8faae09c1601ca87a42e9662a0269b56e1f65b90377ba0fb671711c0a5c5cc4e"
-  version "0.1.4"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-cli-v0.1.5/tide-cli-0.1.5-macos-arm64.tar.gz"
+  sha256 "55c78080e446c3a8a8e1eab705cc5a3dc1c9d3649a3965aeb4ba4991d5c2376c"
+  version "0.1.5"
 
   depends_on arch: :arm64
   depends_on :macos
