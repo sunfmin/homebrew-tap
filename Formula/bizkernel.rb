@@ -1,17 +1,17 @@
 class Bizkernel < Formula
   desc "Business kernel: bk, bk-server and the workers that run on your machine"
   homepage "https://github.com/sunfmin/bizkernel-releases"
-  version "0.6.3"
+  version "0.6.4"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.3/bizkernel-0.6.3-macos-arm64.tar.gz"
-    sha256 "98b61b81b75301354242e068430df56cb80642eec876a0e98eee081f12194ba4"
+    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.4/bizkernel-0.6.4-macos-arm64.tar.gz"
+    sha256 "ce626c2fcb52e7df3375170b717b12a064169b6eed4ffcfd1e19d1ba81677f31"
   end
   on_intel do
-    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.3/bizkernel-0.6.3-macos-x86_64.tar.gz"
-    sha256 "ebfe65eda0b4f9b1374c7c3064ef4d79fe76b121696c5c62ed8f8c001755c01a"
+    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.4/bizkernel-0.6.4-macos-x86_64.tar.gz"
+    sha256 "cde5eceaeb4a3fc8b7bdef5ec1c5d30bb892bd37438f4252d71ad4b7d7227ba1"
   end
 
   def install
@@ -30,12 +30,12 @@ class Bizkernel < Formula
   end
 
   test do
-    assert_equal "bk 0.6.3", shell_output("#{bin}/bk --version").strip
-    assert_equal "bk-server 0.6.3", shell_output("#{bin}/bk-server --version").strip
-    assert_equal "file-intake 0.6.3", shell_output("#{bin}/file-intake --version").strip
-    assert_equal "im-transcribe 0.6.3", shell_output("#{bin}/im-transcribe --version").strip
-    assert_equal "report-render 0.2.2", shell_output("#{bin}/report-render --version").strip
-    assert_equal "voice-transcode 0.2.2", shell_output("#{bin}/voice-transcode --version").strip
-    assert_equal "wechat-intake 0.6.3", shell_output("#{bin}/wechat-intake --version").strip
+    assert_equal "bk 0.6.4", shell_output("#{bin}/bk --version").strip
+    assert_equal "bk-server 0.6.4", shell_output("#{bin}/bk-server --version").strip
+    assert_equal "file-intake 0.6.4", shell_output("#{bin}/file-intake --version").strip
+    assert_equal "im-transcribe 0.6.4", shell_output("#{bin}/im-transcribe --version").strip
+    assert_equal "report-render 0.2.3", shell_output("#{bin}/report-render --version").strip
+    assert_equal "voice-transcode 0.2.3", shell_output("#{bin}/voice-transcode --version").strip
+    assert_equal "wechat-intake 0.6.4", shell_output("#{bin}/wechat-intake --version").strip
   end
 end
