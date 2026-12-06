@@ -5,8 +5,11 @@
 # `packaging/release.sh build <tag> <outdir>`, signs every Mach-O file the
 # build left with the Developer ID identity (hardened runtime, secure
 # timestamp), notarizes them, verifies, packages
-# <repo>-<X.Y.Z>-macos-universal.tar.gz, and publishes it as this tap's
-# release <repo>-v<X.Y.Z> with Formula/<repo>.rb.
+# <repo>-<X.Y.Z>-macos-<universal|arm64>.tar.gz, and publishes it as this
+# tap's release <repo>-v<X.Y.Z> with Formula/<repo>.rb. `archs` says what the
+# binaries hold: `x86_64 arm64` (universal, the default) or `arm64` (Apple
+# silicon only; its formula carries `depends_on arch: :arm64`), read by
+# arch.sh, which arch_test.sh tests.
 #
 # This is the one place that signs, and these are the only copies of the
 # signing secrets: DEVELOPER_ID_P12_BASE64 / DEVELOPER_ID_P12_PASSWORD (the
@@ -28,6 +31,14 @@ on:
         description: Its version tag, vX.Y.Z, on origin
         required: true
         type: string
+      archs:
+        description: What the binaries hold, x86_64 arm64 (universal) or arm64 (Apple silicon only)
+        required: false
+        default: x86_64 arm64
+        type: choice
+        options:
+          - x86_64 arm64
+          - arm64
 permissions:
   contents: write
 concurrency:
@@ -36,6 +47,7 @@ concurrency:
 env:
   REPO: ${{ inputs.repo }}
   TAG: ${{ inputs.tag }}
+  ARCHS: ${{ inputs.archs || 'x86_64 arm64' }}
   IDENTITY: 'Developer ID Application: FENGMIN SUN (HL27PWAKDF)'
 jobs:
   release:
@@ -52,6 +64,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: tap
+      - name: What the release holds (arch.sh)
+        run: tap/.github/workflows/arch.sh env "$ARCHS" >>"$GITHUB_ENV"
       - name: Check out the tool at its tag
         uses: actions/checkout@v4
         with:
@@ -66,6 +80,7 @@ jobs:
           s=$(date +%s)
           packaging/release.sh build "$TAG" "$OUT"
           test -f "$OUT/$REPO.rb" || { echo "::error::the build left no $REPO.rb"; exit 1; }
+          "$GITHUB_WORKSPACE/tap/.github/workflows/arch.sh" formula "$ARCHS" "$OUT/$REPO.rb"
           echo "build: $(( $(date +%s) - s ))s"
       - name: Import the Developer ID identity
         env:
@@ -128,7 +143,7 @@ jobs:
           [ "$NOTARY_STATUS" = Accepted ]
           while read -r f; do
             archs=$(lipo -archs "$f")
-            [ "$archs" = "x86_64 arm64" ] || { echo "::error::$f holds '$archs', not 'x86_64 arm64'"; exit 1; }
+            [ "$archs" = "$ARCHS" ] || { echo "::error::$f holds '$archs', not '$ARCHS'"; exit 1; }
             codesign --verify --strict --verbose=2 "$f"
             d=$(codesign -dv --verbose=2 "$f" 2>&1)
             printf '%s\n' "$d" | grep -E '^(Identifier|Format|CodeDirectory|Authority|Timestamp|TeamIdentifier)'
@@ -149,7 +164,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release=$REPO-v$VERSION
-          archive=$REPO-$VERSION-macos-universal.tar.gz
+          archive=$REPO-$VERSION-macos-$PLATFORM.tar.gz
           # shellcheck disable=SC2046 # the signed files are paths without spaces
           tar -czf "$RUNNER_TEMP/$archive" -C "$OUT" $(xargs -n1 basename <"$RUNNER_TEMP/signed")
           sha=$(shasum -a 256 "$RUNNER_TEMP/$archive" | cut -d' ' -f1)
@@ -164,7 +179,7 @@ jobs:
             gh release upload "$release" --clobber "$RUNNER_TEMP/$archive"
           else
             gh release create "$release" --title "$REPO $VERSION" \
-              --notes "The binary the formula \`$REPO\` installs: universal, Developer ID signed, notarized." \
+              --notes "The binary the formula \`$REPO\` installs: $PLATFORM, Developer ID signed, notarized." \
               "$RUNNER_TEMP/$archive"
           fi
           git config user.name "github-actions[bot]"
