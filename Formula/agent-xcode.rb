@@ -5,16 +5,16 @@ class AgentXcode < Formula
 
   on_macos do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.47/agent-xcode-0.1.47-macos-universal.tar.gz"
-    sha256 "7cd79c4e6397fb7a2402375dd3b84dfcdf915de3fec0a8b8242ee13fd712c712"
+    sha256 "dc22b47006534d225d8d3021d110faf84ee66b3f52b6aa8ffc6d70d3730348f1"
   end
   on_linux do
     on_arm do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.47/agent-xcode-0.1.47-linux-arm64.tar.gz"
-      sha256 "48554da7caadc1e147141181695dcbecfbabbb3e76d5aebe74e9ec98dfa2d08e"
+      sha256 "5c189bbcaf10b5d05d22b415f43ad4cbc74c4593363fa5af01706275ab840e90"
     end
     on_intel do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/agent-xcode-v0.1.47/agent-xcode-0.1.47-linux-x86_64.tar.gz"
-      sha256 "2f367a80f354bf5b5569790ad4de43861972d0aaef18203dc8b73d9ca3187c3a"
+      sha256 "fc599d8f7e14803e8a884f659d9fafdedebc2a0531ac0c07aa3506f11c62b935"
     end
   end
 
