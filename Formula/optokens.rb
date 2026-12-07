@@ -1,20 +1,20 @@
 class Optokens < Formula
   desc "Keeps an agent's secrets in a 1Password vault through a service account"
   homepage "https://github.com/sunfmin/optokens"
-  version "0.1.87"
+  version "0.1.88"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.87/optokens-0.1.87-macos-universal.tar.gz"
-    sha256 "64fe9a91b0c030dbda37c975be786b36356e558dca054e1804b5e250437fdf92"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.88/optokens-0.1.88-macos-universal.tar.gz"
+    sha256 "1ceba85270d7d7aaaa4e4e02f432293e25b2014d9e911db92c6e7b92e3f63cbd"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.87/optokens-0.1.87-linux-arm64.tar.gz"
-      sha256 "dd0309b93125e22036988b4e98df09022347f16d819510703c610742a8d2965f"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.88/optokens-0.1.88-linux-arm64.tar.gz"
+      sha256 "af595c48a92a80da9ef432cd313bb85b8f984ec7f03026c783fb8158749c80a5"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.87/optokens-0.1.87-linux-x86_64.tar.gz"
-      sha256 "e2a32ae141e9ed321548e5caf125be22c4236b32462234af09a1681038617dd3"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.88/optokens-0.1.88-linux-x86_64.tar.gz"
+      sha256 "576613467e9af4c0ebb040ca5490d560412cc2992e22e42c575b1f375558fca5"
     end
   end
 
