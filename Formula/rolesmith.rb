@@ -1,9 +1,9 @@
 class Rolesmith < Formula
   desc "Roles for any coding agent"
   homepage "https://github.com/sunfmin/rolesmith"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/rolesmith-v0.1.84/rolesmith-0.1.84-macos-universal.tar.gz"
-  sha256 "0be55daefeb1203dca194b8d8504d27c9ec98131d9245719040eb5b98c9c6893"
-  version "0.1.84"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/rolesmith-v0.1.85/rolesmith-0.1.85-macos-universal.tar.gz"
+  sha256 "451c7b6d7db5784a6c60e6100e005307929a8458a3b760e0f33b919c4e8d843b"
+  version "0.1.85"
   license "MIT"
 
   depends_on :macos
