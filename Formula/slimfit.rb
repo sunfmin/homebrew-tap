@@ -1,9 +1,9 @@
 class Slimfit < Formula
   desc "Keep a codebase small and its tests few, fast and strong"
   homepage "https://github.com/sunfmin/slimfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.157/slimfit-0.1.157-macos-universal.tar.gz"
-  sha256 "ba6a20b074c5f8f2947c2d447f72a336d0fccfafcd0db776f07788cdadf83466"
-  version "0.1.157"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.158/slimfit-0.1.158-macos-universal.tar.gz"
+  sha256 "5b3d3c8d9abadbae891fe023a03176edf0aebfe210b312a3d6000b4344eecf2c"
+  version "0.1.158"
 
   depends_on :macos
 
