@@ -1,9 +1,9 @@
 class TrotCli < Formula
   desc "trot-cli: explores, records and replays a product's flows for an AI agent, keeping them under qa/"
   homepage "https://github.com/sunfmin/trot-cli"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/trot-cli-v0.1.14/trot-cli-0.1.14-macos-arm64.tar.gz"
-  sha256 "998e43652ced96c849ffab91b73d38db45e1dc34cab0aa40919822559bcde05a"
-  version "0.1.14"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/trot-cli-v0.1.15/trot-cli-0.1.15-macos-arm64.tar.gz"
+  sha256 "3c2568dfeb098d8b0463caa0026dbd93b4d29c02ae43af1b66a5b92710dace2f"
+  version "0.1.15"
 
   depends_on arch: :arm64
   depends_on :macos
