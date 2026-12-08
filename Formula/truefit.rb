@@ -2,9 +2,9 @@ class Truefit < Formula
   desc "Keeps a system's tests and models true to the real system"
   homepage "https://github.com/sunfmin/truefit"
   license "MIT"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.34/truefit-0.1.34-macos-universal.tar.gz"
-  sha256 "7a80dc879b3a14732d2eefe86b582f0dce9d1e72ca70b30aac393ff5af5f93b0"
-  version "0.1.34"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.35/truefit-0.1.35-macos-universal.tar.gz"
+  sha256 "905b79795121ed183bd0ffc1cc634f05e3ee5d09cd3bc9c2772b8aadd89889a4"
+  version "0.1.35"
 
   depends_on :macos
 
