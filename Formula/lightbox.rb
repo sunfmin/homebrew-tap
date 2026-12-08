@@ -1,20 +1,20 @@
 class Lightbox < Formula
   desc "The lightbox binary: parses a command into a Request, carries it to handle, prints its Answer"
   homepage "https://github.com/sunfmin/lightbox"
-  version "0.1.61"
+  version "0.1.62"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.61/lightbox-0.1.61-macos-universal.tar.gz"
-    sha256 "5b6415508b66f6f39000fa0efafc2f1b9f28ecd0a7dbec2b0a936da916cb73ac"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.62/lightbox-0.1.62-macos-universal.tar.gz"
+    sha256 "f21cdc453f38465ea99a1b8213acfb6556b80d102f4da1db66fbaf1c2d374f55"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.61/lightbox-0.1.61-linux-arm64.tar.gz"
-      sha256 "d7f6231e6d7fcfb7db194bb26cef1c7c47820a2e4790904ebe5f2d26ee25cd86"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.62/lightbox-0.1.62-linux-arm64.tar.gz"
+      sha256 "4369db43d5d212cf4236cb3be41cb82dd375068c86a7eb4b48c1a1e0e40b11c0"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.61/lightbox-0.1.61-linux-x86_64.tar.gz"
-      sha256 "556d3889a2f9178008651ad1651c6c6c01898c26942f6188f7377644d489bcab"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.62/lightbox-0.1.62-linux-x86_64.tar.gz"
+      sha256 "199ebd5fae8293d9cc162890474fbb3dd0f8261d7fc0a259cfb15f0c2ff3bd13"
     end
   end
 
