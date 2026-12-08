@@ -1,20 +1,20 @@
 class Hoist < Formula
   desc "The hoist binary: parses a command into a Request, carries it to handle, prints its Answer"
   homepage "https://github.com/sunfmin/hoist"
-  version "0.1.57"
+  version "0.1.58"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.57/hoist-0.1.57-macos-universal.tar.gz"
-    sha256 "3c634957a3edd2027bbfbcb55a4c1c799bccc533c56d3e1097c4de97601c6e0d"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.58/hoist-0.1.58-macos-universal.tar.gz"
+    sha256 "74a56592f5b1a66fcb38bf662f5e5f55dacd181e69213ac41bb3bc17c90c83c0"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.57/hoist-0.1.57-linux-arm64.tar.gz"
-      sha256 "bc2a74c94ff3e2e63684cdc24c388ca64a1c703a1b5c254f98e0512230c51e86"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.58/hoist-0.1.58-linux-arm64.tar.gz"
+      sha256 "5a816741a26ca47f7c93d21f29e37575e1c19139f2a240ee9a784e863d08e9ca"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.57/hoist-0.1.57-linux-x86_64.tar.gz"
-      sha256 "51a540a221c809ac658e28794853d2e7234b1188abdc3a9ee387f8b493df47fc"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.58/hoist-0.1.58-linux-x86_64.tar.gz"
+      sha256 "95a818f33572fea1ce1f8838e1450300389b651612aab994373de0bb7690f2fa"
     end
   end
 
