@@ -1,9 +1,9 @@
 class KithAndKin < Formula
   desc "A team's relationships as plain text in git, for AI agents"
   homepage "https://github.com/sunfmin/kith-and-kin"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/kith-and-kin-v0.1.1/kith-and-kin-0.1.1-macos-arm64.tar.gz"
-  sha256 "c7030e02709ed166aad54bd5e9d90cd25ca68c4c05511d7b9ec920218b392f9e"
-  version "0.1.1"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/kith-and-kin-v0.1.2/kith-and-kin-0.1.2-macos-arm64.tar.gz"
+  sha256 "ae40d83a3981847857063a290647bd8af50bc21c982182254fae58c439cdc777"
+  version "0.1.2"
 
   depends_on arch: :arm64
   depends_on :macos
