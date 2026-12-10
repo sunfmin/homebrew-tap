@@ -1,17 +1,17 @@
 class Bizkernel < Formula
   desc "Business kernel: bk, bk-server and the workers that run on your machine"
   homepage "https://github.com/sunfmin/bizkernel-releases"
-  version "0.6.32"
+  version "0.6.34"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.32/bizkernel-0.6.32-macos-arm64.tar.gz"
-    sha256 "0a140d737c691f9d972f07fdebdbe5d1b515ee0247525f00df59f219ff18aa14"
+    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.34/bizkernel-0.6.34-macos-arm64.tar.gz"
+    sha256 "dc12fe3f3a759f2bb1c9d9785ca34f7e7a2c4e09e64f260ae034037fe2531a10"
   end
   on_intel do
-    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.32/bizkernel-0.6.32-macos-x86_64.tar.gz"
-    sha256 "eae6043c504361633e1ec12dc89080b9f82180dcfeb42dd9e1600282eddf3cba"
+    url "https://github.com/sunfmin/bizkernel-releases/releases/download/v0.6.34/bizkernel-0.6.34-macos-x86_64.tar.gz"
+    sha256 "aed93b037de901e75aa85956953a7975e2679fc2792bc538c5875317d735f415"
   end
 
   def install
@@ -30,12 +30,12 @@ class Bizkernel < Formula
   end
 
   test do
-    assert_equal "bk 0.6.32", shell_output("#{bin}/bk --version").strip
-    assert_equal "bk-server 0.6.32", shell_output("#{bin}/bk-server --version").strip
-    assert_equal "file-intake 0.6.32", shell_output("#{bin}/file-intake --version").strip
-    assert_equal "im-transcribe 0.6.32", shell_output("#{bin}/im-transcribe --version").strip
+    assert_equal "bk 0.6.34", shell_output("#{bin}/bk --version").strip
+    assert_equal "bk-server 0.6.34", shell_output("#{bin}/bk-server --version").strip
+    assert_equal "file-intake 0.6.34", shell_output("#{bin}/file-intake --version").strip
+    assert_equal "im-transcribe 0.6.34", shell_output("#{bin}/im-transcribe --version").strip
     assert_equal "report-render 0.2.3", shell_output("#{bin}/report-render --version").strip
     assert_equal "voice-transcode 0.2.3", shell_output("#{bin}/voice-transcode --version").strip
-    assert_equal "wechat-intake 0.6.32", shell_output("#{bin}/wechat-intake --version").strip
+    assert_equal "wechat-intake 0.6.34", shell_output("#{bin}/wechat-intake --version").strip
   end
 end
