@@ -177,6 +177,9 @@ jobs:
           ruby -c "$formula" >/dev/null
           if gh release view "$release" >/dev/null 2>&1; then
             gh release upload "$release" --clobber "$RUNNER_TEMP/$archive"
+            # A try that failed half way can leave it a draft, which nothing downloads from.
+            [ "$(gh release view "$release" --json isDraft --jq .isDraft)" = false ] \
+              || gh release edit "$release" --draft=false
           else
             gh release create "$release" --title "$REPO $VERSION" \
               --notes "The binary the formula \`$REPO\` installs: $PLATFORM, Developer ID signed, notarized." \
