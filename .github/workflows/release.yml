@@ -198,3 +198,46 @@ jobs:
           done
           echo "::error::could not push $formula"
           exit 1
+  # The AtomGit mirror (atomgit.sh): a job of its own after the release, so a
+  # mirror that fails leaves the release here whole (run the workflow again on
+  # the same tag to retry), and the wait for the tool's own release.yml spends
+  # Linux minutes, not macOS ones. ATOMGIT_TOKEN is an AtomGit personal access
+  # token of sunfminag; with none set the mirror is skipped, with a warning.
+  atomgit:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      AG_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Is there an AtomGit token
+        run: |
+          if [ -n "$AG_TOKEN" ]; then echo "MIRROR=1" >>"$GITHUB_ENV"
+          else echo "::warning::no ATOMGIT_TOKEN secret: $REPO $TAG is not mirrored to AtomGit"; fi
+      - name: Check out the tap's main, its formula just published
+        if: env.MIRROR
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: tap
+          persist-credentials: false
+      - name: Check out the tool at its tag
+        if: env.MIRROR
+        uses: actions/checkout@v4
+        with:
+          repository: sunfmin/${{ inputs.repo }}
+          ref: refs/tags/${{ inputs.tag }}
+          path: tool
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install ag-cli (Homebrew's atomgit-cli)
+        if: env.MIRROR
+        run: |
+          /home/linuxbrew/.linuxbrew/bin/brew install --quiet atomgit-cli
+          echo /home/linuxbrew/.linuxbrew/bin >>"$GITHUB_PATH"
+      - name: Mirror (atomgit.sh mirror)
+        if: env.MIRROR
+        run: tap/.github/workflows/atomgit.sh mirror "$REPO" "$TAG" tap tool
