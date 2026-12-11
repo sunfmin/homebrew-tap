@@ -73,9 +73,11 @@ mirror() {
     }
 
     # 1. The source, which `npx skills add` and the formula's homepage read.
-    # main moves only forward: a mirror that diverged fails here.
+    # main moves only forward: a mirror that diverged fails here. The tag is
+    # forced: a cut that failed after this push and was tried again tags the
+    # same version anew (another tag object), and GitHub's is the one to keep.
     g -C "$tool" push --quiet "$HOST/$OWNER/$repo.git" \
-        "refs/tags/$tag:refs/tags/$tag" "refs/remotes/origin/main:refs/heads/main"
+        "+refs/tags/$tag:refs/tags/$tag" "refs/remotes/origin/main:refs/heads/main"
     echo "pushed $tag and main to $OWNER/$repo"
 
     # 2. The release's assets.
