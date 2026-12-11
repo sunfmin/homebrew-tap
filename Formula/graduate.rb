@@ -1,20 +1,20 @@
 class Graduate < Formula
   desc "The graduate binary: parses a command into a Request, carries it to handle, prints its Answer"
   homepage "https://github.com/sunfmin/graduate"
-  version "0.1.78"
+  version "0.1.79"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.78/graduate-0.1.78-macos-universal.tar.gz"
-    sha256 "cf76cf05d5df3ad741bc7e0037f9ecae6f81fbbd581007aaa22e537e7c1445b8"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.79/graduate-0.1.79-macos-universal.tar.gz"
+    sha256 "f24956cdacdb6fbb2ddcf564e921e9f626737531da2c0eaad641935b8312ba31"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.78/graduate-0.1.78-linux-arm64.tar.gz"
-      sha256 "4f77900ae3e05b85d785ee4218556c6be98e2b98bb0b4490891567f109064241"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.79/graduate-0.1.79-linux-arm64.tar.gz"
+      sha256 "80737d7e9b4a1db85c5c4a642a279a1116cf804adf4d5fceccd45a37dd6e3b2c"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.78/graduate-0.1.78-linux-x86_64.tar.gz"
-      sha256 "fb34fff5eefcb8c819efebca34c2fcc7158a13de7ac8c803075f38de8f05b344"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.79/graduate-0.1.79-linux-x86_64.tar.gz"
+      sha256 "7a64cf7d990935da6ce86dbc9dbfd833276f6499f963e2d734fe30b6faa1608a"
     end
   end
 
