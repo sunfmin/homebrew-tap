@@ -1,9 +1,9 @@
 class FactoriumRex < Formula
   desc "factorium-rex"
   homepage "https://github.com/sunfmin/factorium-rex"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.1/factorium-rex-0.1.1-macos-arm64.tar.gz"
-  sha256 "368dff3a80ed25a6aeadcbf362955f3101a2c86e4535d2aada728b222e72c4be"
-  version "0.1.1"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.2/factorium-rex-0.1.2-macos-arm64.tar.gz"
+  sha256 "d2462325af82f79c980eaf78880629f81415200cc988640fb86a3c4cfbd21551"
+  version "0.1.2"
 
   depends_on arch: :arm64
   depends_on :macos
