@@ -1,9 +1,9 @@
 class FactoriumOrca < Formula
   desc "factorium-orca"
   homepage "https://github.com/sunfmin/factorium-orca"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.3/factorium-orca-0.1.3-macos-arm64.tar.gz"
-  sha256 "9201166c064d6a6194aea4a92cc74aaf3a0f533cc31e8e7e3198a439082c6271"
-  version "0.1.3"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.4/factorium-orca-0.1.4-macos-arm64.tar.gz"
+  sha256 "97ee0555dace5752daa1bbc5805675453cd1553a3e9f0129d92ccfd698453277"
+  version "0.1.4"
 
   depends_on arch: :arm64
   depends_on :macos
