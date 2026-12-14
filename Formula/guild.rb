@@ -5,6 +5,8 @@ class Guild < Formula
   sha256 "d8ccfa6b8946a04b429fe098d85fa3507f22aedfd0df34730515f198e9665d3d"
   version "0.2.67"
 
+  disable! date: "2026-12-14", because: "its repository is archived"
+
   depends_on arch: :arm64
   depends_on :macos
 
