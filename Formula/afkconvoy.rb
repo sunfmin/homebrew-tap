@@ -3,6 +3,8 @@ class Afkconvoy < Formula
   homepage "https://github.com/sunfmin/afkconvoy"
   version "0.6.4"
 
+  disable! date: "2026-12-14", because: "its repository is archived"
+
   depends_on :macos
 
   on_arm do
