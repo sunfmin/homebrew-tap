@@ -28,7 +28,7 @@ brew install md2json
 | [`claude-stall-guard`](Formula/claude-stall-guard.rb) | Stall watchdog for Claude Code: kill genuine hangs fast, with blocked-at evidence |  |
 | [`crochet`](Formula/crochet.rb) | Crochet patterns as text: compiled, checked, and every chart derived from them |  |
 | [`diskreap`](Formula/diskreap.rb) | Agent CLI that frees disk space by Rules kept in a private gist, safely |  |
-| [`docfit`](Formula/docfit.rb) | Keeps a repo's documents each in its one home, within its budget |  |
+| [`docfit`](Formula/docfit.rb) | Keeps each of a repo's documents in its one home and within its size budget |  |
 | [`dockhand`](Formula/dockhand.rb) | Operate Mac development hosts and Linux relays |  |
 | [`factorium-orca`](Formula/factorium-orca.rb) | factorium-orca |  |
 | [`factorium-rex`](Formula/factorium-rex.rb) | factorium-rex |  |
