@@ -170,7 +170,9 @@ jobs:
           sha=$(shasum -a 256 "$RUNNER_TEMP/$archive" | cut -d' ' -f1)
           url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$archive
           formula=Formula/$REPO.rb
-          sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$OUT/$REPO.rb" >"$formula"
+          filled=$RUNNER_TEMP/$REPO.rb
+          sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$OUT/$REPO.rb" >"$filled"
+          cp "$filled" "$formula"
           ! grep -n '@URL@\|@SHA256@' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
           grep -qF "\"$sha\"" "$formula" && grep -qF "\"$url\"" "$formula" \
             || { echo "::error::$OUT/$REPO.rb has no url \"@URL@\" and sha256 \"@SHA256@\""; exit 1; }
@@ -187,17 +189,21 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$formula"
-          if git diff --cached --quiet; then
-            echo "the tap's formula is $REPO $VERSION already"
-            exit 0
-          fi
-          git commit --quiet -m "$REPO $VERSION"
-          # Another tool's run may have pushed meanwhile.
+          # Another tool's run may push meanwhile: each try starts again from
+          # main, with this formula and the README derived from it (readme.sh).
           for i in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            cp "$filled" "$formula"
+            .github/workflows/readme.sh write .
+            git add "$formula" README.md
+            if git diff --cached --quiet; then
+              echo "the tap's formula is $REPO $VERSION already"
+              exit 0
+            fi
+            git commit --quiet -m "$REPO $VERSION"
             git push --quiet origin HEAD:main && { echo "published $release, $formula"; exit 0; }
             sleep $((i * 3))
-            git pull --quiet --rebase origin main
           done
           echo "::error::could not push $formula"
           exit 1

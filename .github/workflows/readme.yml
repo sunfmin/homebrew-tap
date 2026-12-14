@@ -1,0 +1,40 @@
+# Rewrites README.md's table (readme.sh) after a push to main that changes a
+# formula or a cask: a tool's own release bot, or a hand. release.yml and
+# retire.yml write it with their own push, which runs no workflow.
+name: readme
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/**", "Casks/**", "README.md", ".github/workflows/readme.sh"]
+permissions:
+  contents: write
+concurrency:
+  group: readme
+  cancel-in-progress: false
+jobs:
+  readme:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Write and push the table
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            .github/workflows/readme.sh write .
+            git add README.md
+            if git diff --cached --quiet; then
+              echo "README.md is the formulae's already"
+              exit 0
+            fi
+            git commit --quiet -m "README: formulae from each desc"
+            git push --quiet origin HEAD:main && exit 0
+            sleep $((i * 3))
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+          done
+          echo "::error::could not push README.md"
+          exit 1
