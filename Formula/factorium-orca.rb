@@ -1,10 +1,11 @@
 class FactoriumOrca < Formula
   # audience: agent
+  # agent-when: Use when inspecting or troubleshooting factorium-orca commands, the Orca workspace and terminal backend for factorium.
   desc "Gives factorium's workers Orca workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-orca"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.8/factorium-orca-0.1.8-macos-arm64.tar.gz"
-  sha256 "313002d2f1df717802ef32eb9fa09423f5d98104472dba4949304bc066ac2268"
-  version "0.1.8"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.9/factorium-orca-0.1.9-macos-arm64.tar.gz"
+  sha256 "ad9acdea2e6348bdb1858e6acb9c96c460e7b8f9b518fae2fdaee34a503413af"
+  version "0.1.9"
 
   depends_on arch: :arm64
   depends_on :macos
