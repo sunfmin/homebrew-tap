@@ -26,7 +26,7 @@ brew install md2json
 | [`bizkernel`](Formula/bizkernel.rb) | Records a business's facts on one server, with workers on your own machine |  |
 | [`calcgrid`](Formula/calcgrid.rb) | Spreadsheets for AI agents: read, edit and check .numb and .xlsx files |  |
 | [`claude-stall-guard`](Formula/claude-stall-guard.rb) | Kills genuine Claude Code hangs fast, keeping evidence of where it was blocked |  |
-| [`crochet`](Formula/crochet.rb) | Crochet patterns as text: compiled, checked, and every chart derived from them |  |
+| [`crochet`](Formula/crochet.rb) | Compiles crochet patterns written as text, checks them and derives every chart |  |
 | [`diskreap`](Formula/diskreap.rb) | Frees disk space on a Mac by rules in a private gist, deleting only what is safe |  |
 | [`docfit`](Formula/docfit.rb) | Keeps each of a repo's documents in its one home and within its size budget |  |
 | [`dockhand`](Formula/dockhand.rb) | Onboards Mac dev hosts and Linux relays, and diagnoses Tailscale and Rex paths |  |
