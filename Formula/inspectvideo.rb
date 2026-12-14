@@ -2,7 +2,7 @@ class Inspectvideo < Formula
   # audience: agent
   desc "Turns an online video into speech and on-screen text a model can answer from"
   homepage "https://github.com/sunfmin/inspectvideo"
-  version "0.2.9"
+  version "0.2.10"
 
   depends_on "ffmpeg"
   depends_on "llama.cpp"
@@ -11,22 +11,22 @@ class Inspectvideo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.9/inspectvideo-0.2.9-macos-arm64.tar.gz"
-      sha256 "cb790088f615feb3b5d00fc9a3eea7cbbe3e547afedc712f464f819b244a0400"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-macos-arm64.tar.gz"
+      sha256 "0e1e2baa6a89ab35dc461d2924a08df19b4757b0addc53ef5e64fc9dc968d240"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.9/inspectvideo-0.2.9-macos-x86_64.tar.gz"
-      sha256 "ae3c67eabe0ec9c0852ba02565ade1cb61e7654e3c713d67068facd781feafcc"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-macos-x86_64.tar.gz"
+      sha256 "a435a078b433af52b3fc791c229436eb035d22114f2c4bf6dfd6db46d89a81cb"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.9/inspectvideo-0.2.9-linux-arm64.tar.gz"
-      sha256 "6316a21b10aa09c1f96876df3e1214a368050dedc76387616cddb08592f4d067"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-linux-arm64.tar.gz"
+      sha256 "9cfa12b6a85e656b7bd7c78b4c3a2a4a7bcb11e9e8f18a41130dbbd637203534"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.9/inspectvideo-0.2.9-linux-x86_64.tar.gz"
-      sha256 "ac20040534eabc30475d13c497d84938cfc537be6709fb3ac70268f8eeff07d0"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-linux-x86_64.tar.gz"
+      sha256 "751d8fc86ac0a4798e00e84f91192907d3075492fb7c9da313db5198105f7f90"
     end
   end
 
