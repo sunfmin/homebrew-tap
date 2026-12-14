@@ -55,7 +55,7 @@ brew install md2json
 | [`stablehand`](Formula/stablehand.rb) | Logs agent engine accounts in, tracks their usage and picks the next one to use |  |
 | [`testopt`](Formula/testopt.rb) | Finds where a nextest suite's time goes and checks a faster one keeps coverage |  |
 | [`tide-cli`](Formula/tide-cli.rb) | Rules and generator for MoonBit CLIs whose help is the manual agents read first |  |
-| [`tide-xcode`](Formula/tide-xcode.rb) | tide-xcode |  |
+| [`tide-xcode`](Formula/tide-xcode.rb) | Generates and upgrades SwiftUI apps, their screens designed and reviewed first |  |
 | [`trot-cli`](Formula/trot-cli.rb) | Explores, records and replays a product's flows for regression QA |  |
 | [`truefit`](Formula/truefit.rb) | Keeps a system's tests and models true to the real system |  |
 | [`wxread`](Formula/wxread.rb) | Reads WeChat for Mac 4.x data directly, for an agent |  |
