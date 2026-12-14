@@ -3,7 +3,9 @@
 # by factorium when a tool's repository is archived:
 #   gh workflow run retire.yml -R sunfmin/homebrew-tap -f name=<formula>
 # The default reason, "its repository is archived", is refused unless
-# sunfmin/<name> is archived. Undo: delete the disable! line in a commit here.
+# sunfmin/<name> is archived (archived.sh). A private repository, which this
+# run's token cannot read, needs -f checked=true: the dispatcher's word that it
+# has seen the repository archived. Undo: delete the disable! line in a commit here.
 name: retire
 run-name: retire ${{ inputs.name }}
 on:
@@ -18,6 +20,11 @@ on:
         required: false
         default: its repository is archived
         type: string
+      checked:
+        description: The dispatcher has seen sunfmin/<name> archived; trusted only where this run cannot read the repository (a private one)
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: write
 concurrency:
@@ -36,10 +43,8 @@ jobs:
         if: env.BECAUSE == 'its repository is archived'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          printf '%s' "$NAME" | grep -Eqx '[a-z0-9][a-z0-9-]*' || { echo "::error::'$NAME' is not a repo name"; exit 1; }
-          archived=$(gh repo view "sunfmin/$NAME" --json isArchived --jq .isArchived)
-          [ "$archived" = true ] || { echo "::error::sunfmin/$NAME is not archived ($archived)"; exit 1; }
+          CHECKED: ${{ inputs.checked }}
+        run: sh .github/workflows/archived.sh "$NAME" "$CHECKED"
       - name: Disable the formula, write the README (retire.sh, readme.sh) and push
         run: |
           git config user.name "github-actions[bot]"

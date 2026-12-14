@@ -95,5 +95,8 @@ it offline:
 `retire.sh` writes `disable! date: "<today>", because: "its repository is
 archived"` (another reason with `-f because=…`; the default one is refused
 unless `sunfmin/<name>` is archived), the README is regenerated, and both
-are pushed as a release's formula is. Undo: delete the `disable!` line in a
+are pushed as a release's formula is. The run's token cannot read a private
+repository: for one, see it archived yourself (`gh repo view sunfmin/<name>
+--json isArchived`) and add `-f checked=true`. Where the run can read the
+repository, its own answer decides, checked or not (`archived.sh`). Undo: delete the `disable!` line in a
 commit here.
