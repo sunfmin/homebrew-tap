@@ -50,7 +50,7 @@ brew install md2json
 | [`optokens`](Formula/optokens.rb) | Keeps an agent's secrets in a 1Password vault and runs commands with them set |  |
 | [`pstack-cli`](Formula/pstack-cli.rb) | An unofficial CLI for agents using pstack to recall project decisions, compare benchmarks and verify changes. |  |
 | [`rolesmith`](Formula/rolesmith.rb) | Roles for any coding agent |  |
-| [`sesame`](Formula/sesame.rb) | Sign in to SaaS APIs from the terminal via OAuth and call their REST APIs |  |
+| [`sesame`](Formula/sesame.rb) | Signs in to SaaS APIs over OAuth and calls their REST endpoints |  |
 | [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
 | [`stablehand`](Formula/stablehand.rb) | Logs agent engine accounts in, tracks their usage and picks the next one to use |  |
 | [`testopt`](Formula/testopt.rb) | Find where a cargo-nextest suite's time goes, and check a faster suite kept its coverage |  |
