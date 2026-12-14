@@ -56,7 +56,7 @@ brew install md2json
 | [`testopt`](Formula/testopt.rb) | Find where a cargo-nextest suite's time goes, and check a faster suite kept its coverage |  |
 | [`tide-cli`](Formula/tide-cli.rb) | tide-cli: agent-cli for MoonBit, the rules and the generator of command-line tools read first by an AI agent |  |
 | [`tide-xcode`](Formula/tide-xcode.rb) | tide-xcode |  |
-| [`trot-cli`](Formula/trot-cli.rb) | trot-cli: explores, records and replays a product's flows for an AI agent, keeping them under qa/ |  |
+| [`trot-cli`](Formula/trot-cli.rb) | Explores, records and replays a product's flows for regression QA |  |
 | [`truefit`](Formula/truefit.rb) | Keeps a system's tests and models true to the real system |  |
 | [`wxread`](Formula/wxread.rb) | Reads WeChat for Mac 4.x data directly, for an agent |  |
 | [`zhiyuan`](Formula/zhiyuan.rb) | 查已授权的高考志愿数据：省份，以及分数和位次的互换 |  |
