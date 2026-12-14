@@ -1,4 +1,4 @@
-# The tap workflows' own tests (arch, atomgit, readme, retire), on every change to them.
+# The tap workflows' own tests (arch, atomgit, readme, retire, archived), on every change to them.
 name: test
 on:
   pull_request:
@@ -18,3 +18,4 @@ jobs:
       - run: sh .github/workflows/atomgit_test.sh
       - run: sh .github/workflows/readme_test.sh
       - run: sh .github/workflows/retire_test.sh
+      - run: sh .github/workflows/archived_test.sh
