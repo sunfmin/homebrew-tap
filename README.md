@@ -41,7 +41,7 @@ brew install md2json
 | [`hoist`](Formula/hoist.rb) | Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets |  |
 | [`hostvitals`](Formula/hostvitals.rb) | Read-only observations of a Mac and its processes for agents |  |
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into text a model can fully understand |  |
-| [`kith-and-kin`](Formula/kith-and-kin.rb) | A team's relationships as plain text in git, for AI agents |  |
+| [`kith-and-kin`](Formula/kith-and-kin.rb) | Keeps a team's relationships, chats and promises as plain text in git |  |
 | [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
 | [`mattpocock-cli`](Formula/mattpocock-cli.rb) | An unofficial CLI for agents working with Matt Pocock's skills for design interviews, ticket planning and code review. |  |
 | [`md2json`](Formula/md2json.rb) | Markdown to JSON CLI (CommonMark + GFM via goldmark, mdast-style envelope) |  |
