@@ -43,7 +43,7 @@ brew install md2json
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into text a model can fully understand |  |
 | [`kith-and-kin`](Formula/kith-and-kin.rb) | Keeps a team's relationships, chats and promises as plain text in git |  |
 | [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
-| [`mattpocock-cli`](Formula/mattpocock-cli.rb) | An unofficial CLI for agents working with Matt Pocock's skills for design interviews, ticket planning and code review. |  |
+| [`mattpocock-cli`](Formula/mattpocock-cli.rb) | Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews |  |
 | [`md2json`](Formula/md2json.rb) | Markdown to JSON CLI (CommonMark + GFM via goldmark, mdast-style envelope) |  |
 | [`moonlight`](Formula/moonlight.rb) | Looks up local screenshot review commands and checks a Moonlight install |  |
 | [`onepassword-cli`](Formula/onepassword-cli.rb) | 1Password's op CLI, repackaged from 1Password's own release archives |  |
