@@ -2,9 +2,9 @@ class Slimfit < Formula
   # audience: agent
   desc "Keeps a codebase small and its tests few, fast and strong"
   homepage "https://github.com/sunfmin/slimfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.206/slimfit-0.1.206-macos-universal.tar.gz"
-  sha256 "c334327fa309f67cc1d231df26fd6e1def6db3d559b6321b4d35b08512a0fb80"
-  version "0.1.206"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.207/slimfit-0.1.207-macos-universal.tar.gz"
+  sha256 "24f71203e8edb65242ec1296fe4a4f0957c1259ae03264bd50e3c9447ccf6ac4"
+  version "0.1.207"
 
   depends_on :macos
 
