@@ -2,9 +2,9 @@ class FactoriumOrca < Formula
   # audience: agent
   desc "Gives factorium's workers Orca workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-orca"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.7/factorium-orca-0.1.7-macos-arm64.tar.gz"
-  sha256 "5384c3f3b24f062f5f46c47b68cf8804e341d097f87b2c162ca6759c87aa5178"
-  version "0.1.7"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.8/factorium-orca-0.1.8-macos-arm64.tar.gz"
+  sha256 "313002d2f1df717802ef32eb9fa09423f5d98104472dba4949304bc066ac2268"
+  version "0.1.8"
 
   depends_on arch: :arm64
   depends_on :macos
