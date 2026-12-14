@@ -39,7 +39,7 @@ brew install md2json
 | [`guild`](Formula/guild.rb) | Guild of specialist agents across several Macs | disabled: its repository is archived |
 | [`hkj`](Formula/hkj.rb) | Loads a Chanjet 好会计 backup into MySQL and answers questions about the books |  |
 | [`hoist`](Formula/hoist.rb) | Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets |  |
-| [`hostvitals`](Formula/hostvitals.rb) | Read-only observations of a Mac and its processes for agents |  |
+| [`hostvitals`](Formula/hostvitals.rb) | Reads a Mac's CPU, memory, disk and process health without changing anything |  |
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into speech and on-screen text a model can answer from |  |
 | [`kith-and-kin`](Formula/kith-and-kin.rb) | Keeps a team's relationships, chats and promises as plain text in git |  |
 | [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
