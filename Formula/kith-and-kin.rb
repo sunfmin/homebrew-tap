@@ -3,9 +3,9 @@ class KithAndKin < Formula
   # agent-when: Use when reading or writing a team's relationship ledger kept with `kith-and-kin` (`.kith` files): who a person or company is, what was said in their WeChat chats, open promises, where a deal stands; or when collecting WeChat chats, transcribing their voice messages, or distilling them into records, or a large group's know-how into wiki pages; or when working beside a member who answers people on WeChat, woken by each message or promise due.
   desc "Keeps a team's relationships, chats and promises as plain text in git"
   homepage "https://github.com/sunfmin/kith-and-kin"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/kith-and-kin-v0.1.17/kith-and-kin-0.1.17-macos-arm64.tar.gz"
-  sha256 "cc889806b44721c6686d9b63d6952576ce89561aea9b0eafee4160212beae7fb"
-  version "0.1.17"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/kith-and-kin-v0.1.19/kith-and-kin-0.1.19-macos-arm64.tar.gz"
+  sha256 "c5dd82476be91e558d8bfc93c3902d442c3858f4f5565b7c6d8834bc3d3d45a0"
+  version "0.1.19"
 
   depends_on arch: :arm64
   depends_on :macos
