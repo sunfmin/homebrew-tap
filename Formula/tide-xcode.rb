@@ -1,9 +1,9 @@
 class TideXcode < Formula
   desc "tide-xcode"
   homepage "https://github.com/sunfmin/tide-xcode"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.13/tide-xcode-0.1.13-macos-arm64.tar.gz"
-  sha256 "166d96fe9ff5c6d5fd69e263e770617b9e326cfcb4bbe198c022fa6d2f0bf5b2"
-  version "0.1.13"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.14/tide-xcode-0.1.14-macos-arm64.tar.gz"
+  sha256 "8b70a293ac9975af5be74595f3ba1a8cf0bbc07c4f74139219aa5d5189905584"
+  version "0.1.14"
 
   depends_on arch: :arm64
   depends_on :macos
