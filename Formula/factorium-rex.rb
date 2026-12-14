@@ -1,9 +1,10 @@
 class FactoriumRex < Formula
-  desc "factorium-rex"
+  # audience: agent
+  desc "Gives factorium's workers Rex server workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-rex"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.7/factorium-rex-0.1.7-macos-arm64.tar.gz"
-  sha256 "d59df7d8b000c71cdcb18037e3e75e1cf2fe8bb10f70603e8d76d3e0943b7f8c"
-  version "0.1.7"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.8/factorium-rex-0.1.8-macos-arm64.tar.gz"
+  sha256 "056f2b6a5a34f184dba6c3e7048891bfa142e277be8aa8de53d6a50ae546fb4b"
+  version "0.1.8"
 
   depends_on arch: :arm64
   depends_on :macos

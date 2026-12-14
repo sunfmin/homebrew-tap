@@ -31,7 +31,7 @@ brew install md2json
 | [`docfit`](Formula/docfit.rb) | Keeps each of a repo's documents in its one home and within its size budget |  |
 | [`dockhand`](Formula/dockhand.rb) | Operate Mac development hosts and Linux relays |  |
 | [`factorium-orca`](Formula/factorium-orca.rb) | Gives factorium's workers Orca workspaces and terminals |  |
-| [`factorium-rex`](Formula/factorium-rex.rb) | factorium-rex |  |
+| [`factorium-rex`](Formula/factorium-rex.rb) | Gives factorium's workers Rex server workspaces and terminals |  |
 | [`factorium`](Formula/factorium.rb) | Runs AI coding agents on one machine while nobody watches |  |
 | [`flux-toolchain`](Formula/flux-toolchain.rb) | Flux refinement type checker for Rust, with liquid-fixpoint, z3 and huacnlee/cargo |  |
 | [`frictionfit`](Formula/frictionfit.rb) | The frictionfit binary: parses a command into a Request, carries it to handle, prints its Answer |  |
