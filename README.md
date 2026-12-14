@@ -21,7 +21,7 @@ brew install md2json
 | Name | Description | State |
 | --- | --- | --- |
 | [`afkconvoy`](Formula/afkconvoy.rb) | Fleet of AFK coding agents that works a GitHub backlog | disabled: its repository is archived |
-| [`agent-cli`](Formula/agent-cli.rb) | How every command-line tool is built here, as a tool whose help is the manual |  |
+| [`agent-cli`](Formula/agent-cli.rb) | Rules and generator for Rust CLIs whose help is the manual agents read first |  |
 | [`agent-xcode`](Formula/agent-xcode.rb) | Builds, tests and render-checks Apple-platform apps through a gate agents run |  |
 | [`bizkernel`](Formula/bizkernel.rb) | Records a business's facts on one server, with workers on your own machine |  |
 | [`calcgrid`](Formula/calcgrid.rb) | Spreadsheets for AI agents: read, edit and check .numb and .xlsx files |  |
