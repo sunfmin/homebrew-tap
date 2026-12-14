@@ -2,9 +2,9 @@ class Moonlight < Formula
   # audience: agent
   desc "Looks up local screenshot review commands and checks a Moonlight install"
   homepage "https://github.com/sunfmin/moonlight"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/moonlight-v0.1.18/moonlight-0.1.18-macos-arm64.tar.gz"
-  sha256 "682ca87a57103c3e02b8c75c18ac7c11f58ba1f70a14c65a049058205a478b44"
-  version "0.1.18"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/moonlight-v0.1.19/moonlight-0.1.19-macos-arm64.tar.gz"
+  sha256 "dac3f086ad4a0ffd252a79fde75c3cd3311d0a3c0b8f6ac8cd0e971f9af55c96"
+  version "0.1.19"
 
   depends_on arch: :arm64
   depends_on :macos
