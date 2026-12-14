@@ -52,7 +52,7 @@ brew install md2json
 | [`rolesmith`](Formula/rolesmith.rb) | Roles for any coding agent |  |
 | [`sesame`](Formula/sesame.rb) | Sign in to SaaS APIs from the terminal via OAuth and call their REST APIs |  |
 | [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
-| [`stablehand`](Formula/stablehand.rb) | One home for agent engine accounts: their logins and usage windows |  |
+| [`stablehand`](Formula/stablehand.rb) | Logs agent engine accounts in, tracks their usage and picks the next one to use |  |
 | [`testopt`](Formula/testopt.rb) | Find where a cargo-nextest suite's time goes, and check a faster suite kept its coverage |  |
 | [`tide-cli`](Formula/tide-cli.rb) | tide-cli: agent-cli for MoonBit, the rules and the generator of command-line tools read first by an AI agent |  |
 | [`tide-xcode`](Formula/tide-xcode.rb) | tide-xcode |  |
