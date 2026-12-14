@@ -1,9 +1,9 @@
 class Moonlight < Formula
   desc "moonlight"
   homepage "https://github.com/sunfmin/moonlight"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/moonlight-v0.1.11/moonlight-0.1.11-macos-arm64.tar.gz"
-  sha256 "01e25120d284b7ea13807f49c87ed9e6e371bf0b361dc813b4eaffdba1422083"
-  version "0.1.11"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/moonlight-v0.1.12/moonlight-0.1.12-macos-arm64.tar.gz"
+  sha256 "bbcc7a998b50c03367b9a70b757a4febef34f7fadc1b8a57d4cd7b2a9bdd2bc8"
+  version "0.1.12"
 
   depends_on arch: :arm64
   depends_on :macos
