@@ -42,7 +42,7 @@ brew install md2json
 | [`hostvitals`](Formula/hostvitals.rb) | Read-only observations of a Mac and its processes for agents |  |
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into text a model can fully understand |  |
 | [`kith-and-kin`](Formula/kith-and-kin.rb) | A team's relationships as plain text in git, for AI agents |  |
-| [`lightbox`](Formula/lightbox.rb) | The lightbox binary: parses a command into a Request, carries it to handle, prints its Answer |  |
+| [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
 | [`mattpocock-cli`](Formula/mattpocock-cli.rb) | An unofficial CLI for agents working with Matt Pocock's skills for design interviews, ticket planning and code review. |  |
 | [`md2json`](Formula/md2json.rb) | Markdown to JSON CLI (CommonMark + GFM via goldmark, mdast-style envelope) |  |
 | [`moonlight`](Formula/moonlight.rb) | moonlight |  |
