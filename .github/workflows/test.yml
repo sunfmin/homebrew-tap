@@ -1,4 +1,4 @@
-# The release workflow's own tests (arch_test.sh, atomgit_test.sh), on every change to it.
+# The tap workflows' own tests (arch, atomgit, readme, retire), on every change to them.
 name: test
 on:
   pull_request:
@@ -16,3 +16,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: sh .github/workflows/arch_test.sh
       - run: sh .github/workflows/atomgit_test.sh
+      - run: sh .github/workflows/readme_test.sh
+      - run: sh .github/workflows/retire_test.sh

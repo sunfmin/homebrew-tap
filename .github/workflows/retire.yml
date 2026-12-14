@@ -1,0 +1,64 @@
+# Retires a tool from the tap (retire.sh): its formula is disabled, with a
+# reason, and pushed, as release.yml pushes a release's formula. Run by hand or
+# by factorium when a tool's repository is archived:
+#   gh workflow run retire.yml -R sunfmin/homebrew-tap -f name=<formula>
+# The default reason, "its repository is archived", is refused unless
+# sunfmin/<name> is archived. Undo: delete the disable! line in a commit here.
+name: retire
+run-name: retire ${{ inputs.name }}
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: The formula or cask to retire, Formula/<name>.rb or Casks/<name>.rb
+        required: true
+        type: string
+      because:
+        description: Why, as Homebrew prints it after "because"
+        required: false
+        default: its repository is archived
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: retire-${{ inputs.name }}
+  cancel-in-progress: false
+env:
+  NAME: ${{ inputs.name }}
+  BECAUSE: ${{ inputs.because || 'its repository is archived' }}
+jobs:
+  retire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: An archived reason names an archived repository
+        if: env.BECAUSE == 'its repository is archived'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$NAME" | grep -Eqx '[a-z0-9][a-z0-9-]*' || { echo "::error::'$NAME' is not a repo name"; exit 1; }
+          archived=$(gh repo view "sunfmin/$NAME" --json isArchived --jq .isArchived)
+          [ "$archived" = true ] || { echo "::error::sunfmin/$NAME is not archived ($archived)"; exit 1; }
+      - name: Disable the formula, write the README (retire.sh, readme.sh) and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A release's run may push meanwhile: each try starts again from main.
+          for i in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            .github/workflows/retire.sh . "$NAME" "$(date -u +%F)" "$BECAUSE"
+            .github/workflows/readme.sh write .
+            ruby -c Formula/"$NAME".rb 2>/dev/null || ruby -c Casks/"$NAME".rb
+            git add Formula Casks README.md
+            if git diff --cached --quiet; then
+              echo "$NAME is retired already"
+              exit 0
+            fi
+            git commit --quiet -m "$NAME: disabled, because $BECAUSE"
+            git push --quiet origin HEAD:main && { echo "retired $NAME"; exit 0; }
+            sleep $((i * 3))
+          done
+          echo "::error::could not push the retired $NAME"
+          exit 1

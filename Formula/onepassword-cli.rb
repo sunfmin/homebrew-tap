@@ -1,7 +1,8 @@
 class OnepasswordCli < Formula
-  desc "1Password CLI, op, from 1Password's own release archives"
+  desc "1Password's op CLI, repackaged from 1Password's own release archives"
   homepage "https://developer.1password.com/docs/cli"
-  # Written by optokens' packaging/release.sh op <version>; not edited by hand.
+  # Kept here by hand: optokens' release.sh wrote it until optokens dropped op
+  # (its ADR 0015), and no repo writes it now.
   license :cannot_represent
 
   on_macos do
