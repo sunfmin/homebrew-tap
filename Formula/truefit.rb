@@ -1,10 +1,11 @@
+# audience: agent
 class Truefit < Formula
   desc "Keeps a system's tests and models true to the real system"
   homepage "https://github.com/sunfmin/truefit"
   license "MIT"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.49/truefit-0.1.49-macos-universal.tar.gz"
-  sha256 "25f91bd559a2d7dab47bdad159ad53f641a449c6d4cde98b413a39942840d55b"
-  version "0.1.49"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.50/truefit-0.1.50-macos-universal.tar.gz"
+  sha256 "c8f345b313c559f30a3765ca33b77e0ba7d10c028fc4d13a55d07c72c7a3e4ce"
+  version "0.1.50"
 
   depends_on :macos
 
