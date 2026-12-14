@@ -1,8 +1,8 @@
 class ClaudeStallGuard < Formula
   desc "Kills genuine Claude Code hangs fast, keeping evidence of where it was blocked"
   homepage "https://github.com/sunfmin/claude-stall-guard"
-  url "https://github.com/sunfmin/claude-stall-guard/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "e56fc5cd1f3f518d102d9944579d10cbdd31c70acd13dbcfc8dffb699eeef86a"
+  url "https://github.com/sunfmin/claude-stall-guard/archive/refs/tags/v0.3.3.tar.gz"
+  sha256 "1667cb607e012c056b81ac20cabe81e77024069fb3aa3614a9bb428854c08f47"
   license "MIT"
 
   def install
