@@ -45,7 +45,7 @@ brew install md2json
 | [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
 | [`mattpocock-cli`](Formula/mattpocock-cli.rb) | An unofficial CLI for agents working with Matt Pocock's skills for design interviews, ticket planning and code review. |  |
 | [`md2json`](Formula/md2json.rb) | Markdown to JSON CLI (CommonMark + GFM via goldmark, mdast-style envelope) |  |
-| [`moonlight`](Formula/moonlight.rb) | moonlight |  |
+| [`moonlight`](Formula/moonlight.rb) | Looks up local screenshot review commands and checks a Moonlight install |  |
 | [`onepassword-cli`](Formula/onepassword-cli.rb) | 1Password's op CLI, repackaged from 1Password's own release archives |  |
 | [`optokens`](Formula/optokens.rb) | Keeps an agent's secrets in a 1Password vault through a service account |  |
 | [`pstack-cli`](Formula/pstack-cli.rb) | An unofficial CLI for agents using pstack to recall project decisions, compare benchmarks and verify changes. |  |
