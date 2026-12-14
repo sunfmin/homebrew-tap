@@ -1,9 +1,11 @@
 class TideCli < Formula
-  desc "tide-cli: agent-cli for MoonBit, the rules and the generator of command-line tools read first by an AI agent"
+  # audience: agent
+  # agent-when: Use when the user wants to build or design a CLI or command-line tool in MoonBit, wants a new subcommand of one, or is deciding such a CLI's output, errors or help. How every command-line tool (CLI) written in MoonBit is built here — read first by an AI agent, with pure packages proved by `moon prove`, a thin effect package, help as the only manual, one JSON object on stdout, no state in the process. Load it together with any general design skill, since it fixes the structure those leave open.
+  desc "Rules and generator for MoonBit CLIs whose help is the manual agents read first"
   homepage "https://github.com/sunfmin/tide-cli"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-cli-v0.1.45/tide-cli-0.1.45-macos-arm64.tar.gz"
-  sha256 "b1c92ee1dca17d12d407fb77d565557b87abcceaf5f8d0c1a546b2eab6b6faf8"
-  version "0.1.45"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-cli-v0.1.46/tide-cli-0.1.46-macos-arm64.tar.gz"
+  sha256 "d1af7e6351a95e9f6c586f348207517e01b4b709ced8aa0cf7bc129a7bca2cd5"
+  version "0.1.46"
 
   depends_on arch: :arm64
   depends_on :macos

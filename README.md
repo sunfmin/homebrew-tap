@@ -54,7 +54,7 @@ brew install md2json
 | [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
 | [`stablehand`](Formula/stablehand.rb) | Logs agent engine accounts in, tracks their usage and picks the next one to use |  |
 | [`testopt`](Formula/testopt.rb) | Find where a cargo-nextest suite's time goes, and check a faster suite kept its coverage |  |
-| [`tide-cli`](Formula/tide-cli.rb) | tide-cli: agent-cli for MoonBit, the rules and the generator of command-line tools read first by an AI agent |  |
+| [`tide-cli`](Formula/tide-cli.rb) | Rules and generator for MoonBit CLIs whose help is the manual agents read first |  |
 | [`tide-xcode`](Formula/tide-xcode.rb) | tide-xcode |  |
 | [`trot-cli`](Formula/trot-cli.rb) | Explores, records and replays a product's flows for regression QA |  |
 | [`truefit`](Formula/truefit.rb) | Keeps a system's tests and models true to the real system |  |
