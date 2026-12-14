@@ -58,7 +58,7 @@ brew install md2json
 | [`tide-xcode`](Formula/tide-xcode.rb) | tide-xcode |  |
 | [`trot-cli`](Formula/trot-cli.rb) | trot-cli: explores, records and replays a product's flows for an AI agent, keeping them under qa/ |  |
 | [`truefit`](Formula/truefit.rb) | Keeps a system's tests and models true to the real system |  |
-| [`wxread`](Formula/wxread.rb) | Agent CLI that reads WeChat for Mac 4.x directly |  |
+| [`wxread`](Formula/wxread.rb) | Reads WeChat for Mac 4.x data directly, for an agent |  |
 | [`zhiyuan`](Formula/zhiyuan.rb) | 查已授权的高考志愿数据：省份，以及分数和位次的互换 |  |
 | [`crochet-app`](Casks/crochet-app.rb) (cask) | Crochet patterns opened, checked, charted and followed along, for people |  |
 | [`quickrun`](Casks/quickrun.rb) (cask) | Menu-bar dictionary lookup tool with a global hotkey |  |
