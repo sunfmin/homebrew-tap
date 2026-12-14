@@ -29,7 +29,7 @@ brew install md2json
 | [`crochet`](Formula/crochet.rb) | Crochet patterns as text: compiled, checked, and every chart derived from them |  |
 | [`diskreap`](Formula/diskreap.rb) | Frees disk space on a Mac by rules in a private gist, deleting only what is safe |  |
 | [`docfit`](Formula/docfit.rb) | Keeps each of a repo's documents in its one home and within its size budget |  |
-| [`dockhand`](Formula/dockhand.rb) | Operate Mac development hosts and Linux relays |  |
+| [`dockhand`](Formula/dockhand.rb) | Onboards Mac dev hosts and Linux relays, and diagnoses Tailscale and Rex paths |  |
 | [`factorium-orca`](Formula/factorium-orca.rb) | Gives factorium's workers Orca workspaces and terminals |  |
 | [`factorium-rex`](Formula/factorium-rex.rb) | Gives factorium's workers Rex server workspaces and terminals |  |
 | [`factorium`](Formula/factorium.rb) | Runs coding agents unattended on one machine, from filed issue to landed change |  |
