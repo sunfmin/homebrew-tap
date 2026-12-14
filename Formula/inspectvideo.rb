@@ -1,7 +1,8 @@
 class Inspectvideo < Formula
-  desc "Turns an online video into text a model can fully understand"
+  # audience: agent
+  desc "Turns an online video into speech and on-screen text a model can answer from"
   homepage "https://github.com/sunfmin/inspectvideo"
-  version "0.2.4"
+  version "0.2.7"
 
   depends_on "ffmpeg"
   depends_on "llama.cpp"
@@ -10,22 +11,22 @@ class Inspectvideo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.4/inspectvideo-0.2.4-macos-arm64.tar.gz"
-      sha256 "1ee04b761c1da06a0480d0cf3dddc675f6228c17b123c23fd62395ff0b6f3465"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.7/inspectvideo-0.2.7-macos-arm64.tar.gz"
+      sha256 "6da9e507532383df039376034a5bda2d23f72a1bc0dbf7c8580e8950d9660f1a"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.4/inspectvideo-0.2.4-macos-x86_64.tar.gz"
-      sha256 "2d88b57f2e4c1bd46bd5f38540279b3747fc2cecf88b2ba22494d6ea1513e159"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.7/inspectvideo-0.2.7-macos-x86_64.tar.gz"
+      sha256 "555d6955867380efff9b7865c5d0c554873ff609407aa23056e91dae8a208911"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.4/inspectvideo-0.2.4-linux-arm64.tar.gz"
-      sha256 "114c853c5fb18dc94a5818f7f9933c6f4ea4fb3a826e69b8f3603512d83e5277"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.7/inspectvideo-0.2.7-linux-arm64.tar.gz"
+      sha256 "650e4bfa7264a91fb22557aafcf85ab5df7ed077ab44144beb47052c42952471"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.4/inspectvideo-0.2.4-linux-x86_64.tar.gz"
-      sha256 "ad2e75a12bcc9a4772f8ce596677e85da641a08100d6e607c607fe120371e362"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.7/inspectvideo-0.2.7-linux-x86_64.tar.gz"
+      sha256 "add8824b1f2de904691540055b26d0937dd7c4ff2eb4f8cd32a8d3422a81c3b2"
     end
   end
 
