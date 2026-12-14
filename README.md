@@ -40,7 +40,7 @@ brew install md2json
 | [`hkj`](Formula/hkj.rb) | Loads a Chanjet 好会计 backup into MySQL and answers questions about the books |  |
 | [`hoist`](Formula/hoist.rb) | Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets |  |
 | [`hostvitals`](Formula/hostvitals.rb) | Read-only observations of a Mac and its processes for agents |  |
-| [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into text a model can fully understand |  |
+| [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into speech and on-screen text a model can answer from |  |
 | [`kith-and-kin`](Formula/kith-and-kin.rb) | Keeps a team's relationships, chats and promises as plain text in git |  |
 | [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
 | [`mattpocock-cli`](Formula/mattpocock-cli.rb) | Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews |  |
