@@ -37,7 +37,7 @@ brew install md2json
 | [`frictionfit`](Formula/frictionfit.rb) | Finds where agents read a tool's source because its help fell short |  |
 | [`graduate`](Formula/graduate.rb) | Takes a demo to production, accounting for everything it does with evidence |  |
 | [`guild`](Formula/guild.rb) | Guild of specialist agents across several Macs | disabled: its repository is archived |
-| [`hkj`](Formula/hkj.rb) | Loads a Chanjet 好会计 backup into MySQL and answers questions about the books |  |
+| [`hkj`](Formula/hkj.rb) | Answers questions about a company's books from a Chanjet 好会计 backup |  |
 | [`hoist`](Formula/hoist.rb) | Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets |  |
 | [`hostvitals`](Formula/hostvitals.rb) | Reads a Mac's CPU, memory, disk and process health without changing anything |  |
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into speech and on-screen text a model can answer from |  |
