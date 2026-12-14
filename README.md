@@ -38,7 +38,7 @@ brew install md2json
 | [`graduate`](Formula/graduate.rb) | Takes a demo to production, accounting for everything it does with evidence |  |
 | [`guild`](Formula/guild.rb) | Guild of specialist agents across several Macs | disabled: its repository is archived |
 | [`hkj`](Formula/hkj.rb) | Loads a Chanjet 好会计 backup into MySQL and answers questions about the books |  |
-| [`hoist`](Formula/hoist.rb) | The hoist binary: parses a command into a Request, carries it to handle, prints its Answer |  |
+| [`hoist`](Formula/hoist.rb) | Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets |  |
 | [`hostvitals`](Formula/hostvitals.rb) | Read-only observations of a Mac and its processes for agents |  |
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into text a model can fully understand |  |
 | [`kith-and-kin`](Formula/kith-and-kin.rb) | A team's relationships as plain text in git, for AI agents |  |
