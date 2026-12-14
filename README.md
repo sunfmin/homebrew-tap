@@ -33,7 +33,7 @@ brew install md2json
 | [`factorium-orca`](Formula/factorium-orca.rb) | Gives factorium's workers Orca workspaces and terminals |  |
 | [`factorium-rex`](Formula/factorium-rex.rb) | Gives factorium's workers Rex server workspaces and terminals |  |
 | [`factorium`](Formula/factorium.rb) | Runs coding agents unattended on one machine, from filed issue to landed change |  |
-| [`flux-toolchain`](Formula/flux-toolchain.rb) | Flux refinement type checker for Rust, with liquid-fixpoint, z3 and huacnlee/cargo |  |
+| [`flux-toolchain`](Formula/flux-toolchain.rb) | Flux refinement type checker for Rust, with liquid-fixpoint and z3 |  |
 | [`frictionfit`](Formula/frictionfit.rb) | Finds where agents read a tool's source because its help fell short |  |
 | [`graduate`](Formula/graduate.rb) | Takes a demo to production, accounting for everything it does with evidence |  |
 | [`guild`](Formula/guild.rb) | Guild of specialist agents across several Macs | disabled: its repository is archived |
