@@ -194,6 +194,14 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
+            # A late run of an older version (a retry, a run that waited long
+            # for a runner) must not take the formula back from a newer one.
+            current=$(sed -n "s|.*/releases/download/$REPO-v\([0-9][0-9.]*\)/.*|\1|p" "$formula" 2>/dev/null | head -1)
+            if [ -n "$current" ] && [ "$current" != "$VERSION" ] \
+              && [ "$(printf '%s\n%s\n' "$current" "$VERSION" | sort -V | tail -1)" = "$current" ]; then
+              echo "::notice::the tap's formula is $REPO $current, newer than $VERSION: $release is published, the formula is left as it is"
+              exit 0
+            fi
             cp "$filled" "$formula"
             .github/workflows/readme.sh write .
             git add "$formula" README.md
