@@ -1,28 +1,29 @@
 class Hkj < Formula
-  desc "Loads a Chanjet 好会计 backup into MySQL and answers questions about the books"
+  # audience: agent
+  desc "Answers questions about a company's books from a Chanjet 好会计 backup"
   homepage "https://github.com/sunfmin/hkj"
-  version "0.1.23"
+  version "0.1.24"
 
   uses_from_macos "curl"
 
   on_macos do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.23/hkj-0.1.23-macos-arm64.tar.gz"
-      sha256 "ea0491571e207165b310068fb2c02a7320063823f992e69b88901c718334b52d"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.24/hkj-0.1.24-macos-arm64.tar.gz"
+      sha256 "c3ed5f239978c5ce24c888e0f1d104e0b1398618a809f5a9f0563ada50b0a0e8"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.23/hkj-0.1.23-macos-x86_64.tar.gz"
-      sha256 "6cf185af4b68813d69698d5383ddea7c1f084b6ff3f21f20251ae5f61066a1cf"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.24/hkj-0.1.24-macos-x86_64.tar.gz"
+      sha256 "c09db3bb0f8631997be22ee5b4466b0d34d474f88358fb1d9c5176c830ec4917"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.23/hkj-0.1.23-linux-arm64.tar.gz"
-      sha256 "74f1bd763e2891eb373251fe61183bb7a4174ceb8b6258564969729c5c419d69"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.24/hkj-0.1.24-linux-arm64.tar.gz"
+      sha256 "998e6df534d5c8aa3047f36985ab660f1a53cee57a70905f06671d184561253b"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.23/hkj-0.1.23-linux-x86_64.tar.gz"
-      sha256 "46519cf85f5a3e9b58c0bf174b6606b4b8aa57546481860e427eed05543d1449"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.24/hkj-0.1.24-linux-x86_64.tar.gz"
+      sha256 "4697d1a332e263bf8c8c9f8a6bd68a59c1ef8a28358c3dbff397223e40eda406"
     end
   end
 
