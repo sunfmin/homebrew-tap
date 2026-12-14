@@ -51,7 +51,7 @@ brew install md2json
 | [`pstack-cli`](Formula/pstack-cli.rb) | An unofficial CLI for agents using pstack to recall project decisions, compare benchmarks and verify changes. |  |
 | [`rolesmith`](Formula/rolesmith.rb) | Roles for any coding agent |  |
 | [`sesame`](Formula/sesame.rb) | Sign in to SaaS APIs from the terminal via OAuth and call their REST APIs |  |
-| [`slimfit`](Formula/slimfit.rb) | Keep a codebase small and its tests few, fast and strong |  |
+| [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
 | [`stablehand`](Formula/stablehand.rb) | One home for agent engine accounts: their logins and usage windows |  |
 | [`testopt`](Formula/testopt.rb) | Find where a cargo-nextest suite's time goes, and check a faster suite kept its coverage |  |
 | [`tide-cli`](Formula/tide-cli.rb) | tide-cli: agent-cli for MoonBit, the rules and the generator of command-line tools read first by an AI agent |  |
