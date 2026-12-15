@@ -3,9 +3,9 @@ class FactoriumRex < Formula
   # agent-when: Use when inspecting or troubleshooting factorium-rex commands, the Rex server workspace and terminal backend for factorium.
   desc "Gives factorium's workers Rex server workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-rex"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.17/factorium-rex-0.1.17-macos-arm64.tar.gz"
-  sha256 "4ba9c6222f3acd89b89c5bfe3dfc52577321fcd040c736ef404a7440f40c8262"
-  version "0.1.17"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.18/factorium-rex-0.1.18-macos-arm64.tar.gz"
+  sha256 "d280e2aa6ffb77095f6bac379362c9702bd8409a762970504f000342c4d8dbbe"
+  version "0.1.18"
 
   depends_on arch: :arm64
   depends_on :macos
