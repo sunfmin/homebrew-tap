@@ -3,9 +3,9 @@ class Docfit < Formula
   # agent-when: Use when a task asks to keep a repo's documents each in its one home and within its budget, i.e. to run or fix `docfit check`, register a document under a kind in `docfit.toml`, or set docfit up on a repo.
   desc "Keeps each of a repo's documents in its one home and within its size budget"
   homepage "https://github.com/sunfmin/docfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.121/docfit-0.1.121-macos-universal.tar.gz"
-  sha256 "742724bd4fdf9cfc69b01a51656d6a2aacb542329bb959dcc3fdb510bd9edab2"
-  version "0.1.121"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.122/docfit-0.1.122-macos-universal.tar.gz"
+  sha256 "9613e32323e60390037aed5238d094e22062ffd4b27171f92116ea1f57b7821c"
+  version "0.1.122"
 
   depends_on :macos
 
