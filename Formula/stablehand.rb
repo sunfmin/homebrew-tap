@@ -3,9 +3,9 @@ class Stablehand < Formula
   # agent-when: Use when a task logs an agent engine account in or checks that it is (Claude Code, Codex, pi, Kimi Code, agy, Grok, dsh), hands a session an account's login, reads or reports an account's usage windows and limits, or picks which engine, model and account the next session starts on.
   desc "Logs agent engine accounts in, tracks their usage and picks the next one to use"
   homepage "https://github.com/sunfmin/stablehand"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/stablehand-v0.1.144/stablehand-0.1.144-macos-universal.tar.gz"
-  sha256 "0fc5cab4f5ca34eec24556b2a2924e8d280bb6be706bb9e6011a3765d07fa8df"
-  version "0.1.144"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/stablehand-v0.1.145/stablehand-0.1.145-macos-universal.tar.gz"
+  sha256 "51c96a14f4344b468b5b26a48fac4f4059002621182e2e0a7b7efa4af793de56"
+  version "0.1.145"
 
   depends_on :macos
 
