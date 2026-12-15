@@ -3,20 +3,20 @@ class Hoist < Formula
   # agent-when: Use when a task puts a service's binary into production on cloud virtual machines, runs its database migration before a release, rolls a release onto its instances or back, reads what runs, or writes, checks or changes its hoist.toml (regions, scaling, load balancer, Postgres, bucket, the secrets its instances read from 1Password).
   desc "Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets"
   homepage "https://github.com/sunfmin/hoist"
-  version "0.1.103"
+  version "0.1.104"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.103/hoist-0.1.103-macos-universal.tar.gz"
-    sha256 "2ddeb81b36155fa1fe4bd8c9653f73c0c89db9a73857fd663a6ee7e7905e5b4b"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.104/hoist-0.1.104-macos-universal.tar.gz"
+    sha256 "a63acefe1e77067169616b55c431c6f333e9315e10bd73400e871b20b9539572"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.103/hoist-0.1.103-linux-arm64.tar.gz"
-      sha256 "72f52801640371b774a653f62cc4d3387ea8d787d80214edbb1471db2533e3b5"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.104/hoist-0.1.104-linux-arm64.tar.gz"
+      sha256 "6fd74d4e5bbb070ee09ada3c7d0760d79fee218a669982c2cfe1d603c92ee755"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.103/hoist-0.1.103-linux-x86_64.tar.gz"
-      sha256 "91cf5a9bf1b81963b710ede8bc9b336b3e6383b98aa381ed910a3a941445ad45"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hoist-v0.1.104/hoist-0.1.104-linux-x86_64.tar.gz"
+      sha256 "bbde30f8c90d5ba3659c50b9c6a652f8e064b0808506b40e2fd4a75ee5f0f7a3"
     end
   end
 
