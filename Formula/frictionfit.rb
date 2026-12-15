@@ -3,20 +3,20 @@ class Frictionfit < Formula
   # agent-when: Use when a task asks which tools' help agents found lacking on this host, i.e. where sessions read a tool's source (a checkout of factorium) instead of its help, or which tools agents missed (should have chosen and did not), or asks to count or show such frictions.
   desc "Finds where agents read a tool's source because its help fell short"
   homepage "https://github.com/sunfmin/frictionfit"
-  version "0.1.113"
+  version "0.1.114"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.113/frictionfit-0.1.113-macos-universal.tar.gz"
-    sha256 "edfa69d1fd3ca6c0e92c3d5bd85bd90753204b259169a11e7e0cc2c7bf8ca0f5"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.114/frictionfit-0.1.114-macos-universal.tar.gz"
+    sha256 "6312f5953847a04dcdf88b89eff894f212e2d7992baa76d96cc4cde33adaa72f"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.113/frictionfit-0.1.113-linux-arm64.tar.gz"
-      sha256 "c78f90f18b114f7b201f28dcf0327ed5b7bbb281fe356b8ac4aa7ee3ecbc3be0"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.114/frictionfit-0.1.114-linux-arm64.tar.gz"
+      sha256 "45ad680597f1a56d16f58816e5dd8ec307c3b87fee53cadb2709ff6bfa39aecd"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.113/frictionfit-0.1.113-linux-x86_64.tar.gz"
-      sha256 "f4ec5a6f305f28740b99a26f96dd114ebdef4b35e033341f75c21a4a48b1c44a"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.114/frictionfit-0.1.114-linux-x86_64.tar.gz"
+      sha256 "601651c6cfb55cdd7c6d7eddd271f73222325beca1e5480c8eb599739325d6a6"
     end
   end
 
