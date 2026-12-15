@@ -3,20 +3,20 @@ class Optokens < Formula
   # agent-when: Use when a command needs a secret (an API token, a key, a project's environment variables) on a host where optokens keeps them in a 1Password vault, or when a person must enter one.
   desc "Keeps an agent's secrets in a 1Password vault and runs commands with them set"
   homepage "https://github.com/sunfmin/optokens"
-  version "0.1.144"
+  version "0.1.145"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.144/optokens-0.1.144-macos-universal.tar.gz"
-    sha256 "404e87a739654bfb2c147fec2dc472f4754b713a8fcc695aeddfe4fd435bdb0c"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.145/optokens-0.1.145-macos-universal.tar.gz"
+    sha256 "057fbc815ae727fd78d27f6c1cbb0f846c52799725902af0b77b7b127c371510"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.144/optokens-0.1.144-linux-arm64.tar.gz"
-      sha256 "da4a25f68349ba2f3ad677f6201ac7ddb0b002f5882864615d4c822a3621b5b4"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.145/optokens-0.1.145-linux-arm64.tar.gz"
+      sha256 "82a006df6a8f65b996a58644795f3fd38694b5d66ad0d3e009fabea3790ab541"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.144/optokens-0.1.144-linux-x86_64.tar.gz"
-      sha256 "4355fe74d6e4b606d726223c586043333ac3b0cdcc5629a280ee07e958c9433c"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/optokens-v0.1.145/optokens-0.1.145-linux-x86_64.tar.gz"
+      sha256 "735a22e989780ed10ed2b80334282c39825f317292c01855e7f204c36b9364ba"
     end
   end
 
