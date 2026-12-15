@@ -3,9 +3,9 @@ class Slimfit < Formula
   # agent-when: Use when a task asks to keep a codebase small or its tests few, fast and strong, i.e. to run or fix `slimfit check`, take the next task from `slimfit next`, ratchet a baseline, pick or record mutants of a change, record a change's growth, or set slimfit up on a repo or a host.
   desc "Keeps a codebase small and its tests few, fast and strong"
   homepage "https://github.com/sunfmin/slimfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.214/slimfit-0.1.214-macos-universal.tar.gz"
-  sha256 "68a4634be05a97384c82295be06404ae53a88a00f03ed3b938d6a4c597acb423"
-  version "0.1.214"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.215/slimfit-0.1.215-macos-universal.tar.gz"
+  sha256 "1fdca42620edc7a5af2c7fa6f3a8b88fb73963a95d1612caeb5724742a5c4060"
+  version "0.1.215"
 
   depends_on :macos
 
