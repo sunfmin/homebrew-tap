@@ -3,20 +3,20 @@ class Lightbox < Formula
   # agent-when: Use when a task changes a screen or renders screenshots for a person to review, works out a product's flows, or acts on their review: `lightbox add` records them, every version of each, by repo and path, and the person's feedback comes back later as a factorium issue; `lightbox review` waits for their review and prints it; `lightbox alignment` says which screens they agree with, before you change one; `lightbox add-text` adds an expectation for them to accept or ignore; `lightbox feedback` and `lightbox done` read and close what the person said.
   desc "Puts screens before a person for review and brings their feedback back as issues"
   homepage "https://github.com/sunfmin/lightbox"
-  version "0.1.130"
+  version "0.1.131"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.130/lightbox-0.1.130-macos-universal.tar.gz"
-    sha256 "fe572f4f60130ec1af109f0a8c312e458b06a9d4d25b48baa754d74e3080daf9"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.131/lightbox-0.1.131-macos-universal.tar.gz"
+    sha256 "9f4aa80101433b29c256dfc018cb11577603699459ecb791a0420e2117eec30a"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.130/lightbox-0.1.130-linux-arm64.tar.gz"
-      sha256 "c8d5f1e052adebab95433d1601b46b80b14744cc70c9a60ff5107d08e40f7061"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.131/lightbox-0.1.131-linux-arm64.tar.gz"
+      sha256 "2aad0ae7b676691af7ced3123ecf0b3cf2a8b77ffc3df2233e6d132d6175ec6b"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.130/lightbox-0.1.130-linux-x86_64.tar.gz"
-      sha256 "2a659490d716ff582f0856ab42c11b29f821fd89cf0c7e7c91e8c813a0419ebd"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.131/lightbox-0.1.131-linux-x86_64.tar.gz"
+      sha256 "d52a8dcbd46c28650a4c703452a83f488986a72dc44ea81164034db7fc1ee587"
     end
   end
 
