@@ -1,11 +1,11 @@
 class TideCli < Formula
   # audience: agent
-  # agent-when: Use when the user wants to build or design a CLI or command-line tool in MoonBit, wants a new subcommand of one, or is deciding such a CLI's output, errors or help. How every command-line tool (CLI) written in MoonBit is built here — read first by an AI agent, with pure packages proved by `moon prove`, a thin effect package, help as the only manual, one JSON object on stdout, no state in the process. Load it together with any general design skill, since it fixes the structure those leave open.
+  # agent-when: Use when a task builds, designs, changes or fixes a CLI or command-line tool written in MoonBit (a repo with a `tide-cli.toml` holds one), be it a new tool, a new or changed subcommand, or its output, errors, help, `doctor`, tests, `gate.sh` or release. How every command-line tool (CLI) written in MoonBit is built here — read first by an AI agent, with pure packages proved by `moon prove`, a thin effect package, help as the only manual, one JSON object on stdout, no state in the process. Load it together with any general design skill, since it fixes the structure those leave open.
   desc "Rules and generator for MoonBit CLIs whose help is the manual agents read first"
   homepage "https://github.com/sunfmin/tide-cli"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-cli-v0.1.54/tide-cli-0.1.54-macos-arm64.tar.gz"
-  sha256 "2a7075b576750546022764e9253e7ee35eaba23379f76bda1eda8bd507e9e7f0"
-  version "0.1.54"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-cli-v0.1.55/tide-cli-0.1.55-macos-arm64.tar.gz"
+  sha256 "0913c7aef1efb5cc0810d820298939be902db2218d39281f6e1c5b669bebf1d8"
+  version "0.1.55"
 
   depends_on arch: :arm64
   depends_on :macos
