@@ -2,28 +2,28 @@ class Hkj < Formula
   # audience: agent
   desc "Answers questions about a company's books from a Chanjet 好会计 backup"
   homepage "https://github.com/sunfmin/hkj"
-  version "0.1.28"
+  version "0.1.29"
 
   uses_from_macos "curl"
 
   on_macos do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.28/hkj-0.1.28-macos-arm64.tar.gz"
-      sha256 "18135ebeee259e4010443b0c69e9429f18db485db953ffa489e6bbc02fb62d0e"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.29/hkj-0.1.29-macos-arm64.tar.gz"
+      sha256 "6a13a3d905e8c2ec989133b227eebd3954ee5bc11fde0e3ccfc698b8d86d3b07"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.28/hkj-0.1.28-macos-x86_64.tar.gz"
-      sha256 "f385ab7acc7d8a0b695cb9e0e106bc73955760667f5d0ccc762576040d529fc5"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.29/hkj-0.1.29-macos-x86_64.tar.gz"
+      sha256 "67be61ae49f61334448795af8d2221312fd42d7168d935c041aabaa259d1a88a"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.28/hkj-0.1.28-linux-arm64.tar.gz"
-      sha256 "f87aac706894a1ecb0fb0199a1ea00666d9c46257820dd8c920d70d8e3cc5118"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.29/hkj-0.1.29-linux-arm64.tar.gz"
+      sha256 "eb3f937013571acc947285b72ff92385b7ac6d8a347ff9532b0a03c17dc8590a"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.28/hkj-0.1.28-linux-x86_64.tar.gz"
-      sha256 "4f66cc75c3160521797d3c63ede2b13b5b7eeabe72cc2b5de7214f354b03c4d9"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/hkj-v0.1.29/hkj-0.1.29-linux-x86_64.tar.gz"
+      sha256 "b8143e70810af339abafd42c1bf3b01312675eddab59ade57da41e73ea9820e1"
     end
   end
 
