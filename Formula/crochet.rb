@@ -2,18 +2,18 @@ class Crochet < Formula
   # audience: agent
   desc "Compiles crochet patterns written as text, checks them and derives every chart"
   homepage "https://github.com/sunfmin/crochet"
-  version "0.1.19"
+  version "0.1.20"
 
   depends_on :macos
   depends_on "ffmpeg"
 
   on_arm do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.19/crochet-0.1.19-macos-arm64.tar.gz"
-    sha256 "d2799cd48dd04782fecfb8da37b52caaa505a3b8c95c90e63819e6986d50f7cf"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.20/crochet-0.1.20-macos-arm64.tar.gz"
+    sha256 "47d78f13c7ac63f5ced9868eb57d8f62a2b62e6a5c99c7f61c2b1f4c61eb5a26"
   end
   on_intel do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.19/crochet-0.1.19-macos-x86_64.tar.gz"
-    sha256 "a66ad370b3b94e09113c2cb5379143c49548a63fb67f3c6cdfc33a109df7f9af"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.20/crochet-0.1.20-macos-x86_64.tar.gz"
+    sha256 "8531b55cbfdf4286977b8a3cf4ff2164ea22e202787b8e3ddb94722eb29a2271"
   end
 
   def install
