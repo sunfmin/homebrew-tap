@@ -1,19 +1,20 @@
 class Crochet < Formula
   # audience: agent
+  # agent-when: Use when writing, checking or designing a crochet pattern (amigurumi in rounds, or rows), or drawing its symbol chart, its 3D shape, its written pattern in US, UK or Chinese terms, its tutorial page, video or photo, importing a written pattern, or opening one in the crochet app.
   desc "Compiles crochet patterns written as text, checks them and derives every chart"
   homepage "https://github.com/sunfmin/crochet"
-  version "0.1.20"
+  version "0.1.21"
 
   depends_on :macos
   depends_on "ffmpeg"
 
   on_arm do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.20/crochet-0.1.20-macos-arm64.tar.gz"
-    sha256 "62b2414dc8984fe096c962d2c30cf5ac6ee8d24f51191b2cff47d19d8c78a49c"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.21/crochet-0.1.21-macos-arm64.tar.gz"
+    sha256 "daee3e02a5d894ae1bae89cb556e748bcaddf96f684d6e3941a6d3f9a2564d93"
   end
   on_intel do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.20/crochet-0.1.20-macos-x86_64.tar.gz"
-    sha256 "c9dde3202de47be6634b1c44ed52c7732c584c8ecd90d9a47cade3cadb457522"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.21/crochet-0.1.21-macos-x86_64.tar.gz"
+    sha256 "fe02a953ca1ee651c969d20b2cea2351eeb100fe9283fca0fda2cd4b0a3ace59"
   end
 
   def install
