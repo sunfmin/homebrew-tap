@@ -3,20 +3,20 @@ class Lightbox < Formula
   # agent-when: Use when asked to design, plan or change a page or screen of an app or website (layout, navigation, a button, a label), before you propose the change; when a task renders screenshots for a person to review, works out a product's flows, or acts on their review; or when screenshots a gate drew never reach them. `lightbox alignment` says which screens they agree with; `lightbox add` records screenshots, feedback comes back as an issue; `lightbox review` waits for it; `lightbox feedback` and `done` read and close it; `lightbox add-text` adds an expectation.
   desc "Puts screens before a person for review and brings their feedback back as issues"
   homepage "https://github.com/sunfmin/lightbox"
-  version "0.1.141"
+  version "0.1.142"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.141/lightbox-0.1.141-macos-universal.tar.gz"
-    sha256 "ecea0acdad71e219fb639203dc9bcef36aa337f5763a6a05a4ee57aa09c6edba"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.142/lightbox-0.1.142-macos-universal.tar.gz"
+    sha256 "826ee14797f31830b4f541b5987c1d3034e3d5fadb6044b0a096a6dc87663847"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.141/lightbox-0.1.141-linux-arm64.tar.gz"
-      sha256 "fb62375ef8214ea3ba8116eacd7b0bcf41be7a54bf97d8457f9e6365ad156fce"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.142/lightbox-0.1.142-linux-arm64.tar.gz"
+      sha256 "9bfd9cf89b91f79df4002a3589f6d6094d0a72046f87f2e0c9fd70daf894ae9d"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.141/lightbox-0.1.141-linux-x86_64.tar.gz"
-      sha256 "a29c5c93b4d2597ddd295c2574cfb1285fac88ed2278efec777cfacf8ce48bfb"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.142/lightbox-0.1.142-linux-x86_64.tar.gz"
+      sha256 "df10b8c68abd05e5c4326a5de666bd69da486498b4dc60de8aecabd5a281848f"
     end
   end
 
