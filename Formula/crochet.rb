@@ -9,11 +9,11 @@ class Crochet < Formula
 
   on_arm do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.18/crochet-0.1.18-macos-arm64.tar.gz"
-    sha256 "3721a60a29f98d7078f957f6b51c1a11879216e6989dc1d0ef06683a7a811754"
+    sha256 "dc0cbf8f083aa807667ef6c9975fd3aa43babe7c6d6a628f29f7c92df57c3217"
   end
   on_intel do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v0.1.18/crochet-0.1.18-macos-x86_64.tar.gz"
-    sha256 "4c456d7672108e42d692d00f75b3e36ffa380e16e12c66fab633bc7d6e0ca5d3"
+    sha256 "b0ac5d802d60cde48410212d66ebfedbabccfc8caa79102d3d582f3d4cfaaa49"
   end
 
   def install
