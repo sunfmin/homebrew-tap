@@ -2,7 +2,7 @@ class Inspectvideo < Formula
   # audience: agent
   desc "Turns an online video into speech and on-screen text a model can answer from"
   homepage "https://github.com/sunfmin/inspectvideo"
-  version "0.2.10"
+  version "0.2.11"
 
   depends_on "ffmpeg"
   depends_on "llama.cpp"
@@ -11,22 +11,22 @@ class Inspectvideo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-macos-arm64.tar.gz"
-      sha256 "0e1e2baa6a89ab35dc461d2924a08df19b4757b0addc53ef5e64fc9dc968d240"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.11/inspectvideo-0.2.11-macos-arm64.tar.gz"
+      sha256 "77cb48226b38a05fcbef5bbe6b6375d598aa8edf114e9da3266e056eff3970e5"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-macos-x86_64.tar.gz"
-      sha256 "a435a078b433af52b3fc791c229436eb035d22114f2c4bf6dfd6db46d89a81cb"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.11/inspectvideo-0.2.11-macos-x86_64.tar.gz"
+      sha256 "485490204dcc0f97860de1ddca7328c3eb78ee16b257290d26681530f051261d"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-linux-arm64.tar.gz"
-      sha256 "9cfa12b6a85e656b7bd7c78b4c3a2a4a7bcb11e9e8f18a41130dbbd637203534"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.11/inspectvideo-0.2.11-linux-arm64.tar.gz"
+      sha256 "bf7b8f1cf69bc5b04825c2a2f33411c06669fef8c8b58274de0234258bc56b38"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.10/inspectvideo-0.2.10-linux-x86_64.tar.gz"
-      sha256 "751d8fc86ac0a4798e00e84f91192907d3075492fb7c9da313db5198105f7f90"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/inspectvideo-v0.2.11/inspectvideo-0.2.11-linux-x86_64.tar.gz"
+      sha256 "524445717203d8f539b34a3bb169fedfbaec48723cf9f77be140562eb7d49660"
     end
   end
 
