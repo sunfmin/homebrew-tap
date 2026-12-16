@@ -3,9 +3,9 @@ class Docfit < Formula
   # agent-when: Use when a task writes or edits a repo's documents (an ADR, README, CLAUDE.md, AGENTS.md, GLOSSARY.md, a skill), before the first edit, to see what each may hold and how long it may be; or asks to shorten one, move its content to its one home or fix its broken pointers, run or fix `docfit check`, take a task from `docfit next`, register a document in `docfit.toml`, or set docfit up on a repo.
   desc "Keeps each of a repo's documents in its one home and within its size budget"
   homepage "https://github.com/sunfmin/docfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.133/docfit-0.1.133-macos-universal.tar.gz"
-  sha256 "921407f69e3392925a20dfa5be15b76639dfd4ab9c9bc27e30e73fcbacdb953e"
-  version "0.1.133"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.134/docfit-0.1.134-macos-universal.tar.gz"
+  sha256 "6d56df384609b22863eeb1b43e440de890530a9b79342bf71b802ca7b102d47c"
+  version "0.1.134"
 
   depends_on :macos
 
