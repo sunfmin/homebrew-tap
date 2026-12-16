@@ -3,20 +3,20 @@ class Graduate < Formula
   # agent-when: Use when a demo (a prototype someone built to show an idea) is being taken to a production product, to pin the demo, inventory what it does with evidence, and account for each item in the product: taken over, dropped by a decision, or owed by an issue.
   desc "Takes a demo to production, accounting for everything it does with evidence"
   homepage "https://github.com/sunfmin/graduate"
-  version "0.1.105"
+  version "0.1.106"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.105/graduate-0.1.105-macos-universal.tar.gz"
-    sha256 "36716f92815d20152a82f32435d0e1bb4f84d9e9c8776ff59a691f3b43573c27"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.106/graduate-0.1.106-macos-universal.tar.gz"
+    sha256 "8a51dac40e1788abbde34174899db61a039a35d431b855dc3ce609e935dae4ec"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.105/graduate-0.1.105-linux-arm64.tar.gz"
-      sha256 "831f1bd531c1b7d172a38db2eca43a80aed2c4dcfc36c92d4fa0fc1f5c851ab2"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.106/graduate-0.1.106-linux-arm64.tar.gz"
+      sha256 "7323ecae4b5fed3218d68f9c5dd2bd7b17e38b51bce167fe12bda3a9a516133a"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.105/graduate-0.1.105-linux-x86_64.tar.gz"
-      sha256 "f4238cfb8960c1c09ac7618629e00ced80595ce93ce08eeeb29ed2966c68c546"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/graduate-v0.1.106/graduate-0.1.106-linux-x86_64.tar.gz"
+      sha256 "b57d15205d1668779ad8bc1567525f00f48c8e2ae6583444c96f76bfe0f5f85a"
     end
   end
 
