@@ -51,6 +51,7 @@ brew install md2json
 | [`pstack-cli`](Formula/pstack-cli.rb) | Runs pstack's skills as steps: transcript recall, decision logs, eval scoring |  |
 | [`rolesmith`](Formula/rolesmith.rb) | Installs roles from git libraries into any coding agent and keeps them current |  |
 | [`sesame`](Formula/sesame.rb) | Signs in to SaaS APIs over OAuth and calls their REST endpoints |  |
+| [`simhangar`](Formula/simhangar.rb) | A pool of trimmed iOS simulators, each lease with only the services it needs |  |
 | [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
 | [`stablehand`](Formula/stablehand.rb) | Logs agent engine accounts in, tracks their usage and picks the next one to use |  |
 | [`testopt`](Formula/testopt.rb) | Finds where a nextest suite's time goes and checks a faster one keeps coverage |  |
