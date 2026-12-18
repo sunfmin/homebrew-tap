@@ -46,6 +46,7 @@ brew install md2json
 | [`mattpocock-cli`](Formula/mattpocock-cli.rb) | Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews |  |
 | [`md2json`](Formula/md2json.rb) | Converts Markdown (CommonMark + GFM) to an mdast-style JSON tree |  |
 | [`moonlight`](Formula/moonlight.rb) | Looks up local screenshot review commands and checks a Moonlight install |  |
+| [`moontractor`](Formula/moontractor.rb) | Carry mandates across agent sessions and track evidence for each outcome |  |
 | [`onepassword-cli`](Formula/onepassword-cli.rb) | 1Password's op CLI, repackaged from 1Password's own release archives |  |
 | [`optokens`](Formula/optokens.rb) | Keeps an agent's secrets in a 1Password vault and runs commands with them set |  |
 | [`pstack-cli`](Formula/pstack-cli.rb) | Runs pstack's skills as steps: transcript recall, decision logs, eval scoring |  |
