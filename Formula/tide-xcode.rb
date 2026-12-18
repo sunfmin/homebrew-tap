@@ -4,7 +4,7 @@ class TideXcode < Formula
   desc "Generates and upgrades SwiftUI apps, their screens designed and reviewed first"
   homepage "https://github.com/sunfmin/tide-xcode"
   url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.108/tide-xcode-0.1.108-macos-arm64.tar.gz"
-  sha256 "23268a68af6bb40b56120631a0fa80dce3a7e3e789652f0d3339660a1cb1a02f"
+  sha256 "b63d9389cf669d875ea7dc67b328d99eeb1184a06011a92783f4e57392fe3f52"
   version "0.1.108"
 
   depends_on arch: :arm64
