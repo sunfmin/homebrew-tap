@@ -3,9 +3,9 @@ class FactoriumRex < Formula
   # agent-when: Use when a task on a host whose factorium backend is Rex needs a separate or fresh git worktree (a scratch tree to run or time a gate in, a baseline to compare against, a clean checkout to try a change in), or must list or remove one, instead of `git worktree add` or `git clone`; or when inspecting or troubleshooting the Rex worktrees and terminals factorium's workers run in.
   desc "Gives factorium's workers Rex server workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-rex"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.26/factorium-rex-0.1.26-macos-arm64.tar.gz"
-  sha256 "1c1d7454bde3ea34234c3c89c7278338b14e158060768f6d421cea4e75de7e90"
-  version "0.1.26"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.27/factorium-rex-0.1.27-macos-arm64.tar.gz"
+  sha256 "092dbfde3b478ad9aa79cda85bd37b3c2a8e2abfcd59cb89abe254ccce5aedce"
+  version "0.1.27"
 
   depends_on arch: :arm64
   depends_on :macos
