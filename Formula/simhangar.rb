@@ -3,9 +3,9 @@ class Simhangar < Formula
   # agent-when: Use when a task runs an app, its tests or its screenshots in an iOS or iPadOS simulator on a Mac where simhangar is installed, or needs a simulator with push, photos or another system feature on, instead of creating, booting or erasing one with `xcrun simctl`; or asks why a simulator lease waits, or how many simulators run at once.
   desc "A pool of trimmed iOS simulators, each lease with only the services it needs"
   homepage "https://github.com/sunfmin/simhangar"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/simhangar-v0.1.2/simhangar-0.1.2-macos-arm64.tar.gz"
-  sha256 "8d52fdbb3fd1317d1a1e37a670cc8a8014314e603f86ba55c335e8f47f689df4"
-  version "0.1.2"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/simhangar-v0.1.3/simhangar-0.1.3-macos-arm64.tar.gz"
+  sha256 "211154cefcc9500a0c29adfd0eaf906f193b862696d88b3cb45ea04b0f607371"
+  version "0.1.3"
 
   depends_on arch: :arm64
   depends_on :macos
