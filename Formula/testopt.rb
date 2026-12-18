@@ -3,17 +3,17 @@ class Testopt < Formula
   # agent-when: Use when a task asks to make a Rust cargo-nextest suite faster without losing coverage, i.e. to find which tests cost the most wall time and why (fixed waits, processes, setup), time one test on a loaded host, see which tests cover the same lines, check a change kept every covered line, or resume an optimization from its ledger.
   desc "Finds where a nextest suite's time goes and checks a faster one keeps coverage"
   homepage "https://github.com/sunfmin/testopt"
-  version "0.1.5"
+  version "0.1.6"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/sunfmin/testopt/releases/download/v0.1.5/testopt-0.1.5-macos-arm64.tar.gz"
-    sha256 "4e3bb86148483b173a2ccd0ea8aeaaa3c6cf36c18af97151bf94a06a9cef9073"
+    url "https://github.com/sunfmin/testopt/releases/download/v0.1.6/testopt-0.1.6-macos-arm64.tar.gz"
+    sha256 "ddb23566ee738b39917cb53f3c9497c76c3870156ee2566f19971d9606642feb"
   end
   on_intel do
-    url "https://github.com/sunfmin/testopt/releases/download/v0.1.5/testopt-0.1.5-macos-x86_64.tar.gz"
-    sha256 "735a0ba45f305ff35b289813fa740027a2f3e215afa87472d233308a010f78a4"
+    url "https://github.com/sunfmin/testopt/releases/download/v0.1.6/testopt-0.1.6-macos-x86_64.tar.gz"
+    sha256 "860e0a71388805227e25062de3801c16f9d24b186453c0ad88b922114d0a4118"
   end
 
   def install
