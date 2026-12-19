@@ -3,9 +3,9 @@ class Moontractor < Formula
   # agent-when: Use when asked to follow an outcome across sessions, hand off a mandate, verify completion from evidence, or inspect Moon Tractor jobs and changes.
   desc "Carry mandates across agent sessions and track evidence for each outcome"
   homepage "https://github.com/sunfmin/moontractor"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/moontractor-v0.1.30/moontractor-0.1.30-macos-arm64.tar.gz"
-  sha256 "5c8efde04429fc5dce801c273ec39807d189fc4fc1d848323f4c530ca4fe1b84"
-  version "0.1.30"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/moontractor-v0.1.31/moontractor-0.1.31-macos-arm64.tar.gz"
+  sha256 "f98ee12ac55166c6c21eed8a666908e3644365e2b098759758db53f4ce241a2e"
+  version "0.1.31"
 
   depends_on arch: :arm64
   depends_on :macos
