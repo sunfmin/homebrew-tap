@@ -3,9 +3,9 @@ class TideXcode < Formula
   # agent-when: Use when generating, upgrading or working on SwiftUI apps for iOS, iPadOS and macOS whose interactive screens are developed and reviewed before live services are integrated: a project that keeps your edits, Apple's design guidance offline, a checked design system, and the independent review every UI change passes.
   desc "Generates and upgrades SwiftUI apps, their screens designed and reviewed first"
   homepage "https://github.com/sunfmin/tide-xcode"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.134/tide-xcode-0.1.134-macos-arm64.tar.gz"
-  sha256 "ece18eed8e43e9a6b30a7203505f61f40002f540604cdb8e4ade801d7d99f2f9"
-  version "0.1.134"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.135/tide-xcode-0.1.135-macos-arm64.tar.gz"
+  sha256 "fcafe19146731fba58d328305d187e5e4d230aad910454ad1245ac43052d9a5e"
+  version "0.1.135"
 
   depends_on arch: :arm64
   depends_on :macos
