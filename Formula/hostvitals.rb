@@ -3,18 +3,18 @@ class Hostvitals < Formula
   # agent-when: Use when asked what is using a Mac's CPU, memory, disk, network or battery, why the Mac is slow, hot or its fans loud, or to profile a process ("profile PID"). Observes them read-only; not for downloads, speed tests or disk-space cleanup.
   desc "Reads a Mac's CPU, memory, disk and process health without changing anything"
   homepage "https://github.com/sunfmin/hostvitals"
-  version "0.1.31"
+  version "0.1.32"
   license "MIT"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.31/hostvitals-0.1.31-macos-arm64.tar.gz"
-    sha256 "f3249a66a7f58ade1990e8bf4f9c4db241a8d9b64acb4ee7fb1181f774627eb9"
+    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.32/hostvitals-0.1.32-macos-arm64.tar.gz"
+    sha256 "a9dd835c9dec7d4de22d2df6e59cfca4d0e7213be469745d34435a7f64deff63"
   end
   on_intel do
-    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.31/hostvitals-0.1.31-macos-x86_64.tar.gz"
-    sha256 "f12416f5d64b74a6f629a8c67d0e93a076105b74e8da3fa42dd670d4c3e139ca"
+    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.32/hostvitals-0.1.32-macos-x86_64.tar.gz"
+    sha256 "1e475db739a94ba52dc18b3cf5c621edc52e60bc13cbbd99d2ea44b08c9bea7c"
   end
 
   def install
