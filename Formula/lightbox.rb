@@ -7,16 +7,16 @@ class Lightbox < Formula
 
   on_macos do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.152/lightbox-0.1.152-macos-universal.tar.gz"
-    sha256 "d19c7e19f5086240836a8e1cf464a8d0eeba768280e445f8bca052f914f35b2b"
+    sha256 "eebe92328eaf272d2cce4b6a013b5679c4364ae2373279eae00f95cc0d176e98"
   end
   on_linux do
     on_arm do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.152/lightbox-0.1.152-linux-arm64.tar.gz"
-      sha256 "25029dc3450cf44c0c1d354fde5f5c24842da1c1ea0370afc55bddbf140fa72c"
+      sha256 "a3456f243492ff9ff9be2abcfce026ee0606b3530007a1ccde98332fede03c97"
     end
     on_intel do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.152/lightbox-0.1.152-linux-x86_64.tar.gz"
-      sha256 "2a154ffd88f46da2d4ba35f231f4a27950649a72900f31017bc216af39c24489"
+      sha256 "cd785b2a373653e7d6fb9f4fa0500cf5a742c6b96516268fb5649484805cd46e"
     end
   end
 
