@@ -36,7 +36,21 @@ formula() {
     from="https://github.com/$TAP/releases/download/$repo-$tag/"
     grep -qF "url \"$from" "$f" || { echo "atomgit: $f's url is not under $from" >&2; exit 1; }
     sed -e "s|url \"$from|url \"$HOST/$OWNER/$repo/releases/download/$tag/|" \
+        -e "s|url \"https://github.com/sunfmin/$repo/releases/download/$tag/|url \"$HOST/$OWNER/$repo/releases/download/$tag/|" \
         -e "s|^\( *homepage \)\"https://github.com/sunfmin/$repo\"|\1\"$HOST/$OWNER/$repo\"|" "$f"
+}
+
+check_assets() {
+    # Each OS or architecture has its own URL and digest.
+    awk '/^[[:space:]]*url "/ { file=$2; sub(/.*\//, "", file); gsub(/"/, "", file) }
+         /^[[:space:]]*sha256 "/ && file { gsub(/"/, "", $2); print file, $2; file="" }
+         END { if (file) exit 1 }' "$1" >"$2/.checks" || return 1
+    [ -s "$2/.checks" ] || return 1
+    while read -r file expected; do
+        [ -f "$2/$file" ] || { echo "atomgit: missing $file" >&2; return 1; }
+        actual=$(shasum -a 256 "$2/$file" | cut -d' ' -f1)
+        [ "$actual" = "$expected" ] || { echo "atomgit: wrong hash for $file" >&2; return 1; }
+    done <"$2/.checks"
 }
 
 readme() {
@@ -104,10 +118,7 @@ mirror() {
 
     # 3. The formula, its archive the same bytes as this tap's.
     formula "$ghtap/Formula/$repo.rb" "$repo" "$tag" >"$tap/Formula/$repo.rb"
-    url=$(sed -n 's/^ *url "\(.*\)"$/\1/p' "$tap/Formula/$repo.rb")
-    sha=$(shasum -a 256 "$assets/$(basename "$url")" | cut -d' ' -f1)
-    grep -qF "sha256 \"$sha\"" "$tap/Formula/$repo.rb" \
-        || { echo "atomgit: $TAP's Formula/$repo.rb is not $tag's archive (sha256 $sha)" >&2; exit 1; }
+    check_assets "$tap/Formula/$repo.rb" "$assets"
     ruby -c "$tap/Formula/$repo.rb" >/dev/null
     readme "$tap/README.md" "$repo" "$version"
     git -C "$tap" config user.name "github-actions[bot]"
@@ -141,10 +152,11 @@ cmd=${1:-}
 case $cmd in
 mirror) [ $# -eq 4 ] || cmd= ;;
 formula | readme) [ $# -eq 3 ] || cmd= ;;
+check_assets) [ $# -eq 2 ] || cmd= ;;
 *) cmd= ;;
 esac
 [ -n "$cmd" ] || {
-    echo "usage: atomgit.sh mirror <repo> <vX.Y.Z> <tap-checkout> <tool-checkout> | formula <formula> <repo> <vX.Y.Z> | readme <readme> <repo> <X.Y.Z>" >&2
+    echo "usage: atomgit.sh mirror <repo> <vX.Y.Z> <tap-checkout> <tool-checkout> | formula <formula> <repo> <vX.Y.Z> | readme <readme> <repo> <X.Y.Z> | check_assets <formula> <dir>" >&2
     exit 2
 }
 "$cmd" "$@"
