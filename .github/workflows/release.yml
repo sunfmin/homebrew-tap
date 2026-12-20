@@ -171,9 +171,10 @@ jobs:
           url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$archive
           formula=Formula/$REPO.rb
           filled=$RUNNER_TEMP/$REPO.rb
-          sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$OUT/$REPO.rb" >"$filled"
+          .github/workflows/linux.sh "$REPO" "$TAG" "$OUT/$REPO.rb" >"$RUNNER_TEMP/platforms.rb"
+          sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$RUNNER_TEMP/platforms.rb" >"$filled"
           cp "$filled" "$formula"
-          ! grep -n '@URL@\|@SHA256@' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
+          ! grep -n '@URL@\|@SHA256@\|@LINUX_' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
           grep -qF "\"$sha\"" "$formula" && grep -qF "\"$url\"" "$formula" \
             || { echo "::error::$OUT/$REPO.rb has no url \"@URL@\" and sha256 \"@SHA256@\""; exit 1; }
           ruby -c "$formula" >/dev/null

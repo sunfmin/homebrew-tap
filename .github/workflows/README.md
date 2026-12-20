@@ -100,3 +100,13 @@ repository: for one, see it archived yourself (`gh repo view sunfmin/<name>
 --json isArchived`) and add `-f checked=true`. Where the run can read the
 repository, its own answer decides, checked or not (`archived.sh`). Undo: delete the `disable!` line in a
 commit here.
+
+## Linux archives in Tide formulas
+
+Tide formulas can also declare Linux arm64 and x86_64 URLs under the
+tool's own tagged GitHub release. The signed macOS archive still comes
+from the tap. `linux.sh` fills `@LINUX_ARM64_SHA256@` and
+`@LINUX_X86_64_SHA256@` only after both downloads match the release's
+`SHA256SUMS`. Formulas without these placeholders pass through unchanged.
+The AtomGit mirror rewrites both origins and checks each archive against
+its own hash.
