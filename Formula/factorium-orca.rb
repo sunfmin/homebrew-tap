@@ -4,7 +4,7 @@ class FactoriumOrca < Formula
   desc "Gives factorium's workers Orca workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-orca"
   url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.20/factorium-orca-0.1.20-macos-arm64.tar.gz"
-  sha256 "09978ca47dc0d47d73d7df20ac5c7646885f24f7e4ffb8321db6c0e55087ed47"
+  sha256 "fce3c7524a91f3c88b37dd99180cf79b3149ad95543c165c9adf68cd36f5a77e"
   version "0.1.20"
 
   depends_on arch: :arm64
