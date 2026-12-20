@@ -3,9 +3,9 @@ class Moonlight < Formula
   # agent-when: Use when the user names Moonlight, the browser page where they review an app's screenshots and drive its live screens (现场), or says that page won't open, shows no 现场 or can't take notes (不能标注); or when a task puts PNGs or captures on it, starts its server, reads or answers the notes and approvals left there, asks the owner to approve a screen or flow, or follows a context copied from it (复制上下文).
   desc "Looks up local screenshot review commands and checks a Moonlight install"
   homepage "https://github.com/sunfmin/moonlight"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/moonlight-v0.1.37/moonlight-0.1.37-macos-arm64.tar.gz"
-  sha256 "f5675084ece7be931a8891ab4b66dd4a4a3f37e3f38ee248fe09ae72a1caca87"
-  version "0.1.37"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/moonlight-v0.1.38/moonlight-0.1.38-macos-arm64.tar.gz"
+  sha256 "0158952563d18fbb056a7f0ed5720ffc4063b0f356e9ecd16abec882b5523d39"
+  version "0.1.38"
 
   depends_on arch: :arm64
   depends_on :macos
