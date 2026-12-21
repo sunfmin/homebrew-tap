@@ -4,7 +4,7 @@ class Factorium < Formula
   desc "Runs coding agents unattended on one machine, from filed issue to landed change"
   homepage "https://github.com/sunfmin/factorium"
   url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-v0.1.426/factorium-0.1.426-macos-universal.tar.gz"
-  sha256 "535149facd486b30b0bbfebb77b35450144e65bbc6a61193d1818a6b179e981d"
+  sha256 "44ed8830575fe3c95938238eff2453def1e1dc8c6def21b19fa40064faf91f88"
   version "0.1.426"
 
   depends_on :macos
