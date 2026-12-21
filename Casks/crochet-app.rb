@@ -1,6 +1,6 @@
 cask "crochet-app" do
-  version "0.1.28"
-  sha256 "f648c9f873490b03a4988e1a5b56a711321e64a4571d9e86ee7ee66f9ee02427"
+  version "0.1.29"
+  sha256 "6b28eb4dc48a8d6c28ccdf9c9ed1dab3d14af2a8750811a95181369eafe21bdd"
 
   url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v#{version}/crochet-app-#{version}-macos.zip"
   name "crochet"
