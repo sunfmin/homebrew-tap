@@ -62,6 +62,7 @@ brew install md2json
 | [`truefit`](Formula/truefit.rb) | Keeps a system's tests and models true to the real system |  |
 | [`wxread`](Formula/wxread.rb) | Reads WeChat for Mac 4.x data directly, for an agent |  |
 | [`zhiyuan`](Formula/zhiyuan.rb) | 查已授权的高考志愿数据：省份，以及分数和位次的互换 |  |
+| [`adminpilot`](Casks/adminpilot.rb) (cask) | Toggle temporary administrator access from the menu bar with SAP Privileges |  |
 | [`crochet-app`](Casks/crochet-app.rb) (cask) | Crochet patterns opened, checked, charted and followed along, for people |  |
 | [`quickrun`](Casks/quickrun.rb) (cask) | Menu-bar dictionary lookup tool with a global hotkey |  |
 <!-- END formulae -->
