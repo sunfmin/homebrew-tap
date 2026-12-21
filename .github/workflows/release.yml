@@ -10,6 +10,8 @@
 # binaries hold: `x86_64 arm64` (universal, the default) or `arm64` (Apple
 # silicon only; its formula carries `depends_on arch: :arm64`), read by
 # arch.sh, which arch_test.sh tests.
+# AdminPilot builds an app on a separate runner. The same identity signs it.
+# After stapling, publish its ZIP and prepare a Cask branch for a tested PR.
 #
 # This is the one place that signs, and these are the only copies of the
 # signing secrets: DEVELOPER_ID_P12_BASE64 / DEVELOPER_ID_P12_PASSWORD (the
@@ -50,6 +52,34 @@ env:
   ARCHS: ${{ inputs.archs || 'x86_64 arm64' }}
   IDENTITY: 'Developer ID Application: FENGMIN SUN (HL27PWAKDF)'
 jobs:
+  app:
+    if: inputs.repo == 'adminpilot'
+    permissions:
+      contents: read
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - name: Validate the app release
+        run: |
+          [[ "$REPO" == adminpilot && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$ARCHS" == 'x86_64 arm64' ]]
+      - uses: actions/checkout@v4
+        with:
+          repository: sunfmin/AdminPilot
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Build and test without signing credentials
+        run: |
+          xcodebuild -version
+          curl -fsSL --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.45.4/xcodegen.zip -o "$RUNNER_TEMP/gen.zip"
+          echo "090ec29491aad50aec10631bf6e62253fed733c50f3aab0f5ffc86bc170bdbef  $RUNNER_TEMP/gen.zip" | shasum -a 256 -c -
+          ditto -x -k "$RUNNER_TEMP/gen.zip" "$RUNNER_TEMP/tools"
+          PATH="$RUNNER_TEMP/tools/xcodegen/bin:$PATH" packaging/release.sh build "$TAG" "$RUNNER_TEMP/out"
+          ditto -c -k "$RUNNER_TEMP/out" "$RUNNER_TEMP/app.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: ${{ runner.temp }}/app.zip
+          retention-days: 1
   fits:
     if: inputs.repo == 'slimfit' || inputs.repo == 'docfit' || inputs.repo == 'truefit'
     uses: ./.github/workflows/fit.yml
@@ -60,8 +90,10 @@ jobs:
       ref: refs/tags/${{ inputs.tag }}
       tag: ${{ inputs.tag }}
   release:
-    needs: fits
-    if: ${{ !cancelled() && (needs.fits.result == 'success' || needs.fits.result == 'skipped') }}
+    needs: [fits, app]
+    if: >-
+      !cancelled() && (needs.fits.result == 'success' || needs.fits.result == 'skipped')
+      && (needs.app.result == 'success' || (inputs.repo != 'adminpilot' && needs.app.result == 'skipped'))
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -78,6 +110,7 @@ jobs:
       - name: What the release holds (arch.sh)
         run: tap/.github/workflows/arch.sh env "$ARCHS" >>"$GITHUB_ENV"
       - name: Check out the tool at its tag
+        if: inputs.repo != 'adminpilot'
         uses: actions/checkout@v4
         with:
           repository: sunfmin/${{ inputs.repo }}
@@ -86,6 +119,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Build (the tool's packaging/release.sh build)
+        if: inputs.repo != 'adminpilot'
         working-directory: tool
         run: |
           s=$(date +%s)
@@ -93,6 +127,22 @@ jobs:
           test -f "$OUT/$REPO.rb" || { echo "::error::the build left no $REPO.rb"; exit 1; }
           "$GITHUB_WORKSPACE/tap/.github/workflows/arch.sh" formula "$ARCHS" "$OUT/$REPO.rb"
           echo "build: $(( $(date +%s) - s ))s"
+      - uses: actions/download-artifact@v4
+        if: inputs.repo == 'adminpilot'
+        with:
+          name: app
+          path: ${{ runner.temp }}
+      - name: Check the app before signing
+        if: inputs.repo == 'adminpilot'
+        run: |
+          ditto -x -k "$RUNNER_TEMP/app.zip" "$OUT"
+          app=$OUT/AdminPilot.app
+          plist=$app/Contents/Info.plist
+          test -f "$OUT/$REPO.rb"
+          test -x "$app/Contents/Resources/AdminPilot.zsh"
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = io.github.sunfmin.adminpilot
+          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = "$VERSION"
+          echo "APP=$app" >>"$GITHUB_ENV"
       - name: Import the Developer ID identity
         env:
           DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
@@ -120,7 +170,12 @@ jobs:
         run: |
           : >"$RUNNER_TEMP/signed"
           for f in "$OUT"/*; do
-            [ "$f" != "$OUT/$REPO.rb" ] && file -b "$f" | grep -q Mach-O || continue
+            if [ -n "${APP:-}" ]; then
+              [ "$f" = "$APP" ] || continue
+            else
+              [ "$f" != "$OUT/$REPO.rb" ] || continue
+              file -b "$f" | grep -q Mach-O || continue
+            fi
             codesign --force --sign "$IDENTITY" --keychain "$KEYCHAIN" --options runtime --timestamp "$f"
             echo "$f" >>"$RUNNER_TEMP/signed"
           done
@@ -139,8 +194,12 @@ jobs:
           printf '%s' "$ASC_KEY_P8_BASE64" | base64 -d >"$key"
           chmod 600 "$key"
           zip=$RUNNER_TEMP/notary/$REPO.zip
-          # shellcheck disable=SC2046 # the signed files are names without spaces
-          (cd "$OUT" && zip -q "$zip" $(xargs -n1 basename <"$RUNNER_TEMP/signed"))
+          if [ -n "${APP:-}" ]; then
+            ditto -c -k --keepParent "$APP" "$zip"
+          else
+            # shellcheck disable=SC2046 # the signed files are names without spaces
+            (cd "$OUT" && zip -q "$zip" $(xargs -n1 basename <"$RUNNER_TEMP/signed"))
+          fi
           xcrun notarytool submit "$zip" --key "$key" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" \
             --wait --timeout 30m --output-format json >"$RUNNER_TEMP/notary.json" || true
           rm -f "$key"
@@ -153,7 +212,14 @@ jobs:
         run: |
           [ "$NOTARY_STATUS" = Accepted ]
           while read -r f; do
-            archs=$(lipo -archs "$f")
+            binary=$f
+            if [ -n "${APP:-}" ]; then
+              xcrun stapler staple "$f"
+              xcrun stapler validate "$f"
+              spctl --assess --type execute --verbose=4 "$f"
+              binary=$f/Contents/MacOS/AdminPilot
+            fi
+            archs=$(lipo -archs "$binary")
             [ "$archs" = "$ARCHS" ] || { echo "::error::$f holds '$archs', not '$ARCHS'"; exit 1; }
             codesign --verify --strict --verbose=2 "$f"
             d=$(codesign -dv --verbose=2 "$f" 2>&1)
@@ -175,7 +241,32 @@ jobs:
           pattern: fit-*
           path: ${{ runner.temp }}/fit
           merge-multiple: true
+      - name: Publish the stapled ZIP and prepare a Cask PR branch
+        if: inputs.repo == 'adminpilot'
+        working-directory: tap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$REPO-$TAG
+          archive=$REPO-$VERSION-macos-$PLATFORM.zip
+          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$archive
+          cask=Casks/$REPO.rb
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/$archive"
+          sh .github/workflows/cask.sh "$OUT/$REPO.rb" "$RUNNER_TEMP/$archive" "$url" "$VERSION" "$cask" >"$RUNNER_TEMP/cask.rb"
+          ruby -c "$RUNNER_TEMP/cask.rb"
+          cp "$RUNNER_TEMP/cask.rb" "$cask"
+          .github/workflows/readme.sh write .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$cask" README.md
+          git commit -m "$REPO $VERSION"
+          gh release create "$release" --target "$GITHUB_SHA" --title "AdminPilot $VERSION" \
+            --notes "Universal macOS app, Developer ID signed, notarized and stapled. Requires macOS 15 or later and SAP Privileges. [Source](https://github.com/sunfmin/AdminPilot/tree/$TAG)." \
+            "$RUNNER_TEMP/$archive"
+          git push origin "HEAD:refs/heads/release/$release"
+          echo "Open a PR from [release/$release](https://github.com/$GITHUB_REPOSITORY/compare/main...release/$release?expand=1)." >>"$GITHUB_STEP_SUMMARY"
       - name: Publish the release and the formula
+        if: inputs.repo != 'adminpilot'
         working-directory: tap
         env:
           GH_TOKEN: ${{ github.token }}
@@ -203,7 +294,7 @@ jobs:
           sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$RUNNER_TEMP/platforms.rb" >"$filled"
           cp "$filled" "$formula"
           ! grep -n '@URL@\|@SHA256@\|@LINUX_\|@FIT_' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
-          grep -qF "\"$sha\"" "$formula" && grep -qF "\"$url\"" "$formula" \
+          { grep -qF "\"$sha\"" "$formula" && grep -qF "\"$url\"" "$formula"; } \
             || { echo "::error::$OUT/$REPO.rb has no url \"@URL@\" and sha256 \"@SHA256@\""; exit 1; }
           ruby -c "$formula" >/dev/null
           if gh release view "$release" >/dev/null 2>&1; then
@@ -250,7 +341,7 @@ jobs:
   # token of sunfminag; with none set the mirror is skipped, with a warning.
   atomgit:
     needs: release
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    if: ${{ !cancelled() && needs.release.result == 'success' && inputs.repo != 'adminpilot' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:

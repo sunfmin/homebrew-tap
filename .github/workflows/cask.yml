@@ -1,0 +1,31 @@
+name: Cask
+on:
+  pull_request:
+    paths: ["Casks/adminpilot.rb"]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the release with Homebrew and check the delivered app
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew tap --custom-remote sunfmin/tap "$GITHUB_WORKSPACE"
+          brew install --cask sunfmin/tap/adminpilot
+          app=/Applications/AdminPilot.app
+          codesign --verify --deep --strict --verbose=2 "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute --verbose=4 "$app"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$(awk -F'"' '/^  version / {print $2}' Casks/adminpilot.rb)"
+          test -x "$(brew --prefix)/bin/apsudo"
+          if apsudo; then exit 1; else test "$?" = 64; fi
+          brew uninstall --cask adminpilot
+          test ! -e "$app"
+          test ! -L "$(brew --prefix)/bin/apsudo"

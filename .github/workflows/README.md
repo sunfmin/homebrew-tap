@@ -6,7 +6,20 @@ only (a personal account has no account-wide secrets). A tool repo builds; this
 workflow signs, notarizes and publishes. First used by slimfit (sunfmin/slimfit
 ADR 0013), after sunfmin/mytokens ADR-0017.
 
-## The contract
+## AdminPilot
+
+For a published source tag matching the app's version, run
+`gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=adminpilot -f tag=vX.Y.Z`.
+The app job tests and builds a universal AdminPilot.app and adminpilot.rb on a
+read-only runner. Only the release job uses the signing credentials. It signs
+the bundle, submits a ZIP, requires Accepted, staples and validates the ticket,
+and checks Gatekeeper. The tap release holds a new ZIP with the ticket inside.
+
+Open a PR from the resulting `release/adminpilot-vX.Y.Z` branch. Its Cask uses
+the final ZIP's SHA-256. The Cask check installs it, verifies the downloaded app
+and apsudo, then uninstalls both. Existing release assets stay immutable.
+
+## The command-line tool contract
 
 1. **The tool repo builds.** A public repo `sunfmin/<repo>` has
    `packaging/release.sh build <vX.Y.Z> <outdir>`. It builds
