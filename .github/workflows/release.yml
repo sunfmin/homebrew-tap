@@ -50,7 +50,18 @@ env:
   ARCHS: ${{ inputs.archs || 'x86_64 arm64' }}
   IDENTITY: 'Developer ID Application: FENGMIN SUN (HL27PWAKDF)'
 jobs:
+  fits:
+    if: inputs.repo == 'slimfit' || inputs.repo == 'docfit' || inputs.repo == 'truefit'
+    uses: ./.github/workflows/fit.yml
+    permissions:
+      contents: read
+    with:
+      repo: ${{ inputs.repo }}
+      ref: refs/tags/${{ inputs.tag }}
+      tag: ${{ inputs.tag }}
   release:
+    needs: fits
+    if: ${{ !cancelled() && (needs.fits.result == 'success' || needs.fits.result == 'skipped') }}
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -158,6 +169,12 @@ jobs:
           eval "security list-keychains -d user -s $(security list-keychains -d user | grep -vF "$kc" | tr '\n' ' ')"
           rm -rf "$RUNNER_TEMP/signing" "$RUNNER_TEMP/notary"
           [ ! -e "$kc" ] && ! security list-keychains -d user | grep -qF "$kc" && echo "the keychain and the key are gone"
+      - uses: actions/download-artifact@v4
+        if: needs.fits.result == 'success'
+        with:
+          pattern: fit-*
+          path: ${{ runner.temp }}/fit
+          merge-multiple: true
       - name: Publish the release and the formula
         working-directory: tap
         env:
@@ -171,22 +188,32 @@ jobs:
           url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$archive
           formula=Formula/$REPO.rb
           filled=$RUNNER_TEMP/$REPO.rb
-          .github/workflows/linux.sh "$REPO" "$TAG" "$OUT/$REPO.rb" >"$RUNNER_TEMP/platforms.rb"
+          set -- "$RUNNER_TEMP/$archive"
+          notes="The binary the formula \`$REPO\` installs: $PLATFORM, Developer ID signed, notarized."
+          case "$REPO" in
+          slimfit|docfit|truefit)
+            dir="$RUNNER_TEMP/fit"
+            cp "$RUNNER_TEMP/$archive" "$dir/$archive"
+            .github/workflows/fit-formula.sh "$REPO" "$TAG" "$(git -C ../tool rev-parse HEAD)" "$dir" "$OUT/$REPO.rb" >"$RUNNER_TEMP/platforms.rb"
+            set -- "$@" "$dir/$REPO-$VERSION-linux-arm64.tar.gz" "$dir/$REPO-$VERSION-linux-x86_64.tar.gz" "$dir/$REPO-$VERSION-windows-x86_64.zip" "$dir/SHA256SUMS" "$dir/SOURCE.txt"
+            notes="Install with \`brew install sunfmin/tap/$REPO\` on macOS (signed and notarized) and Linux, or download the Windows x64 ZIP. Verify the archive against SHA256SUMS."
+            ;;
+          *) .github/workflows/linux.sh "$REPO" "$TAG" "$OUT/$REPO.rb" >"$RUNNER_TEMP/platforms.rb" ;;
+          esac
           sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$RUNNER_TEMP/platforms.rb" >"$filled"
           cp "$filled" "$formula"
-          ! grep -n '@URL@\|@SHA256@\|@LINUX_' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
+          ! grep -n '@URL@\|@SHA256@\|@LINUX_\|@FIT_' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
           grep -qF "\"$sha\"" "$formula" && grep -qF "\"$url\"" "$formula" \
             || { echo "::error::$OUT/$REPO.rb has no url \"@URL@\" and sha256 \"@SHA256@\""; exit 1; }
           ruby -c "$formula" >/dev/null
           if gh release view "$release" >/dev/null 2>&1; then
-            gh release upload "$release" --clobber "$RUNNER_TEMP/$archive"
+            gh release upload "$release" --clobber "$@"
             # A try that failed half way can leave it a draft, which nothing downloads from.
             [ "$(gh release view "$release" --json isDraft --jq .isDraft)" = false ] \
               || gh release edit "$release" --draft=false
           else
             gh release create "$release" --title "$REPO $VERSION" \
-              --notes "The binary the formula \`$REPO\` installs: $PLATFORM, Developer ID signed, notarized." \
-              "$RUNNER_TEMP/$archive"
+              --notes "$notes" "$@"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -223,6 +250,7 @@ jobs:
   # token of sunfminag; with none set the mirror is skipped, with a warning.
   atomgit:
     needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
