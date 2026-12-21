@@ -1,0 +1,106 @@
+# Called from the tool's PR (read-only) and the tap's tagged release.
+name: Fit archives
+on:
+  workflow_call:
+    inputs:
+      repo:
+        type: string
+        required: true
+      ref:
+        type: string
+        required: true
+      tag:
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, platform: linux-x86_64}
+          - {runner: ubuntu-24.04-arm, platform: linux-arm64}
+          - {runner: windows-2025, platform: windows-x86_64}
+    defaults:
+      run:
+        shell: bash
+    env:
+      TOOL: ${{ inputs.repo }}
+      TAG: ${{ inputs.tag }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sunfmin/${{ inputs.repo }}
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the pinned Rust toolchain and version
+        run: |
+          case "$TOOL" in slimfit|docfit|truefit) ;; *) exit 1 ;; esac
+          tag=${TAG:-$(git describe --tags --abbrev=0 --match 'v[0-9]*')}
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ -n "$TAG" ]]; then test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$TAG^{commit}")"; fi
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          [[ $channel =~ ^nightly-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          rustup toolchain install "$channel" --profile minimal --no-self-update
+          echo "RUSTUP_TOOLCHAIN=$channel" >> "$GITHUB_ENV"
+          echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
+      - name: Test and build
+        run: |
+          case "$TOOL" in
+            truefit) cargo test --locked --release --bin truefit host:: ;;
+            *) cargo test --locked --release -p "$TOOL-core" --lib ;;
+          esac
+          env "${TOOL^^}_RELEASE=$VERSION" cargo build --release --locked --bin "$TOOL"
+      - name: Run the extracted command in a new repository
+        run: |
+          base=$TOOL-$VERSION-$PLATFORM
+          mkdir dist unpack 'sample repo'
+          exe=$TOOL
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            exe=$TOOL.exe
+            (cd target/release && 7z a -bso0 -tzip "../../dist/$base.zip" "$exe")
+            7z x -bso0 -ounpack "dist/$base.zip"
+          else
+            tar -czf "dist/$base.tar.gz" -C target/release "$exe"
+            tar -xzf "dist/$base.tar.gz" -C unpack
+          fi
+          git rev-parse HEAD > "dist/$base.commit"
+          bin="$PWD/unpack/$exe"
+          test "$("$bin" --version | tr -d '\r')" = "$TOOL $VERSION"
+          "$bin" --help > /dev/null
+          cd 'sample repo'
+          git init -q
+          printf '# Project\n' > README.md
+          git add README.md
+          case "$TOOL" in
+            docfit)
+              "$bin" init
+              "$bin" check > result.json
+              grep -F 'README.md' result.json
+              ;;
+            truefit)
+              "$bin" check > result.json
+              grep -F '"failing": []' result.json
+              mkdir -p tests/standins
+              printf '#!/bin/sh\nexit 0\n' > tests/standins/example
+              if "$bin" check > result.json; then exit 1; fi
+              grep -F 'no-contract' result.json
+              ;;
+            slimfit)
+              "$bin" doctor > result.json
+              grep -F 'no_config' result.json
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fit-${{ matrix.platform }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
