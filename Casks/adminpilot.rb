@@ -1,8 +1,8 @@
 cask "adminpilot" do
-  version "0.1.2"
-  sha256 "7219a3cdbc913ca25a3658deb7fe76bc60132f97df9db0306882c2f70655cef3"
+  version "0.1.3"
+  sha256 "1ac6ffd7aa563efbaefb5bdb7d7bf9c49d7d1387680f146f7ad5072235dd70fb"
 
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/adminpilot-v0.1.2/adminpilot-0.1.2-macos-universal.zip"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/adminpilot-v0.1.3/adminpilot-0.1.3-macos-universal.zip"
   name "AdminPilot"
   desc "Toggle temporary administrator access from the menu bar with SAP Privileges"
   homepage "https://github.com/sunfmin/AdminPilot"
