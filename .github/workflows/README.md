@@ -10,6 +10,7 @@ ADR 0013), after sunfmin/mytokens ADR-0017.
 
 For a published source tag matching the app's version, run
 `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=adminpilot -f tag=vX.Y.Z`.
+Add `-f app_check=true` for a build check without signing or publishing.
 The app job tests and builds a universal AdminPilot.app and adminpilot.rb on a
 read-only runner. Only the release job uses the signing credentials. It signs
 the bundle, submits a ZIP, requires Accepted, staples and validates the ticket,
