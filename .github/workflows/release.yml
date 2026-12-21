@@ -245,6 +245,20 @@ jobs:
           pattern: fit-*
           path: ${{ runner.temp }}/fit
           merge-multiple: true
+      - name: Archive the verified app
+        if: inputs.repo == 'adminpilot'
+        run: |
+          archive=$REPO-$VERSION-macos-$PLATFORM.zip
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/$archive"
+          echo "ARCHIVE=$archive" >>"$GITHUB_ENV"
+      - name: Retain the stapled ZIP for publication retries
+        if: inputs.repo == 'adminpilot'
+        uses: actions/upload-artifact@v4
+        with:
+          name: notarized
+          path: ${{ runner.temp }}/${{ env.ARCHIVE }}
+          if-no-files-found: error
+          retention-days: 3
       - name: Publish the stapled ZIP and prepare a Cask PR branch
         if: inputs.repo == 'adminpilot'
         working-directory: tap
@@ -252,11 +266,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release=$REPO-$TAG
-          archive=$REPO-$VERSION-macos-$PLATFORM.zip
-          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$archive
+          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$ARCHIVE
           cask=Casks/$REPO.rb
-          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/$archive"
-          sh .github/workflows/cask.sh "$OUT/$REPO.rb" "$RUNNER_TEMP/$archive" "$url" "$VERSION" "$cask" >"$RUNNER_TEMP/cask.rb"
+          # main can advance while Apple processes the app. Publish like the
+          # formula workflow and base the Cask branch on the current tap.
+          git fetch --quiet origin main
+          git switch -c "release/$release" origin/main
+          sh .github/workflows/cask.sh "$OUT/$REPO.rb" "$RUNNER_TEMP/$ARCHIVE" "$url" "$VERSION" "$cask" >"$RUNNER_TEMP/cask.rb"
           ruby -c "$RUNNER_TEMP/cask.rb"
           cp "$RUNNER_TEMP/cask.rb" "$cask"
           .github/workflows/readme.sh write .
@@ -264,9 +280,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$cask" README.md
           git commit -m "$REPO $VERSION"
-          gh release create "$release" --target "$GITHUB_SHA" --title "AdminPilot $VERSION" \
+          gh release create "$release" --title "AdminPilot $VERSION" \
             --notes "Universal macOS app, Developer ID signed, notarized and stapled. Requires macOS 15 or later and SAP Privileges. [Source](https://github.com/sunfmin/AdminPilot/tree/$TAG)." \
-            "$RUNNER_TEMP/$archive"
+            "$RUNNER_TEMP/$ARCHIVE"
           git push origin "HEAD:refs/heads/release/$release"
           echo "Open a PR from [release/$release](https://github.com/$GITHUB_REPOSITORY/compare/main...release/$release?expand=1)." >>"$GITHUB_STEP_SUMMARY"
       - name: Publish the release and the formula
