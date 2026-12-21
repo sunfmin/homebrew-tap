@@ -21,7 +21,7 @@
 # Each goes only to the step that uses it; both are removed in an
 # `if: always()` step. Nothing prints them; GitHub masks them in logs.
 name: release
-run-name: ${{ inputs.repo }} ${{ inputs.tag }}
+run-name: ${{ inputs.repo }} ${{ inputs.tag }}${{ inputs.app_check && ' (build only)' || '' }}
 on:
   workflow_dispatch:
     inputs:
@@ -33,6 +33,10 @@ on:
         description: Its version tag, vX.Y.Z, on origin
         required: true
         type: string
+      app_check:
+        description: Test the AdminPilot build only, without signing or publishing
+        default: false
+        type: boolean
       archs:
         description: What the binaries hold, x86_64 arm64 (universal) or arm64 (Apple silicon only)
         required: false
@@ -44,7 +48,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: release-${{ inputs.repo }}
+  group: release-${{ inputs.repo }}${{ inputs.app_check && '-build-only' || '' }}
   cancel-in-progress: false
 env:
   REPO: ${{ inputs.repo }}
@@ -56,7 +60,7 @@ jobs:
     if: inputs.repo == 'adminpilot'
     permissions:
       contents: read
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
       - name: Validate the app release
@@ -92,9 +96,9 @@ jobs:
   release:
     needs: [fits, app]
     if: >-
-      !cancelled() && (needs.fits.result == 'success' || needs.fits.result == 'skipped')
+      !cancelled() && !inputs.app_check && (needs.fits.result == 'success' || needs.fits.result == 'skipped')
       && (needs.app.result == 'success' || (inputs.repo != 'adminpilot' && needs.app.result == 'skipped'))
-    runs-on: macos-26
+    runs-on: ${{ inputs.repo == 'adminpilot' && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 45
     steps:
       - name: The inputs are a repo name and a version tag
