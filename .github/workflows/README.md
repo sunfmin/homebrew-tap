@@ -110,3 +110,14 @@ from the tap. `linux.sh` fills `@LINUX_ARM64_SHA256@` and
 `SHA256SUMS`. Formulas without these placeholders pass through unchanged.
 The AtomGit mirror rewrites both origins and checks each archive against
 its own hash.
+
+## Docfit, Slimfit and Truefit
+
+For these three tools, `release.yml` also calls `fit.yml` at the tool's
+tag. Read-only jobs test and package the CLI on Linux x86_64, Linux
+arm64 and Windows x64. The signing job downloads the three archives
+and checks each recorded source commit against its own checkout.
+`fit-formula.sh` fills the two Linux hashes in the formula and writes
+`SOURCE.txt` and `SHA256SUMS` for the tap release. Each archive contains
+one executable at its root. Scoop uses the Windows ZIP and checksums.
+The tool repositories also call the build workflow to test pull requests.

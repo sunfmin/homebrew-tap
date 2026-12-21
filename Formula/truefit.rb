@@ -13,11 +13,11 @@ class Truefit < Formula
   on_linux do
     on_arm do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.56/truefit-0.1.56-linux-arm64.tar.gz"
-      sha256 "@FIT_ARM64_SHA256@"
+      sha256 "bd09c21d475f86f80fff0c5c5941fa82ecb3a96cd48dfa1e70e130718e04ce2e"
     end
     on_intel do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.56/truefit-0.1.56-linux-x86_64.tar.gz"
-      sha256 "@FIT_X86_64_SHA256@"
+      sha256 "d515be6673ea3b26d9a4291e3c7094dc715d8a8180abc4c6b7eab0dd0d083912"
     end
   end
 

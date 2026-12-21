@@ -13,11 +13,11 @@ class Docfit < Formula
   on_linux do
     on_arm do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.142/docfit-0.1.142-linux-arm64.tar.gz"
-      sha256 "@FIT_ARM64_SHA256@"
+      sha256 "dab7b080aaa3bc96b392c41b5b4cbd1dede6f73d67c6a8cd1c9bd8630e97ef54"
     end
     on_intel do
       url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.142/docfit-0.1.142-linux-x86_64.tar.gz"
-      sha256 "@FIT_X86_64_SHA256@"
+      sha256 "84af2fd1cb8b42c580fa675fa568330b67b4c48959e3fab4b300ed0180f4a7d2"
     end
   end
 
