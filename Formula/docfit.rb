@@ -3,11 +3,23 @@ class Docfit < Formula
   # agent-when: Use when a task writes or edits a repo's documents (an ADR, README, CLAUDE.md, AGENTS.md, GLOSSARY.md, a skill), before the first edit, to see what each may hold and how long it may be; or asks to shorten one, move its content to its one home or fix its broken pointers, run or fix `docfit check`, take a task from `docfit next`, register a document in `docfit.toml`, or set docfit up on a repo.
   desc "Keeps each of a repo's documents in its one home and within its size budget"
   homepage "https://github.com/sunfmin/docfit"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.141/docfit-0.1.141-macos-universal.tar.gz"
-  sha256 "2499c13542b7ed8d4b156075309c69093bf15c92d05fcae2466783ed3f362464"
-  version "0.1.141"
+  version "0.1.142"
 
-  depends_on :macos
+  on_macos do
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.142/docfit-0.1.142-macos-universal.tar.gz"
+    sha256 "5ccd72a91ea51b775d855bdd1993e27de55f6c9860d9c2f63f6977314056530a"
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.142/docfit-0.1.142-linux-arm64.tar.gz"
+      sha256 "@FIT_ARM64_SHA256@"
+    end
+    on_intel do
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.142/docfit-0.1.142-linux-x86_64.tar.gz"
+      sha256 "@FIT_X86_64_SHA256@"
+    end
+  end
 
   def install
     bin.install "docfit"
