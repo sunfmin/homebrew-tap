@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sh .github/workflows/arch_test.sh
+      - run: sh .github/workflows/cask_test.sh
       - run: sh .github/workflows/linux_test.sh
       - run: sh .github/workflows/fit-formula_test.sh
       - run: sh .github/workflows/atomgit_test.sh
