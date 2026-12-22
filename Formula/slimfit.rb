@@ -3,21 +3,21 @@ class Slimfit < Formula
   # agent-when: Use when a task asks to keep a codebase small or its tests few, fast and strong, i.e. to run or fix `slimfit check`, take the next task from `slimfit next`, ratchet a baseline, pick or record mutants of a change, record a change's growth, or set slimfit up on a repo or a host.
   desc "Keeps a codebase small and its tests few, fast and strong"
   homepage "https://github.com/sunfmin/slimfit"
-  version "0.1.240"
+  version "0.1.241"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.240/slimfit-0.1.240-macos-universal.tar.gz"
-    sha256 "cbe4f011e56197ac5aed26384c8013235656040a37ee80a502cb44a57a5e3f91"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.241/slimfit-0.1.241-macos-universal.tar.gz"
+    sha256 "95e39b87410b97688b9917dcd065922108fa249a438936497afcd2d34bf2ee5f"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.240/slimfit-0.1.240-linux-arm64.tar.gz"
-      sha256 "dfaf660ca7f0d37f874787d667343282c28d8615ba1caf130f7f53435461d08c"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.241/slimfit-0.1.241-linux-arm64.tar.gz"
+      sha256 "2500a3b0678f9323bb6185d44ea8d4a2b7f85ea5cb5345013dd9099cec0b5f00"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.240/slimfit-0.1.240-linux-x86_64.tar.gz"
-      sha256 "320f94326a21be05c5aaa2549d1a5fb96861b2f3e0f91773fbfee5463b7e3c59"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.241/slimfit-0.1.241-linux-x86_64.tar.gz"
+      sha256 "8760cc4f302074b48c113292d2f6f3870652606d1c413efb15e80102d2b36a23"
     end
   end
 
