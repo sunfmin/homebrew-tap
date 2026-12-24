@@ -7,7 +7,7 @@ class Lightbox < Formula
 
   on_macos do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.162/lightbox-0.1.162-macos-universal.tar.gz"
-    sha256 "9577ad679dd879d3539956ebded39528a1ea3ef8a1e46cf91f3cf1dd681a13db"
+    sha256 "d927437fea5375d0d8fa206a815abe51bf5263d6cb40bd6a9e7ffd54751c86a1"
   end
   on_linux do
     on_arm do
