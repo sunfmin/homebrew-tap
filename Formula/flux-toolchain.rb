@@ -2,9 +2,9 @@
 class FluxToolchain < Formula
   desc "Flux refinement type checker for Rust, with liquid-fixpoint and z3"
   homepage "https://github.com/sunfmin/flux-toolchain"
-  url "https://github.com/sunfmin/flux-toolchain/releases/download/2026.12.23/flux-toolchain-2026.12.23-macos-arm64.tar.gz"
-  version "2026.12.23"
-  sha256 "ea6163fe923f1e37f9b33212e09f4d98dd102774b74078cff974cd5bda37e729"
+  url "https://github.com/sunfmin/flux-toolchain/releases/download/2026.12.24/flux-toolchain-2026.12.24-macos-arm64.tar.gz"
+  version "2026.12.24"
+  sha256 "912c7a7b6affde31a59a0bf027ea0f2cda09df479efc3414f2a91e4353ffbc68"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0"]
 
   depends_on arch: :arm64
