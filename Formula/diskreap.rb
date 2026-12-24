@@ -3,19 +3,19 @@ class Diskreap < Formula
   # agent-when: Use when the user's disk is full, asks to clean up or free space, asks what takes space, wants a new kind of junk cleaned regularly, or mentions diskreap. Frees disk space on a Mac by Rules kept in a private gist, deleting only what is provably safe (old, unused, git-ignored, not another user's) — build output like cargo target and node_modules, test leftovers in $TMPDIR, caches, data of uninstalled apps.
   desc "Frees disk space on a Mac by rules in a private gist, deleting only what is safe"
   homepage "https://github.com/sunfmin/diskreap"
-  version "0.6.17"
+  version "0.6.18"
   license "Apache-2.0"
 
   depends_on :macos
   depends_on "gh"
 
   on_arm do
-    url "https://github.com/sunfmin/diskreap/releases/download/v0.6.17/diskreap-0.6.17-macos-arm64.tar.gz"
-    sha256 "8f203faf2ec97d624ab6e8191bb4e90b2db0268b98bda9ee0056e977156bbdfd"
+    url "https://github.com/sunfmin/diskreap/releases/download/v0.6.18/diskreap-0.6.18-macos-arm64.tar.gz"
+    sha256 "e94d4c845f31d8cdb9382235c0110087622daff2d62e6d4df6a1add715ff1e7c"
   end
   on_intel do
-    url "https://github.com/sunfmin/diskreap/releases/download/v0.6.17/diskreap-0.6.17-macos-x86_64.tar.gz"
-    sha256 "acf4dd28d50faa31a4eae5d38ae4b6d63f4c0c666ff3664beb8e682c792219ac"
+    url "https://github.com/sunfmin/diskreap/releases/download/v0.6.18/diskreap-0.6.18-macos-x86_64.tar.gz"
+    sha256 "6a749e86bbfba95a3c27ee4d0db8430d6ae40f4db0a406a594761143cf74c518"
   end
 
   def install
