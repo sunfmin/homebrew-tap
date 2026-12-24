@@ -1,27 +1,27 @@
 class Md2json < Formula
   desc "Converts Markdown (CommonMark + GFM) to an mdast-style JSON tree"
   homepage "https://github.com/sunfmin/md2json"
-  version "0.2.6"
+  version "0.2.7"
 
   on_macos do
     on_intel do
-      url "https://github.com/sunfmin/md2json/releases/download/v0.2.6/md2json-darwin-amd64"
-      sha256 "9a2e05fd60a43d9e0d5866641690bbe802fa28ef9faf8493a9621873146a94cc"
+      url "https://github.com/sunfmin/md2json/releases/download/v0.2.7/md2json-darwin-amd64"
+      sha256 "61e59ba8c4e0031439b1501eeddc3f1316f1a303aa2100b0cc7839aa18f2c910"
     end
     on_arm do
-      url "https://github.com/sunfmin/md2json/releases/download/v0.2.6/md2json-darwin-arm64"
-      sha256 "70acf56bc56f83151bf598127c3654500316441ca4ac2ce031f0015fba9a7290"
+      url "https://github.com/sunfmin/md2json/releases/download/v0.2.7/md2json-darwin-arm64"
+      sha256 "c9f2c47436f4422b9edae0f1c29196c91ac65bb987aa1da61bf07fdd7b7c8122"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/sunfmin/md2json/releases/download/v0.2.6/md2json-linux-amd64"
-      sha256 "f133684714fdfe898c527252e78d10c26ce4acbb1d1005e578d57aa1d620e90d"
+      url "https://github.com/sunfmin/md2json/releases/download/v0.2.7/md2json-linux-amd64"
+      sha256 "163100f5066e3a94a48b0f004e46b418b51ba4c9cedef1a9d1fd7a9992a7bf02"
     end
     on_arm do
-      url "https://github.com/sunfmin/md2json/releases/download/v0.2.6/md2json-linux-arm64"
-      sha256 "736cd0e3c2f2f463ddf981803bb9a501bb29ecd981c43764de81e5b114c9782c"
+      url "https://github.com/sunfmin/md2json/releases/download/v0.2.7/md2json-linux-arm64"
+      sha256 "c70dd9d90cdafe0a66064624828b5d13ac8b40063d7eac7cd20b3a3b8b3e80c1"
     end
   end
 
