@@ -51,6 +51,7 @@ brew install md2json
 | [`onepassword-cli`](Formula/onepassword-cli.rb) | 1Password's op CLI, repackaged from 1Password's own release archives |  |
 | [`optokens`](Formula/optokens.rb) | Keeps an agent's secrets in a 1Password vault and runs commands with them set |  |
 | [`pstack-cli`](Formula/pstack-cli.rb) | Runs pstack's skills as steps: transcript recall, decision logs, eval scoring |  |
+| [`ringmaster`](Formula/ringmaster.rb) | Directs Codex, agy and Claude Code workers side by side in Rex panes |  |
 | [`rolesmith`](Formula/rolesmith.rb) | Installs roles from git libraries into any coding agent and keeps them current |  |
 | [`sesame`](Formula/sesame.rb) | Signs in to SaaS APIs over OAuth and calls their REST endpoints |  |
 | [`simhangar`](Formula/simhangar.rb) | A pool of trimmed iOS simulators, each lease with only the services it needs |  |
