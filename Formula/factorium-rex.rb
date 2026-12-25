@@ -3,22 +3,22 @@ class FactoriumRex < Formula
   # agent-when: Use when a task on a host whose factorium backend is Rex needs a separate or fresh git worktree (a scratch tree to run or time a gate in, a baseline to compare against, a clean checkout to try a change in), or must list or remove one, instead of `git worktree add` or `git clone`; or when inspecting or troubleshooting the Rex worktrees and terminals factorium's workers run in.
   desc "Gives factorium's workers Rex server workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-rex"
-  version "0.1.40"
+  version "0.1.41"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.40/factorium-rex-0.1.40-macos-arm64.tar.gz"
-    sha256 "45a19e6b47a5f6bf599b1cc7e470794614dd89ca3ecd0421bd4e90652f33b2fc"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.41/factorium-rex-0.1.41-macos-arm64.tar.gz"
+    sha256 "02c78a5666670fb254b78a345fe1715614794b51b497cb07d85759618658aed9"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/factorium-rex/releases/download/v0.1.40/factorium-rex-0.1.40-linux-arm64.tar.gz"
-      sha256 "a6adbc06e6d936dc66d211b68cdc1bbb1b407142f935b40acf78d0adbe7ff8bf"
+      url "https://github.com/sunfmin/factorium-rex/releases/download/v0.1.41/factorium-rex-0.1.41-linux-arm64.tar.gz"
+      sha256 "2a3f033dd83547c8a1228cd26e9213fe768d1b14828edccccb37d0573d1d790f"
     end
     on_intel do
-      url "https://github.com/sunfmin/factorium-rex/releases/download/v0.1.40/factorium-rex-0.1.40-linux-x86_64.tar.gz"
-      sha256 "decadb4a55346d7faae8544b8516ac2667304251e4c5a25eb4f9b04570ad0533"
+      url "https://github.com/sunfmin/factorium-rex/releases/download/v0.1.41/factorium-rex-0.1.41-linux-x86_64.tar.gz"
+      sha256 "2f2ca9963ea5887a64588be5f87fc6e64f319ba95101577cfe4ac8245e994ff2"
     end
   end
 
