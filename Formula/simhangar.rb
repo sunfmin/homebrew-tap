@@ -3,22 +3,22 @@ class Simhangar < Formula
   # agent-when: Use when a task runs an app, its tests or its screenshots in an iOS or iPadOS simulator on a Mac where simhangar is installed, or needs a simulator with push, photos or another system feature on, instead of creating, booting or erasing one with `xcrun simctl`; or asks why a simulator lease waits, or how many simulators run at once.
   desc "A pool of trimmed iOS simulators, each lease with only the services it needs"
   homepage "https://github.com/sunfmin/simhangar"
-  version "0.1.15"
+  version "0.1.16"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/simhangar-v0.1.15/simhangar-0.1.15-macos-arm64.tar.gz"
-    sha256 "a21fce924fb37947ac314c7e7a65c7aef05d04899e94b4c3d318b6eda1b8f586"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/simhangar-v0.1.16/simhangar-0.1.16-macos-arm64.tar.gz"
+    sha256 "ce55227712a4449d3608d739ef31e49dcbb3768e8a2fae4b30735dedd86f17bf"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.15/simhangar-0.1.15-linux-arm64.tar.gz"
-      sha256 "989003ccd58795baa38ec8680fab13eef166c679dd41356b6eac03ca8c42931d"
+      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.16/simhangar-0.1.16-linux-arm64.tar.gz"
+      sha256 "4447ed607e326656b8decfa9a2038427394f960f1c6923cce84cc6d4c6fdd07f"
     end
     on_intel do
-      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.15/simhangar-0.1.15-linux-x86_64.tar.gz"
-      sha256 "a9349581f37af998e3c314dcadef3de98a0d75fc4d3dba6496dee6b01c9545fc"
+      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.16/simhangar-0.1.16-linux-x86_64.tar.gz"
+      sha256 "773c09fa31beeafa1290367d4185b4db2a0e630b81bc9bbbfce94e983f818cf5"
     end
   end
 
