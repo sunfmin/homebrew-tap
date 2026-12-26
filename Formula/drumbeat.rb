@@ -3,9 +3,9 @@ class Drumbeat < Formula
   # agent-when: Use when a task plans, drafts, hands off, tracks or judges the promotion of a product (posts, articles, search pages, creators), or asks which channel brings downloads or orders.
   desc "Runs a product's promotion as experiments and says which channels bring orders"
   homepage "https://github.com/sunfmin/drumbeat"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/drumbeat-v0.1.5/drumbeat-0.1.5-macos-arm64.tar.gz"
-  version "0.1.5"
-  sha256 "4beacc4bcb4c62f51948c091870fd697359c977672416e63166121e930bb7e53"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/drumbeat-v0.1.6/drumbeat-0.1.6-macos-arm64.tar.gz"
+  version "0.1.6"
+  sha256 "0bf6798b40d9309c27cf239ea9600ea1ce7f99661336124d48a1a6a38b5a959f"
 
   depends_on arch: :arm64
   depends_on :macos
