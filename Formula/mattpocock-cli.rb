@@ -3,22 +3,22 @@ class MattpocockCli < Formula
   # agent-when: Use when the user names Matt Pocock (dictation may write "Matt Peacock") or one of his skills, or asks, in any language, to grill or interview them on a plan, a design or an issue before it is filed, turn a plan into a spec or tickets, review code or its architecture, refactor or deepen modules, write tests first (TDD), diagnose a bug, or triage issues: run `mattpocock-cli help upstream` first to pick the skill, then `mattpocock-cli help <skill>` for its steps and the commands that do them.
   desc "Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews"
   homepage "https://github.com/sunfmin/mattpocock-cli"
-  version "0.1.13"
+  version "0.1.14"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/mattpocock-cli-v0.1.13/mattpocock-cli-0.1.13-macos-arm64.tar.gz"
-    sha256 "3035bc74011278f36450900638ef92d50d11a610e3ca9b43fffbc30c74a91421"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/mattpocock-cli-v0.1.14/mattpocock-cli-0.1.14-macos-arm64.tar.gz"
+    sha256 "fe628b490c7b1ed567aaa81cae82a9aa389f3e26d151c2fa10062940f073027c"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.13/mattpocock-cli-0.1.13-linux-arm64.tar.gz"
-      sha256 "de12d88a5428ee0adb87e9127382034359e3e9c9382a6e1168380c4b6a3e66fd"
+      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.14/mattpocock-cli-0.1.14-linux-arm64.tar.gz"
+      sha256 "b8d1e08f59251d389d9d1a853492d5e05bcbaf2fad90d3538b08eb8686c69715"
     end
     on_intel do
-      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.13/mattpocock-cli-0.1.13-linux-x86_64.tar.gz"
-      sha256 "91ef89303bb341a4b5130af4e378f25a73fda74daaf22057016aa07a1fb956b1"
+      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.14/mattpocock-cli-0.1.14-linux-x86_64.tar.gz"
+      sha256 "279d4818e07f62de7d0a7b4a50868650a5cc494a72e0ed1f91d88ed8fe695872"
     end
   end
 
