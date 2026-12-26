@@ -3,20 +3,20 @@ class Lightbox < Formula
   # agent-when: Use when asked to design, plan, prototype or change a page or screen of an app or site (layout, navigation, a button, a label), or mock up versions of one, before you propose or build; when a task renders screenshots for a person to review, works out a product's flows or acts on their review; or when a gate's screenshots never reach them. `lightbox alignment` says which screens they agree with; `lightbox add` records screenshots, whose feedback comes back as an issue `review` waits for and `feedback` and `done` read and close; `add-text` adds an expectation.
   desc "Puts screens before a person for review and brings their feedback back as issues"
   homepage "https://github.com/sunfmin/lightbox"
-  version "0.1.162"
+  version "0.1.163"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.162/lightbox-0.1.162-macos-universal.tar.gz"
-    sha256 "d927437fea5375d0d8fa206a815abe51bf5263d6cb40bd6a9e7ffd54751c86a1"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.163/lightbox-0.1.163-macos-universal.tar.gz"
+    sha256 "c2b5be02a95f5c5edd7453e522a444a3fdc19fdfac9609a3f0d7dde92246c878"
   end
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.162/lightbox-0.1.162-linux-arm64.tar.gz"
-      sha256 "05cdcffb91cfc7efd861707009bd6ea1efedd1fcbd8d4fc6f8e044e1cedf7f65"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.163/lightbox-0.1.163-linux-arm64.tar.gz"
+      sha256 "89bf3990ce76fcd639fc472287c6cf57f9efe46ee863eff2a03d7344433a62d6"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.162/lightbox-0.1.162-linux-x86_64.tar.gz"
-      sha256 "147562ab2c01f891140067985b65c1ad783407879b0ffb96f9e6890dd0dfbd98"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.163/lightbox-0.1.163-linux-x86_64.tar.gz"
+      sha256 "24585d17c4f4e57cb886c59db3570d8ec4f78d98e0b23e9ac932995cabdb9661"
     end
   end
 
