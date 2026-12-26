@@ -7,7 +7,7 @@ class Frictionfit < Formula
 
   on_macos do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/frictionfit-v0.1.150/frictionfit-0.1.150-macos-universal.tar.gz"
-    sha256 "f4efe8b822f0f0ee7bc2cc5347469dbd63cb483098b43126bda6028e858911f4"
+    sha256 "2695acc9d47e8e1db10714bb31a7f189a0c94dd5010d213bd777e53f93ac5fcb"
   end
   on_linux do
     on_arm do
