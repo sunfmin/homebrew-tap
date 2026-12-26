@@ -3,9 +3,9 @@ class Dockhand < Formula
   # agent-when: Use when dockhand is named, or when asked to check a Mac’s network speed or why a Mac or network became slow (Mac Studio 网速慢、网络变慢), diagnose Tailscale or Rex paths across networks, onboard a Mac dev host or Linux relay, protect active work, add or roll back relays, migrate employees or hand verified results to Factorium. On shared Macs use before desktop or clipboard access, showing files or localhost pages through Rex, installing or upgrading private Homebrew and runtimes without sudo, fixing PATH, managing personal proxies or authorized return SSH.
   desc "Onboards Mac dev hosts and Linux relays, and diagnoses Tailscale and Rex paths"
   homepage "https://github.com/sunfmin/dockhand"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/dockhand-v0.1.48/dockhand-0.1.48-macos-arm64.tar.gz"
-  sha256 "f25119df633348249061ea9e8ecb3269b6a0764c4a209e72c6fb19baad17ee80"
-  version "0.1.48"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/dockhand-v0.1.49/dockhand-0.1.49-macos-arm64.tar.gz"
+  sha256 "83ea4efc763831a9af85c7947c33e763c53fd660f3e7a8082613c67f8f187585"
+  version "0.1.49"
 
   depends_on arch: :arm64
   depends_on :macos
