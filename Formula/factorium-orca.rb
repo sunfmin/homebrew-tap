@@ -3,22 +3,22 @@ class FactoriumOrca < Formula
   # agent-when: Use when inspecting or troubleshooting factorium-orca commands, the Orca workspace and terminal backend for factorium.
   desc "Gives factorium's workers Orca workspaces and terminals"
   homepage "https://github.com/sunfmin/factorium-orca"
-  version "0.1.29"
+  version "0.1.30"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.29/factorium-orca-0.1.29-macos-arm64.tar.gz"
-    sha256 "28b1f8aa8a3a7483fb222a45d0b9292e7ed10393e7c957cdfe4f4ef065a506ce"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.30/factorium-orca-0.1.30-macos-arm64.tar.gz"
+    sha256 "340740a14d92e074a8582315afc6d76ac6932da0ba668c22062867382b98cf46"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/factorium-orca/releases/download/v0.1.29/factorium-orca-0.1.29-linux-arm64.tar.gz"
-      sha256 "608b75e079fed1c7f9c99b262dd2a0650bf4aac4cead472e24238a38b26063e2"
+      url "https://github.com/sunfmin/factorium-orca/releases/download/v0.1.30/factorium-orca-0.1.30-linux-arm64.tar.gz"
+      sha256 "10240c126ce0027c5729ad6bf6adf098cf4a3d75e634dcf2a8493d61b4be3945"
     end
     on_intel do
-      url "https://github.com/sunfmin/factorium-orca/releases/download/v0.1.29/factorium-orca-0.1.29-linux-x86_64.tar.gz"
-      sha256 "be8d55dfe72edc877be4351aeb3260bbeeaf4d1752aa9dd1be47f9db1c5014df"
+      url "https://github.com/sunfmin/factorium-orca/releases/download/v0.1.30/factorium-orca-0.1.30-linux-x86_64.tar.gz"
+      sha256 "6a16bc0fc228483617c94254c948603c9dc6c422d95158ba88640b51feae3161"
     end
   end
 
