@@ -44,6 +44,7 @@ brew install md2json
 | [`inspectvideo`](Formula/inspectvideo.rb) | Turns an online video into speech and on-screen text a model can answer from |  |
 | [`kith-and-kin`](Formula/kith-and-kin.rb) | Keeps a team's relationships, chats and promises as plain text in git |  |
 | [`lightbox`](Formula/lightbox.rb) | Puts screens before a person for review and brings their feedback back as issues |  |
+| [`macpermit`](Formula/macpermit.rb) | Turns a Mac app's Accessibility and Screen Recording permissions on or off |  |
 | [`mattpocock-cli`](Formula/mattpocock-cli.rb) | Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews |  |
 | [`md2json`](Formula/md2json.rb) | Converts Markdown (CommonMark + GFM) to an mdast-style JSON tree |  |
 | [`moonlight`](Formula/moonlight.rb) | Looks up local screenshot review commands and checks a Moonlight install |  |
