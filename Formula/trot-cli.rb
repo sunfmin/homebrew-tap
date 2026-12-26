@@ -3,22 +3,22 @@ class TrotCli < Formula
   # agent-when: Use when a task asks to explore a product's flows, record replayable flows and their findings, or replay them before a release: trot-cli is the tool for flow-regression QA in one worktree.
   desc "Explores, records and replays a product's flows for regression QA"
   homepage "https://github.com/sunfmin/trot-cli"
-  version "0.1.42"
+  version "0.1.43"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/trot-cli-v0.1.42/trot-cli-0.1.42-macos-arm64.tar.gz"
-    sha256 "cf6e4aab7c68c601cc2a026f4aa75a23a70919a880f5eade2eeb3ac157f5d331"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/trot-cli-v0.1.43/trot-cli-0.1.43-macos-arm64.tar.gz"
+    sha256 "4630ddfc731e01783ce105e2b9d5aa6e6c2edebe20e5a44c0848b5ed3cf9214d"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/trot-cli/releases/download/v0.1.42/trot-cli-0.1.42-linux-arm64.tar.gz"
-      sha256 "b36241ac671a98fb2b33f1891cb98052597186fd3362483ddfb1903f76adc176"
+      url "https://github.com/sunfmin/trot-cli/releases/download/v0.1.43/trot-cli-0.1.43-linux-arm64.tar.gz"
+      sha256 "21da2b188d7312ece38492c4a3a9d53d3f0256a57cd84ae8c70a9a1d4d5a05a8"
     end
     on_intel do
-      url "https://github.com/sunfmin/trot-cli/releases/download/v0.1.42/trot-cli-0.1.42-linux-x86_64.tar.gz"
-      sha256 "a63c3e4478ad0003e07e0de03d2fe334b40aae5dbb1498c7abc1367a06c2ab5c"
+      url "https://github.com/sunfmin/trot-cli/releases/download/v0.1.43/trot-cli-0.1.43-linux-x86_64.tar.gz"
+      sha256 "72ed73529cfa18d8144126d4ead5dc49049f33618a965008083b0133f3da526a"
     end
   end
 
