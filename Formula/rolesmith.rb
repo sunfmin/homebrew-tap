@@ -3,9 +3,9 @@ class Rolesmith < Formula
   # agent-when: Use when a task gives a project's or the user's coding agents roles (installs, syncs or checks the skills of a role from a git library), works under a role (its programs and credentials), records a lesson against a role, or distills lessons into a role or proposes a change to a role library.
   desc "Installs roles from git libraries into any coding agent and keeps them current"
   homepage "https://github.com/sunfmin/rolesmith"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/rolesmith-v0.1.154/rolesmith-0.1.154-macos-universal.tar.gz"
-  sha256 "e3d226f162520f30dc0e2b3b13dd697245cfae29609d9af964918d329016660e"
-  version "0.1.154"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/rolesmith-v0.1.155/rolesmith-0.1.155-macos-universal.tar.gz"
+  sha256 "d7cf10996647724646afe73870a15e6019d5c1da9c34012995ac2e5070987330"
+  version "0.1.155"
   license "MIT"
 
   depends_on :macos
