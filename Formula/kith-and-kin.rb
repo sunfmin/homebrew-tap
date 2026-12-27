@@ -3,22 +3,22 @@ class KithAndKin < Formula
   # agent-when: Use when reading or writing `.kith` relationship records, or collecting and distilling WeChat chats into them.
   desc "Keeps a team's relationships, chats and promises as plain text in git"
   homepage "https://github.com/sunfmin/kith-and-kin"
-  version "0.1.30"
+  version "0.1.31"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/kith-and-kin-v0.1.30/kith-and-kin-0.1.30-macos-arm64.tar.gz"
-    sha256 "50f4c9324c003eb113adeaffdd4702629c08d60a23e3912ebcf40e74dce13b09"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/kith-and-kin-v0.1.31/kith-and-kin-0.1.31-macos-arm64.tar.gz"
+    sha256 "f09b4376a098820209c40762c6f140d4b4a76006ff583778a7dfea086e3fdf64"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/kith-and-kin/releases/download/v0.1.30/kith-and-kin-0.1.30-linux-arm64.tar.gz"
-      sha256 "0125d9caa45587732a0c9cee68558bffe8dbf7e9e099be08bd0387894e91825b"
+      url "https://github.com/sunfmin/kith-and-kin/releases/download/v0.1.31/kith-and-kin-0.1.31-linux-arm64.tar.gz"
+      sha256 "f25d109eec1fc6824fa3faa05ec94f82ec96ae859415c2a46227d5522571917b"
     end
     on_intel do
-      url "https://github.com/sunfmin/kith-and-kin/releases/download/v0.1.30/kith-and-kin-0.1.30-linux-x86_64.tar.gz"
-      sha256 "8acb402bf4e950c0759211b80f0809949465f482328f5dff8a6a31a3d673265e"
+      url "https://github.com/sunfmin/kith-and-kin/releases/download/v0.1.31/kith-and-kin-0.1.31-linux-x86_64.tar.gz"
+      sha256 "eb0b442545f96e241cef50d4fd99b5e7dc94b236d768abc8f4f418a47b134773"
     end
   end
 
