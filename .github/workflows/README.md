@@ -76,7 +76,8 @@ apsudo, then uninstalls both. Existing release assets stay immutable.
      runs that existed before dispatch. On failure it exits with an error and prints
      `gh run view <id> -R sunfmin/homebrew-tap --log-failed`.
 
-   Leave the source tag on origin so the workflow can check it out on a retry.
+   A release that succeeds keeps its tag on origin. One that fails takes away
+   the tag it pushed, unless its run may still publish that version.
    The host needs no signing secrets or tap token.
 
 ## Adding a tool
