@@ -1,6 +1,7 @@
+# Built from the tree 7380dba6b25e71211c133616e2b67f200098d923 of https://github.com/sunfmin/crochet
 cask "crochet-app" do
   version "0.1.34"
-  sha256 "971f20218be2255b100afef0850042051288d1661e6987c1250dae9278ac9965"
+  sha256 "558908cd9b509d2e903d6fa1fdc1c37285371c4cef95ba16714d0d9f55684f6e"
 
   url "https://github.com/sunfmin/homebrew-tap/releases/download/crochet-v#{version}/crochet-app-#{version}-macos.zip"
   name "crochet"
