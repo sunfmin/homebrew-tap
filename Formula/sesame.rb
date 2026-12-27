@@ -3,9 +3,9 @@ class Sesame < Formula
   # agent-when: Use when a task needs a SaaS API with no CLI of its own (Google, Slack, Notion, Jira, Figma), or a token for curl.
   desc "Signs in to SaaS APIs over OAuth and calls their REST endpoints"
   homepage "https://github.com/sunfmin/sesame"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/sesame-v0.1.184/sesame-0.1.184-macos-universal.tar.gz"
-  sha256 "b04387bcb9587c9625ef0b5625e3c161457e160ea91e170ba7f0193f9ce8acf4"
-  version "0.1.184"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/sesame-v0.1.185/sesame-0.1.185-macos-universal.tar.gz"
+  sha256 "18f3e631c5fa93104dc39f2cde04e34a026bd8ed0829e3bf82c0626673f2c3dd"
+  version "0.1.185"
 
   depends_on :macos
 
