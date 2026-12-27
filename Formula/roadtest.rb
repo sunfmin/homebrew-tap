@@ -1,6 +1,6 @@
 class Roadtest < Formula
   # audience: agent
-  # agent-when: Use when asked to test an installed macOS or iPhone app on real devices, i.e. before a release ("is this version ready?"), after a test build, as a new user would, after an upgrade, between two Macs or with an older version on the other side, or with the network off, the app killed or the screen locked; to measure its speed against the last release; to retest a fix on the device that showed the problem; or, in Chinese, for 真机测试, 真机实测, 路试, 发布前测试, 新用户走一遍. Not for simulators, unit tests or a web page.
+  # agent-when: Use when testing an installed Mac or iPhone app on real devices before a release or after a fix (真机测试, 路试).
   desc "Tests installed Mac and iPhone apps on real devices before a release"
   homepage "https://github.com/sunfmin/roadtest"
   version "0.1.0"

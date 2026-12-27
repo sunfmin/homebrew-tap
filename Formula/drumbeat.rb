@@ -1,6 +1,6 @@
 class Drumbeat < Formula
   # audience: agent
-  # agent-when: Use when a task plans, drafts, hands off, tracks or judges the promotion of a product (posts, articles, search pages, creators), or asks which channel brings downloads or orders.
+  # agent-when: Use when planning, drafting, tracking or judging a product's promotion, or asking which channel brings orders.
   desc "Runs a product's promotion as experiments and says which channels bring orders"
   homepage "https://github.com/sunfmin/drumbeat"
   url "https://github.com/sunfmin/homebrew-tap/releases/download/drumbeat-v0.1.7/drumbeat-0.1.7-macos-arm64.tar.gz"

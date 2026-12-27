@@ -1,6 +1,6 @@
 class Optokens < Formula
   # audience: agent
-  # agent-when: Use when a command needs a secret (an API token, a key, a project's environment variables) on a host where optokens keeps them in a 1Password vault, or when a person must enter one.
+  # agent-when: Use when a command needs a secret or a project's environment variables, or a person must enter one.
   desc "Keeps an agent's secrets in a 1Password vault and runs commands with them set"
   homepage "https://github.com/sunfmin/optokens"
   version "0.1.163"

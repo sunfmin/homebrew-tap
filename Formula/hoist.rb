@@ -1,6 +1,6 @@
 class Hoist < Formula
   # audience: agent
-  # agent-when: Use when a task puts a service's binary into production on cloud virtual machines, runs its database migration before a release, rolls a release onto its instances or back, reads what runs, or writes, checks or changes its hoist.toml (regions, scaling, load balancer, Postgres, bucket, the secrets its instances read from 1Password).
+  # agent-when: Use when deploying a service to cloud VMs: a release, migration, rollback or its logs, or a change to its hoist.toml.
   desc "Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets"
   homepage "https://github.com/sunfmin/hoist"
   version "0.1.124"

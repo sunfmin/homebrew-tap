@@ -1,6 +1,6 @@
 class Hostvitals < Formula
   # audience: agent
-  # agent-when: Use when asked what is using a Mac's CPU, memory, disk, network or battery, why the Mac is slow, hot or its fans loud, or to profile a process ("profile PID"). Observes them read-only; not for downloads, speed tests or disk-space cleanup.
+  # agent-when: Use when a Mac is slow, hot or loud, or to see what uses its CPU, memory, disk, network or battery, or profile a process.
   desc "Reads a Mac's CPU, memory, disk and process health without changing anything"
   homepage "https://github.com/sunfmin/hostvitals"
   version "0.1.41"

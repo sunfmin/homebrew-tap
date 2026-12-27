@@ -1,6 +1,6 @@
 class MattpocockCli < Formula
   # audience: agent
-  # agent-when: Use when the user names Matt Pocock (dictation may write "Matt Peacock") or one of his skills, or asks, in any language, to grill or interview them on a plan, a design or an issue before it is filed, turn a plan into a spec or tickets, review code or its architecture, refactor or deepen modules, write tests first (TDD), diagnose a bug, or triage issues: run `mattpocock-cli help upstream` first to pick the skill, then `mattpocock-cli help <skill>` for its steps and the commands that do them.
+  # agent-when: Use when asked to grill a plan, turn it into a spec or tickets, do TDD, diagnose a bug, or when Matt Pocock is named.
   desc "Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews"
   homepage "https://github.com/sunfmin/mattpocock-cli"
   version "0.1.14"

@@ -1,6 +1,6 @@
 class Moontractor < Formula
   # audience: agent
-  # agent-when: Use when asked to follow an outcome across sessions, hand off a mandate, verify completion from evidence, or inspect Moon Tractor jobs and changes.
+  # agent-when: Use when following an outcome across sessions, handing off a mandate, or verifying completion from evidence.
   desc "Carry mandates across agent sessions and track evidence for each outcome"
   homepage "https://github.com/sunfmin/moontractor"
   version "0.1.79"

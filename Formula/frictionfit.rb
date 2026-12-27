@@ -1,6 +1,6 @@
 class Frictionfit < Formula
   # audience: agent
-  # agent-when: Use when a task asks which tools' help agents found lacking on this host, i.e. where sessions read a tool's source (a checkout of factorium) instead of its help, or which tools agents missed (should have chosen and did not), or asks to count or show such frictions.
+  # agent-when: Use when asking which tools' help agents found lacking, or which tools they should have chosen and did not.
   desc "Finds where agents read a tool's source because its help fell short"
   homepage "https://github.com/sunfmin/frictionfit"
   version "0.1.151"

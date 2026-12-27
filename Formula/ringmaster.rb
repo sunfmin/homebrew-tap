@@ -1,6 +1,6 @@
 class Ringmaster < Formula
   # audience: agent
-  # agent-when: Use when asked to direct, coordinate or split coding work among several AI agents at once (Codex, agy, Claude Code), to hand a task to another agent CLI and get its report back, to have workers develop in parallel in Rex panes while you lead them, or to queue many tasks with dependencies and see them all through while the person is away.
+  # agent-when: Use when splitting work among several AI agents at once, handing a task to another agent CLI, or queueing tasks to run unattended.
   desc "Directs Codex, agy and Claude Code workers side by side in Rex panes"
   homepage "https://github.com/sunfmin/ringmaster"
   version "0.1.5"

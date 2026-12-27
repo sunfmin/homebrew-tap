@@ -1,6 +1,6 @@
 class Crochet < Formula
   # audience: agent
-  # agent-when: Use when writing, checking or designing a crochet pattern (amigurumi in rounds, or rows), or drawing its symbol chart, its 3D shape, its written pattern in US, UK or Chinese terms, its tutorial page, video or photo, importing a written pattern, or opening one in the crochet app.
+  # agent-when: Use when writing, checking, importing or drawing a crochet pattern: its chart, 3D shape, translated terms or tutorial.
   desc "Compiles crochet patterns written as text, checks them and derives every chart"
   homepage "https://github.com/sunfmin/crochet"
   version "0.1.34"

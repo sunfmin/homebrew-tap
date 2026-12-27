@@ -1,6 +1,6 @@
 class TideCli < Formula
   # audience: agent
-  # agent-when: Use when a task builds, designs, changes or fixes a CLI or command-line tool written in MoonBit (a repo with a `tide-cli.toml` holds one), be it a new tool, a new or changed subcommand, or its output, errors, help, `doctor`, tests, `gate.sh` or release. How every command-line tool (CLI) written in MoonBit is built here — read first by an AI agent, with pure packages proved by `moon prove`, a thin effect package, help as the only manual, answers in words on stdout and in JSON with `--json`, no state in the process. Load it together with any general design skill, since it fixes the structure those leave open.
+  # agent-when: Use when building or changing a command-line tool: every new one, and any repo with a tide-cli.toml (MoonBit).
   desc "Rules and generator for MoonBit CLIs whose help is the manual agents read first"
   homepage "https://github.com/sunfmin/tide-cli"
   version "0.1.89"

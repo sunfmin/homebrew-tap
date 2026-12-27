@@ -1,6 +1,6 @@
 class Docfit < Formula
   # audience: agent
-  # agent-when: Use when a task writes or edits a repo's documents (an ADR, README, CLAUDE.md, AGENTS.md, GLOSSARY.md, a skill), before the first edit, to see what each may hold and how long it may be; or asks to shorten one, move its content to its one home or fix its broken pointers, run or fix `docfit check`, take a task from `docfit next`, register a document in `docfit.toml`, or set docfit up on a repo.
+  # agent-when: Use when writing or editing a repo's documents (README, CLAUDE.md, ADR, skill), before the first edit, or when `docfit check` fails.
   desc "Keeps each of a repo's documents in its one home and within its size budget"
   homepage "https://github.com/sunfmin/docfit"
   version "0.1.149"

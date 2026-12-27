@@ -1,11 +1,11 @@
-# The tap workflows' own tests (arch, atomgit, readme, retire, archived), on every change to them.
+# The tap workflows' own tests (arch, atomgit, readme, retire, archived, agent-when), on every change to them.
 name: test
 on:
   pull_request:
-    paths: [".github/workflows/**", "Formula/tide-cli.rb", "Formula/docfit.rb", "Formula/truefit.rb", "Formula/slimfit.rb"]
+    paths: [".github/workflows/**", "Formula/**"]
   push:
     branches: [main]
-    paths: [".github/workflows/**", "Formula/tide-cli.rb", "Formula/docfit.rb", "Formula/truefit.rb", "Formula/slimfit.rb"]
+    paths: [".github/workflows/**", "Formula/**"]
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,8 @@ jobs:
       - run: sh .github/workflows/readme_test.sh
       - run: sh .github/workflows/retire_test.sh
       - run: sh .github/workflows/archived_test.sh
+      - run: sh .github/workflows/agent-when_test.sh
+      - run: sh .github/workflows/agent-when.sh Formula/*.rb
   tide-linux:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04

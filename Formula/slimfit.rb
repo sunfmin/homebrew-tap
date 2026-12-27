@@ -1,6 +1,6 @@
 class Slimfit < Formula
   # audience: agent
-  # agent-when: Use when asked to keep a codebase small or its tests few, fast and strong, speed up a slow gate by reusing builds without skipping tests, understand or change `slimfit.toml`, run or fix `slimfit check`, take the next task from `slimfit next`, ratchet a baseline, pick or record mutants of a change, record a change's growth, or set up slimfit on a repo or host.
+  # agent-when: Use when keeping code small or tests few and fast, speeding up a slow gate, or when `slimfit check` fails.
   desc "Keeps a codebase small and its tests few, fast and strong"
   homepage "https://github.com/sunfmin/slimfit"
   version "0.1.263"

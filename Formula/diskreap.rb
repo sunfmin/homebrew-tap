@@ -1,6 +1,6 @@
 class Diskreap < Formula
   # audience: agent
-  # agent-when: Use when the user's disk is full, asks to clean up or free space, asks what takes space, wants a new kind of junk cleaned regularly, or mentions diskreap. Frees disk space on a Mac by Rules kept in a private gist, deleting only what is provably safe (old, unused, git-ignored, not another user's) — build output like cargo target and node_modules, test leftovers in $TMPDIR, caches, data of uninstalled apps.
+  # agent-when: Use when a Mac's disk is full, someone asks what takes space, or a new kind of junk should be cleaned regularly.
   desc "Frees disk space on a Mac by rules in a private gist, deleting only what is safe"
   homepage "https://github.com/sunfmin/diskreap"
   version "0.6.18"

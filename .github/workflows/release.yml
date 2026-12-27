@@ -130,6 +130,7 @@ jobs:
           packaging/release.sh build "$TAG" "$OUT"
           test -f "$OUT/$REPO.rb" || { echo "::error::the build left no $REPO.rb"; exit 1; }
           "$GITHUB_WORKSPACE/tap/.github/workflows/arch.sh" formula "$ARCHS" "$OUT/$REPO.rb"
+          sh "$GITHUB_WORKSPACE/tap/.github/workflows/agent-when.sh" "$OUT/$REPO.rb"
           echo "build: $(( $(date +%s) - s ))s"
       - uses: actions/download-artifact@v4
         if: inputs.repo == 'adminpilot'
