@@ -3,18 +3,18 @@ class Hostvitals < Formula
   # agent-when: Use when a Mac is slow, hot or loud, or to see what uses its CPU, memory, disk, network or battery, or profile a process.
   desc "Reads a Mac's CPU, memory, disk and process health without changing anything"
   homepage "https://github.com/sunfmin/hostvitals"
-  version "0.1.41"
+  version "0.1.42"
   license "MIT"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.41/hostvitals-0.1.41-macos-arm64.tar.gz"
-    sha256 "678d3b404f2b68142797990dfcbbd9575213000d510231835a62d7133f334dc0"
+    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.42/hostvitals-0.1.42-macos-arm64.tar.gz"
+    sha256 "f3cb5bc8cdff2fcad109d557c259902e2b8123c351b80dd98d4efd0865b54043"
   end
   on_intel do
-    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.41/hostvitals-0.1.41-macos-x86_64.tar.gz"
-    sha256 "aa83cd8726a9d8aa9b7384ecf198a9b504522bd34afa7519322ab4dd449d6df6"
+    url "https://github.com/sunfmin/hostvitals/releases/download/v0.1.42/hostvitals-0.1.42-macos-x86_64.tar.gz"
+    sha256 "390faeea02c74ff9bd35ae28e178831d2fc706a8583e8c06b43d000306d9ecd2"
   end
 
   def install
