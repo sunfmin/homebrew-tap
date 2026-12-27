@@ -3,22 +3,22 @@ class PstackCli < Formula
   # agent-when: Use when asked what was decided or done before, to log decisions, compare benchmark runs, score evals or slop-check prose.
   desc "Runs pstack's skills as steps: transcript recall, decision logs, eval scoring"
   homepage "https://github.com/sunfmin/pstack-cli"
-  version "0.1.18"
+  version "0.1.19"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/pstack-cli-v0.1.18/pstack-cli-0.1.18-macos-arm64.tar.gz"
-    sha256 "24fb6b5bca6ee148054e85cea73e687524dd54002d2177783448be77e40e324b"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/pstack-cli-v0.1.19/pstack-cli-0.1.19-macos-arm64.tar.gz"
+    sha256 "a3b5dd0dd29bb8c1cc61a5dc4e9b16f90633b0d24e0b3e42dc62b90fd05075d5"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/pstack-cli/releases/download/v0.1.18/pstack-cli-0.1.18-linux-arm64.tar.gz"
-      sha256 "ff0594c3872b8f2a0c8b65859dc45c282f285351badccba0652684d18196eb51"
+      url "https://github.com/sunfmin/pstack-cli/releases/download/v0.1.19/pstack-cli-0.1.19-linux-arm64.tar.gz"
+      sha256 "92c78b186680361fb07b7869166b864c4f9783384be7fc478dc4d63ed5d10613"
     end
     on_intel do
-      url "https://github.com/sunfmin/pstack-cli/releases/download/v0.1.18/pstack-cli-0.1.18-linux-x86_64.tar.gz"
-      sha256 "cfc240e0a7a588bb7611c3a2d182b034a486586e490c452273947248f38cfc5f"
+      url "https://github.com/sunfmin/pstack-cli/releases/download/v0.1.19/pstack-cli-0.1.19-linux-x86_64.tar.gz"
+      sha256 "6c956b48073265b6e5ecdb06b8315a5b86e45da770fed2b86fc86756d50b6eb7"
     end
   end
 
