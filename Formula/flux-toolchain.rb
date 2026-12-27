@@ -2,9 +2,9 @@
 class FluxToolchain < Formula
   desc "Flux refinement type checker for Rust, with liquid-fixpoint and z3"
   homepage "https://github.com/sunfmin/flux-toolchain"
-  url "https://github.com/sunfmin/flux-toolchain/releases/download/2026.12.24/flux-toolchain-2026.12.24-macos-arm64.tar.gz"
-  version "2026.12.24"
-  sha256 "912c7a7b6affde31a59a0bf027ea0f2cda09df479efc3414f2a91e4353ffbc68"
+  url "https://github.com/sunfmin/flux-toolchain/releases/download/2026.12.27/flux-toolchain-2026.12.27-macos-arm64.tar.gz"
+  version "2026.12.27"
+  sha256 "72b223f532e96735f74143d567d15361a3e103f09d032653ec1dfd337e151f87"
   license all_of: ["MIT", "BSD-3-Clause", "Apache-2.0"]
 
   depends_on arch: :arm64
@@ -22,16 +22,16 @@ class FluxToolchain < Formula
 
   def caveats
     <<~EOS
-      Flux 94a22733fc runs on the Rust nightly-2026-11-23 toolchain. Its first run adds
+      Flux 9f00f61850 runs on the Rust nightly-2026-11-23 toolchain. Its first run adds
       that toolchain through rustup (https://rustup.rs), which must be on the PATH.
       Depend on the flux-rs crate at the same commit:
-        flux-rs = { git = "https://github.com/flux-rs/flux.git", rev = "94a22733fc198adc88b5f84855c2846dea4874d6" }
+        flux-rs = { git = "https://github.com/flux-rs/flux.git", rev = "9f00f61850cda11a25f0c98f412a9a9d08246112" }
       More, and where that commit is recorded: flux-toolchain --help
     EOS
   end
 
   test do
-    assert_match "94a2273", shell_output("#{bin}/cargo-flux flux --version")
-    assert_match "94a22733fc198adc88b5f84855c2846dea4874d6", shell_output("#{bin}/flux-toolchain --help")
+    assert_match "9f00f61", shell_output("#{bin}/cargo-flux flux --version")
+    assert_match "9f00f61850cda11a25f0c98f412a9a9d08246112", shell_output("#{bin}/flux-toolchain --help")
   end
 end
