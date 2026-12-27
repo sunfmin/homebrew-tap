@@ -3,22 +3,22 @@ class TideXcode < Formula
   # agent-when: Use when creating, upgrading or changing a SwiftUI app for iOS, iPadOS or macOS, or designing its screens.
   desc "Generates and upgrades SwiftUI apps, their screens designed and reviewed first"
   homepage "https://github.com/sunfmin/tide-xcode"
-  version "0.1.237"
+  version "0.1.238"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.237/tide-xcode-0.1.237-macos-arm64.tar.gz"
-    sha256 "78cba29b35040395e24265303cde84c5f7914b24367efe412f4fa58df5a0278d"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/tide-xcode-v0.1.238/tide-xcode-0.1.238-macos-arm64.tar.gz"
+    sha256 "0380debc26aa732808f2bc6b2527574466c800948fc888bce56e5ea00b20cd31"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/tide-xcode/releases/download/v0.1.237/tide-xcode-0.1.237-linux-arm64.tar.gz"
-      sha256 "f2cec9cbb2ba40cb6551405c7aa9090b5e79ae1d2ee1ea0de03fd9c45e70fd3f"
+      url "https://github.com/sunfmin/tide-xcode/releases/download/v0.1.238/tide-xcode-0.1.238-linux-arm64.tar.gz"
+      sha256 "8f1ed3a5d8b25eb5ba8aadd003fcbd0a916b1d419a28f5e27a1d5270aee81711"
     end
     on_intel do
-      url "https://github.com/sunfmin/tide-xcode/releases/download/v0.1.237/tide-xcode-0.1.237-linux-x86_64.tar.gz"
-      sha256 "c644fbbc3b5d262fd0f5547cb5fa2456f2464b0122efbf84ace3edcf9b8dba4e"
+      url "https://github.com/sunfmin/tide-xcode/releases/download/v0.1.238/tide-xcode-0.1.238-linux-x86_64.tar.gz"
+      sha256 "bbdf4d87cdf0121a37791f124686d997f574ad4fd8f747a0756c9ffef2aa715b"
     end
   end
 
