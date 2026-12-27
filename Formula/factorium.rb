@@ -3,9 +3,9 @@ class Factorium < Formula
   # agent-when: Use when a task hands work to AI coding agents that factorium runs unattended on this machine or another host (e.g. Mac Studio), or looks after them, i.e. to file a ticket, bug or usability issue for a tracked project (开票、报使用问题), list, follow, block or answer issues on its tracker, put a repo on its list or set up its `factorium.toml`, see what its workers, landings, promotions and cuts are doing or what needs the owner, run a heavy command through its queue, or when you are its worker or its watch.
   desc "Runs coding agents unattended on one machine, from filed issue to landed change"
   homepage "https://github.com/sunfmin/factorium"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-v0.1.482/factorium-0.1.482-macos-universal.tar.gz"
-  sha256 "e8d211f43de5c365d94a3a42d2e9b0456c42e82738f39711ec15eabde8f9de56"
-  version "0.1.482"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-v0.1.483/factorium-0.1.483-macos-universal.tar.gz"
+  sha256 "33d40b684949c78001d701eea382345c7803d2ba157f9acba26c9f41addad58e"
+  version "0.1.483"
 
   depends_on :macos
   on_arm do
