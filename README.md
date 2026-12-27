@@ -37,6 +37,7 @@ brew install md2json
 | [`flux-toolchain`](Formula/flux-toolchain.rb) | Flux refinement type checker for Rust, with liquid-fixpoint and z3 |  |
 | [`frictionfit`](Formula/frictionfit.rb) | Finds where agents read a tool's source because its help fell short |  |
 | [`graduate`](Formula/graduate.rb) | Takes a demo to production, accounting for everything it does with evidence |  |
+| [`greenlight`](Formula/greenlight.rb) | Queues heavy commands until the machine and shared resources have room |  |
 | [`guild`](Formula/guild.rb) | Guild of specialist agents across several Macs | disabled: its repository is archived |
 | [`hkj`](Formula/hkj.rb) | Answers questions about a company's books from a Chanjet 好会计 backup |  |
 | [`hoist`](Formula/hoist.rb) | Deploys a service to cloud VMs: migrations, rollouts, rollbacks and secrets |  |
