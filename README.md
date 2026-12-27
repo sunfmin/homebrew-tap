@@ -62,7 +62,7 @@ brew install md2json
 | [`testopt`](Formula/testopt.rb) | Finds where a nextest suite's time goes and checks a faster one keeps coverage | disabled: its repository is archived |
 | [`tide-cli`](Formula/tide-cli.rb) | Rules and generator for MoonBit CLIs whose help is the manual agents read first |  |
 | [`tide-xcode`](Formula/tide-xcode.rb) | Generates and upgrades SwiftUI apps, their screens designed and reviewed first |  |
-| [`trot-cli`](Formula/trot-cli.rb) | Explores, records and replays a product's flows for regression QA |  |
+| [`trot-cli`](Formula/trot-cli.rb) | Explores, records and replays a product's flows for regression QA | disabled: its repository is archived |
 | [`truefit`](Formula/truefit.rb) | Keeps a system's tests and models true to the real system |  |
 | [`wxread`](Formula/wxread.rb) | Reads WeChat for Mac 4.x data directly, for an agent |  |
 | [`zhiyuan`](Formula/zhiyuan.rb) | 查已授权的高考志愿数据：省份，以及分数和位次的互换 |  |

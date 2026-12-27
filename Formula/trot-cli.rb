@@ -5,6 +5,8 @@ class TrotCli < Formula
   homepage "https://github.com/sunfmin/trot-cli"
   version "0.1.44"
 
+  disable! date: "2026-12-27", because: "its repository is archived"
+
   on_macos do
     depends_on arch: :arm64
     url "https://github.com/sunfmin/homebrew-tap/releases/download/trot-cli-v0.1.44/trot-cli-0.1.44-macos-arm64.tar.gz"
