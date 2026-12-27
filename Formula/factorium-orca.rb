@@ -5,6 +5,8 @@ class FactoriumOrca < Formula
   homepage "https://github.com/sunfmin/factorium-orca"
   version "0.1.31"
 
+  disable! date: "2026-12-27", because: "its repository is archived"
+
   on_macos do
     depends_on arch: :arm64
     url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-orca-v0.1.31/factorium-orca-0.1.31-macos-arm64.tar.gz"
