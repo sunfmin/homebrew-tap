@@ -59,7 +59,7 @@ brew install md2json
 | [`simhangar`](Formula/simhangar.rb) | A pool of trimmed iOS simulators, each lease with only the services it needs |  |
 | [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
 | [`stablehand`](Formula/stablehand.rb) | Logs agent engine accounts in, tracks their usage and picks the next one to use |  |
-| [`testopt`](Formula/testopt.rb) | Finds where a nextest suite's time goes and checks a faster one keeps coverage |  |
+| [`testopt`](Formula/testopt.rb) | Finds where a nextest suite's time goes and checks a faster one keeps coverage | disabled: its repository is archived |
 | [`tide-cli`](Formula/tide-cli.rb) | Rules and generator for MoonBit CLIs whose help is the manual agents read first |  |
 | [`tide-xcode`](Formula/tide-xcode.rb) | Generates and upgrades SwiftUI apps, their screens designed and reviewed first |  |
 | [`trot-cli`](Formula/trot-cli.rb) | Explores, records and replays a product's flows for regression QA |  |

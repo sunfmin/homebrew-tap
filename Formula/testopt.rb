@@ -5,6 +5,8 @@ class Testopt < Formula
   homepage "https://github.com/sunfmin/testopt"
   version "0.1.11"
 
+  disable! date: "2026-12-27", because: "its repository is archived"
+
   depends_on :macos
 
   on_arm do
