@@ -5,6 +5,8 @@ class FactoriumRex < Formula
   homepage "https://github.com/sunfmin/factorium-rex"
   version "0.1.44"
 
+  disable! date: "2026-12-27", because: "its repository is archived"
+
   on_macos do
     depends_on arch: :arm64
     url "https://github.com/sunfmin/homebrew-tap/releases/download/factorium-rex-v0.1.44/factorium-rex-0.1.44-macos-arm64.tar.gz"
