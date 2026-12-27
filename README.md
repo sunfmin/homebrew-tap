@@ -33,7 +33,7 @@ brew install md2json
 | [`drumbeat`](Formula/drumbeat.rb) | Runs a product's promotion as experiments and says which channels bring orders |  |
 | [`factorium-orca`](Formula/factorium-orca.rb) | Gives factorium's workers Orca workspaces and terminals | disabled: its repository is archived |
 | [`factorium-rex`](Formula/factorium-rex.rb) | Gives factorium's workers Rex server workspaces and terminals |  |
-| [`factorium`](Formula/factorium.rb) | Runs coding agents unattended on one machine, from filed issue to landed change |  |
+| [`factorium`](Formula/factorium.rb) | Runs coding agents unattended on one machine, from filed issue to landed change | disabled: its repository is archived |
 | [`flux-toolchain`](Formula/flux-toolchain.rb) | Flux refinement type checker for Rust, with liquid-fixpoint and z3 |  |
 | [`frictionfit`](Formula/frictionfit.rb) | Finds where agents read a tool's source because its help fell short |  |
 | [`graduate`](Formula/graduate.rb) | Takes a demo to production, accounting for everything it does with evidence |  |

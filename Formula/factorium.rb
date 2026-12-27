@@ -7,6 +7,8 @@ class Factorium < Formula
   sha256 "b01b8629ad5c523d4ec9a0aad8b9483404be895ff1e25652ae14864413499328"
   version "0.1.484"
 
+  disable! date: "2026-12-27", because: "its repository is archived"
+
   depends_on :macos
   on_arm do
     depends_on "sunfmin/tap/factorium-rex"
