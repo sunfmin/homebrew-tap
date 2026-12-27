@@ -1,5 +1,6 @@
 # One version of a tool, built, Developer ID-signed, notarized and published
-# (README.md here is the contract). A tool's cut runs it:
+# (README.md here is the contract). Whoever the owner asks to release a CLI
+# dispatches this workflow through the tool's packaging/release.sh.
 #   gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<vX.Y.Z>
 # It checks out sunfmin/<repo> at the tag, runs its
 # `packaging/release.sh build <tag> <outdir>`, signs every Mach-O file the
@@ -11,7 +12,7 @@
 # silicon only; its formula carries `depends_on arch: :arm64`), read by
 # arch.sh, which arch_test.sh tests.
 # AdminPilot builds an app on a separate runner. The same identity signs it.
-# After stapling, publish its ZIP and prepare a Cask branch for a tested PR.
+# After stapling, the workflow publishes the ZIP and pushes a Cask branch.
 #
 # This is the one place that signs, and these are the only copies of the
 # signing secrets: DEVELOPER_ID_P12_BASE64 / DEVELOPER_ID_P12_PASSWORD (the

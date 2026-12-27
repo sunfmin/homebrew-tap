@@ -1,6 +1,6 @@
-# Retires a tool from the tap (retire.sh): its formula is disabled, with a
-# reason, and pushed, as release.yml pushes a release's formula. Run by hand or
-# by factorium when a tool's repository is archived:
+# When a tool's repository is archived, dispatch this workflow by hand.
+# retire.sh disables the formula with a reason. The workflow pushes it
+# along with the updated README.
 #   gh workflow run retire.yml -R sunfmin/homebrew-tap -f name=<formula>
 # The default reason, "its repository is archived", is refused unless
 # sunfmin/<name> is archived (archived.sh). A private repository, which this

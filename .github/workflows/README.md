@@ -1,5 +1,9 @@
 # The tap's release workflow
 
+Only release a tool at the owner's request. Whoever the owner asks dispatches
+`release.yml` in `sunfmin/homebrew-tap`. For a command-line tool, use its own
+`packaging/release.sh`.
+
 `release.yml` is the one place in sunfmin's tools that signs a release: the
 Developer ID identity and the App Store Connect key are secrets of this repo
 only (a personal account has no account-wide secrets). A tool repo builds; this
@@ -16,9 +20,10 @@ read-only runner. Only the release job uses the signing credentials. It signs
 the bundle, submits a ZIP, requires Accepted, staples and validates the ticket,
 and checks Gatekeeper. The tap release holds a new ZIP with the ticket inside.
 
-Open a PR from the resulting `release/adminpilot-vX.Y.Z` branch. Its Cask uses
-the final ZIP's SHA-256. The Cask check installs it, verifies the downloaded app
-and apsudo, then uninstalls both. Existing release assets stay immutable.
+The workflow pushes `release/adminpilot-vX.Y.Z` with the final ZIP's SHA-256
+in the Cask. The Cask check runs on pull requests that change
+`Casks/adminpilot.rb`. It installs the Cask, verifies the downloaded app and
+apsudo, then uninstalls both. Existing release assets stay immutable.
 
 ## The command-line tool contract
 
@@ -33,10 +38,9 @@ and apsudo, then uninstalls both. Existing release assets stay immutable.
    A tool no Mac can build for Intel (tide-cli: moon's runtime ships for arm64
    only) is **arm64-only**: it builds `aarch64-apple-darwin` alone, its
    binaries hold `arm64`, and its formula carries `depends_on arch: :arm64`.
-   Its cut asks for that with `archs=arm64` (below); every other tool is
-   universal, the default.
+   Its release script passes `archs=arm64`. The default is universal.
 
-   It signs nothing and needs no secret. The tool's own cut and its gate's dry
+   It signs nothing and needs no secret. The release script and the gate's dry
    run use the same `build`, so the gate checks the build that is released.
 2. **This tap signs and publishes.** `release.yml`, run by `workflow_dispatch`
    with inputs `repo`, `tag` and `archs` (`x86_64 arm64`, the default, or
@@ -62,26 +66,23 @@ and apsudo, then uninstalls both. Existing release assets stay immutable.
      asset of) the release `<repo>-v<X.Y.Z>`, fills in the formula's url and
      sha256, and commits `Formula/<repo>.rb`, all with this repo's own
      `GITHUB_TOKEN`.
-3. **The tool's cut.** `packaging/release.sh cut <vX.Y.Z>`:
-   - builds once on the host (a tag goes out only on a commit that builds);
-   - pushes the tag to origin;
-   - `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<tag>`,
-     with `-f archs=arm64` for an arm64-only tool;
-   - finds that run (the newest named `<repo> <tag>`, newer than any before the
-     dispatch) and waits for it, bounded; when it fails, fails and prints
+3. **Dispatch from the tool repo.** Run the tool's release command, for
+   example `packaging/release.sh cut <vX.Y.Z>`.
+   - The script builds once on the host and pushes the tag to origin only if
+     the build passes.
+   - It runs `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<tag>`
+     with `-f archs=arm64` for an arm64-only tool.
+   - It waits with a timeout for the newest run named `<repo> <tag>`, ignoring
+     runs that existed before dispatch. On failure it exits with an error and prints
      `gh run view <id> -R sunfmin/homebrew-tap --log-failed`.
 
-   It publishes nothing from the host, and holds no secret and no tap token.
-   factorium tags the cut's HEAD itself after the cut's steps and fails on a tag
-   origin already has, so a cut takes away the tag it pushed when it ends. See
-   slimfit's `packaging/release.sh` for one that does all of this, and
-   tide-cli's for an arm64-only one.
+   Leave the source tag on origin so the workflow can check it out on a retry.
+   The host needs no signing secrets or tap token.
 
 ## Adding a tool
 
-Give the tool a `packaging/release.sh build` as above and a cut that runs this
-workflow; nothing changes here. Its formula in `Formula/<repo>.rb` is replaced
-by the first run.
+Give the tool a `packaging/release.sh build` as above and a release command
+that dispatches this workflow. The first run replaces `Formula/<repo>.rb`.
 
 ## When the certificate is renewed
 

@@ -71,3 +71,10 @@ brew install md2json
 | [`crochet-app`](Casks/crochet-app.rb) (cask) | Crochet patterns opened, checked, charted and followed along, for people |  |
 | [`quickrun`](Casks/quickrun.rb) (cask) | Menu-bar dictionary lookup tool with a global hotkey |  |
 <!-- END formulae -->
+
+## Maintaining the tap
+
+One director uses `ringmaster` to coordinate changes in one checkout on `main`.
+The director runs the [gate](.github/workflows/test.yml) once and pushes
+`main` directly if it passes. Track follow-up work in GitHub issues.
+Only [release a tool](.github/workflows/README.md) when the owner asks.
