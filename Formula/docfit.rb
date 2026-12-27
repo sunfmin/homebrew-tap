@@ -3,21 +3,21 @@ class Docfit < Formula
   # agent-when: Use when writing or editing a repo's documents (README, CLAUDE.md, ADR, skill), before the first edit, or when `docfit check` fails.
   desc "Keeps each of a repo's documents in its one home and within its size budget"
   homepage "https://github.com/sunfmin/docfit"
-  version "0.1.149"
+  version "0.1.150"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.149/docfit-0.1.149-macos-universal.tar.gz"
-    sha256 "53a0a1bbf850d57ab91e42b03a8c9cd7f5b0c47630346215e5363b8a778daf91"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.150/docfit-0.1.150-macos-universal.tar.gz"
+    sha256 "7c770dc68ae830f4a6ac374ee7be7780e744cc96f6920b2068cfe59964dcea0d"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.149/docfit-0.1.149-linux-arm64.tar.gz"
-      sha256 "6344bd47e5045704a10252e2091ac9db5b25e329836aedef43ab62daf1919021"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.150/docfit-0.1.150-linux-arm64.tar.gz"
+      sha256 "f1601f9c76d443786e80e8cd2f288a15d545bf304ad3ccd579d1826f40e60a2c"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.149/docfit-0.1.149-linux-x86_64.tar.gz"
-      sha256 "2285709875cb10e598ea531902a5a2afc4236b3dbc644b921b911ef728d5373a"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/docfit-v0.1.150/docfit-0.1.150-linux-x86_64.tar.gz"
+      sha256 "a5ec0fb2020ddc51c719b3a8705a368853b5e3efb0b9b9e286d19f1e90c46e1a"
     end
   end
 
