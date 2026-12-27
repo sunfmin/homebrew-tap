@@ -3,22 +3,22 @@ class Simhangar < Formula
   # agent-when: Use when running an app, its tests or screenshots in an iOS simulator, instead of `xcrun simctl`, or when a simulator lease waits.
   desc "A pool of trimmed iOS simulators, each lease with only the services it needs"
   homepage "https://github.com/sunfmin/simhangar"
-  version "0.1.17"
+  version "0.1.18"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/simhangar-v0.1.17/simhangar-0.1.17-macos-arm64.tar.gz"
-    sha256 "cc23ebe8df0d20f48c440b9f27e1a4ae8df11f7e1c6bc48523f85b3d258fb421"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/simhangar-v0.1.18/simhangar-0.1.18-macos-arm64.tar.gz"
+    sha256 "fb4e335ef697324f50fa93d38b833512d693a2b015d64bb6c38b3744b5dde0dc"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.17/simhangar-0.1.17-linux-arm64.tar.gz"
-      sha256 "a49b075d5ab3dd1a3fcfff21e82cb72bf062f176f48f2238f63e11c82cd5282f"
+      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.18/simhangar-0.1.18-linux-arm64.tar.gz"
+      sha256 "6d81eefd81963edbfdf6b66d2e9a7d080f7da3d7f7d6928e678be774fa7ffed7"
     end
     on_intel do
-      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.17/simhangar-0.1.17-linux-x86_64.tar.gz"
-      sha256 "4b1f2bae85437dbf416f2b3485056332865a2f47bfb5eee907b7c889b53559bf"
+      url "https://github.com/sunfmin/simhangar/releases/download/v0.1.18/simhangar-0.1.18-linux-x86_64.tar.gz"
+      sha256 "9d362d8209fa5c5956d5faee8892c333a9f896de62afaf19c46463d8a897f9a2"
     end
   end
 
