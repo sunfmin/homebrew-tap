@@ -3,21 +3,21 @@ class Truefit < Formula
   desc "Keeps a system's tests and models true to the real system"
   homepage "https://github.com/sunfmin/truefit"
   license "MIT"
-  version "0.1.57"
+  version "0.1.58"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.57/truefit-0.1.57-macos-universal.tar.gz"
-    sha256 "c4b3649729e01dcdb6b3786ddf0c75677a8f9a69ddc610a09b355ca6ad8a88ff"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.58/truefit-0.1.58-macos-universal.tar.gz"
+    sha256 "c737ea4ae31f99833ba323499bd33219df3f955ef3ea6486e4094526da313022"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.57/truefit-0.1.57-linux-arm64.tar.gz"
-      sha256 "eb89cfeb99d8d0323c9b1ddb270523b8ba7e47f23ec2941426ae14e759a8e85c"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.58/truefit-0.1.58-linux-arm64.tar.gz"
+      sha256 "6a151dbc85b8c64317321160579390955f30a3eb2977bb33390b92931ce692d3"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.57/truefit-0.1.57-linux-x86_64.tar.gz"
-      sha256 "7244c3934d7d7928592c17218cc29f4366c979bc88fb1804b142f0d237b3e12f"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/truefit-v0.1.58/truefit-0.1.58-linux-x86_64.tar.gz"
+      sha256 "6bf9e5f14554afa8ca42bf08d716698e377dc8f9e9d586bf68e476a16c95133e"
     end
   end
 
