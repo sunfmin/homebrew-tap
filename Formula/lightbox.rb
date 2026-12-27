@@ -5,6 +5,8 @@ class Lightbox < Formula
   homepage "https://github.com/sunfmin/lightbox"
   version "0.1.163"
 
+  disable! date: "2026-12-27", because: "its repository is archived"
+
   on_macos do
     url "https://github.com/sunfmin/homebrew-tap/releases/download/lightbox-v0.1.163/lightbox-0.1.163-macos-universal.tar.gz"
     sha256 "c2b5be02a95f5c5edd7453e522a444a3fdc19fdfac9609a3f0d7dde92246c878"
