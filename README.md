@@ -56,6 +56,7 @@ brew install md2json
 | [`ringmaster`](Formula/ringmaster.rb) | Directs Codex, agy and Claude Code workers side by side in Rex panes |  |
 | [`roadtest`](Formula/roadtest.rb) | Tests installed Mac and iPhone apps on real devices before a release |  |
 | [`rolesmith`](Formula/rolesmith.rb) | Installs roles from git libraries into any coding agent and keeps them current |  |
+| [`rollcall`](Formula/rollcall.rb) | Shows which of a project's checks ran, where, and which did not |  |
 | [`sendoff`](Formula/sendoff.rb) | Releases command-line tools through a Homebrew tap, in order, once asked |  |
 | [`sesame`](Formula/sesame.rb) | Signs in to SaaS APIs over OAuth and calls their REST endpoints |  |
 | [`simhangar`](Formula/simhangar.rb) | A pool of trimmed iOS simulators, each lease with only the services it needs |  |
