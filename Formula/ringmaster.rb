@@ -3,22 +3,23 @@ class Ringmaster < Formula
   # agent-when: Use when splitting work among several AI agents at once, handing a task to another agent CLI, or queueing tasks to run unattended.
   desc "Directs Codex, agy and Claude Code workers side by side in Rex panes"
   homepage "https://github.com/sunfmin/ringmaster"
-  version "0.1.6"
+  version "0.1.7"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/ringmaster-v0.1.6/ringmaster-0.1.6-macos-arm64.tar.gz"
-    sha256 "6f282ddc79c7bbeb39eeb81ddc712f92eaeead576b9ed194dc142cdd982e42db"
+    depends_on macos: :sonoma
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/ringmaster-v0.1.7/ringmaster-0.1.7-macos-arm64.tar.gz"
+    sha256 "0e47d0f9dbd80d2aca99cc32a23d7b6acffe0662b6bc0590cd41d59303fb8e7b"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/ringmaster/releases/download/v0.1.6/ringmaster-0.1.6-linux-arm64.tar.gz"
-      sha256 "431c4b584821d491dc6d6ce1624dc618a24a86c5a9d77750da404612eb1e13ac"
+      url "https://github.com/sunfmin/ringmaster/releases/download/v0.1.7/ringmaster-0.1.7-linux-arm64.tar.gz"
+      sha256 "5bb2881236cb56e091b495d1ea71059147cbc3261216a816540542d009a881ae"
     end
     on_intel do
-      url "https://github.com/sunfmin/ringmaster/releases/download/v0.1.6/ringmaster-0.1.6-linux-x86_64.tar.gz"
-      sha256 "e6d90d4ea72a03dd924657ca17f85805d11be4cd47470877e435acb1c8e5df52"
+      url "https://github.com/sunfmin/ringmaster/releases/download/v0.1.7/ringmaster-0.1.7-linux-x86_64.tar.gz"
+      sha256 "041944b6b35df83bc210677512ac844327ba49846d7a4b91540acf414425e435"
     end
   end
 
