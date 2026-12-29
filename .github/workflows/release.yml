@@ -1,6 +1,7 @@
 # One version of a tool, built, Developer ID-signed, notarized and published
-# (README.md here is the contract). Whoever the owner asks to release a CLI
-# dispatches this workflow through the tool's packaging/release.sh.
+# (README.md here is the contract, and says who releases a tool and when).
+# `sendoff` dispatches this workflow for a CLI that has a sendoff.toml, and
+# the tool's own packaging/release.sh for one that has none.
 #   gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<vX.Y.Z>
 # It checks out sunfmin/<repo> at the tag, runs its
 # `packaging/release.sh build <tag> <outdir>`, signs every Mach-O file the

@@ -79,4 +79,5 @@ brew install md2json
 One director uses `ringmaster` to coordinate changes in one checkout on `main`.
 The director runs the [gate](.github/workflows/test.yml) once and pushes
 `main` directly if it passes. Track follow-up work in GitHub issues.
-Only [release a tool](.github/workflows/README.md) when the owner asks.
+[The release contract](.github/workflows/README.md) says who releases a tool, when
+and with which command.
