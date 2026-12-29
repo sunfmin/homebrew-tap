@@ -3,25 +3,19 @@
 # `sendoff` dispatches this workflow for a CLI that has a sendoff.toml, and
 # the tool's own packaging/release.sh for one that has none.
 #   gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<vX.Y.Z>
-# It checks out sunfmin/<repo> at the tag, runs its
-# `packaging/release.sh build <tag> <outdir>`, signs every Mach-O file the
-# build left with the Developer ID identity (hardened runtime, secure
-# timestamp), notarizes them, verifies, packages
-# <repo>-<X.Y.Z>-macos-<universal|arm64>.tar.gz, and publishes it as this
-# tap's release <repo>-v<X.Y.Z> with Formula/<repo>.rb. `archs` says what the
-# binaries hold: `x86_64 arm64` (universal, the default) or `arm64` (Apple
+# It has the private repository sunfmin/tap-signer build, sign and notarize the
+# tag on our own Mac (signer.sh), checks what comes back, and publishes it as
+# this tap's release <repo>-v<X.Y.Z> with Formula/<repo>.rb. `archs` says what
+# the binaries hold: `x86_64 arm64` (universal, the default) or `arm64` (Apple
 # silicon only; its formula carries `depends_on arch: :arm64`), read by
 # arch.sh, which arch_test.sh tests.
-# AdminPilot builds an app on a separate runner. The same identity signs it.
-# After stapling, the workflow publishes the ZIP and pushes a Cask branch.
+# AdminPilot is an app: its stapled ZIP is published and a Cask branch pushed.
 #
-# This is the one place that signs, and these are the only copies of the
-# signing secrets: DEVELOPER_ID_P12_BASE64 / DEVELOPER_ID_P12_PASSWORD (the
-# identity, imported into a keychain of its own under the runner's temp dir)
-# and ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8_BASE64 (the App Store Connect
-# key notarytool uses, its .p8 written mode 600 under the runner's temp dir).
-# Each goes only to the step that uses it; both are removed in an
-# `if: always()` step. Nothing prints them; GitHub masks them in logs.
+# No signing key is used here: they are secrets of sunfmin/tap-signer. This
+# workflow has SIGNER_TOKEN, a fine-grained token that can only start, read and
+# cancel that repository's runs, given to the two steps that use it. README.md
+# says how to make and renew it. This repository is public and must never get a
+# self-hosted runner.
 name: release
 run-name: ${{ inputs.repo }} ${{ inputs.tag }}${{ inputs.app_check && ' (build only)' || '' }}
 on:
@@ -56,10 +50,9 @@ env:
   REPO: ${{ inputs.repo }}
   TAG: ${{ inputs.tag }}
   ARCHS: ${{ inputs.archs || 'x86_64 arm64' }}
-  IDENTITY: 'Developer ID Application: FENGMIN SUN (HL27PWAKDF)'
 jobs:
   app:
-    if: inputs.repo == 'adminpilot'
+    if: inputs.repo == 'adminpilot' && inputs.app_check
     permissions:
       contents: read
     runs-on: macos-26-intel
@@ -80,12 +73,6 @@ jobs:
           echo "090ec29491aad50aec10631bf6e62253fed733c50f3aab0f5ffc86bc170bdbef  $RUNNER_TEMP/gen.zip" | shasum -a 256 -c -
           ditto -x -k "$RUNNER_TEMP/gen.zip" "$RUNNER_TEMP/tools"
           PATH="$RUNNER_TEMP/tools/xcodegen/bin:$PATH" packaging/release.sh build "$TAG" "$RUNNER_TEMP/out"
-          ditto -c -k "$RUNNER_TEMP/out" "$RUNNER_TEMP/app.zip"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app
-          path: ${{ runner.temp }}/app.zip
-          retention-days: 1
   fits:
     if: inputs.repo == 'slimfit' || inputs.repo == 'docfit' || inputs.repo == 'truefit'
     uses: ./.github/workflows/fit.yml
@@ -95,173 +82,47 @@ jobs:
       repo: ${{ inputs.repo }}
       ref: refs/tags/${{ inputs.tag }}
       tag: ${{ inputs.tag }}
+  # Linux: it only hands over, waits, checks and publishes. The limits of
+  # signer.sh and linux.sh end their waits, each with its reason, before this
+  # job's own does.
   release:
-    needs: [fits, app]
+    needs: [fits]
     if: >-
       !cancelled() && !inputs.app_check && (needs.fits.result == 'success' || needs.fits.result == 'skipped')
-      && (needs.app.result == 'success' || (inputs.repo != 'adminpilot' && needs.app.result == 'skipped'))
-    runs-on: ${{ inputs.repo == 'adminpilot' && 'macos-26-intel' || 'macos-26' }}
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
     steps:
       - name: The inputs are a repo name and a version tag
         run: |
           printf '%s' "$REPO" | grep -Eqx '[a-z0-9][a-z0-9-]*' || { echo "::error::repo '$REPO' is not a repo name"; exit 1; }
           printf '%s' "$TAG" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+' || { echo "::error::tag '$TAG' is not vX.Y.Z"; exit 1; }
           echo "VERSION=${TAG#v}" >>"$GITHUB_ENV"
-          echo "OUT=$RUNNER_TEMP/out" >>"$GITHUB_ENV"
+          echo "SIGNER_DIR=$RUNNER_TEMP/signer" >>"$GITHUB_ENV"
       - name: Check out the tap
         uses: actions/checkout@v4
         with:
           path: tap
       - name: What the release holds (arch.sh)
         run: tap/.github/workflows/arch.sh env "$ARCHS" >>"$GITHUB_ENV"
-      - name: Check out the tool at its tag
-        if: inputs.repo != 'adminpilot'
-        uses: actions/checkout@v4
-        with:
-          repository: sunfmin/${{ inputs.repo }}
-          ref: refs/tags/${{ inputs.tag }}
-          path: tool
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Build (the tool's packaging/release.sh build)
-        if: inputs.repo != 'adminpilot'
-        working-directory: tool
-        run: |
-          s=$(date +%s)
-          packaging/release.sh build "$TAG" "$OUT"
-          test -f "$OUT/$REPO.rb" || { echo "::error::the build left no $REPO.rb"; exit 1; }
-          "$GITHUB_WORKSPACE/tap/.github/workflows/arch.sh" formula "$ARCHS" "$OUT/$REPO.rb"
-          sh "$GITHUB_WORKSPACE/tap/.github/workflows/agent-when.sh" "$OUT/$REPO.rb"
-          echo "build: $(( $(date +%s) - s ))s"
-      - uses: actions/download-artifact@v4
-        if: inputs.repo == 'adminpilot'
-        with:
-          name: app
-          path: ${{ runner.temp }}
-      - name: Check the app before signing
-        if: inputs.repo == 'adminpilot'
-        run: |
-          ditto -x -k "$RUNNER_TEMP/app.zip" "$OUT"
-          app=$OUT/AdminPilot.app
-          plist=$app/Contents/Info.plist
-          test -f "$OUT/$REPO.rb"
-          test -x "$app/Contents/Resources/AdminPilot.zsh"
-          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = io.github.sunfmin.adminpilot
-          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = "$VERSION"
-          echo "APP=$app" >>"$GITHUB_ENV"
-      - name: Import the Developer ID identity
+      - name: Build, sign and notarize on the signer's Mac (signer.sh)
         env:
-          DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
-          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
-        run: |
-          umask 077
-          dir=$RUNNER_TEMP/signing
-          mkdir -p "$dir"
-          kc=$dir/signing.keychain-db
-          pw=$(openssl rand -hex 24)
-          printf '%s' "$DEVELOPER_ID_P12_BASE64" | base64 -d >"$dir/identity.p12"
-          security create-keychain -p "$pw" "$kc"
-          security set-keychain-settings -lut 21600 "$kc"
-          security unlock-keychain -p "$pw" "$kc"
-          security import "$dir/identity.p12" -k "$kc" -f pkcs12 -P "$DEVELOPER_ID_P12_PASSWORD" \
-            -T /usr/bin/codesign >/dev/null
-          rm -f "$dir/identity.p12"
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pw" "$kc" >/dev/null
-          eval "security list-keychains -d user -s \"\$kc\" $(security list-keychains -d user | tr '\n' ' ')"
-          security find-identity -v -p codesigning "$kc" | grep -qF "\"$IDENTITY\"" \
-            || { echo "::error::no '$IDENTITY' identity in the .p12"; exit 1; }
-          echo "KEYCHAIN=$kc" >>"$GITHUB_ENV"
-          echo "the identity is in $kc"
-      - name: Sign
-        run: |
-          : >"$RUNNER_TEMP/signed"
-          for f in "$OUT"/*; do
-            if [ -n "${APP:-}" ]; then
-              [ "$f" = "$APP" ] || continue
-            else
-              [ "$f" != "$OUT/$REPO.rb" ] || continue
-              file -b "$f" | grep -q Mach-O || continue
-            fi
-            codesign --force --sign "$IDENTITY" --keychain "$KEYCHAIN" --options runtime --timestamp "$f"
-            echo "$f" >>"$RUNNER_TEMP/signed"
-          done
-          [ -s "$RUNNER_TEMP/signed" ] || { echo "::error::the build left no Mach-O file to sign"; exit 1; }
-          cat "$RUNNER_TEMP/signed"
-      - name: Notarize
+          SIGNER_TOKEN: ${{ secrets.SIGNER_TOKEN }}
+        run: tap/.github/workflows/signer.sh sign "$REPO" "$TAG" "$ARCHS" "$SIGNER_DIR"
+      - name: Leave no signer's run waiting
+        if: failure() || cancelled()
         env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          SIGNER_TOKEN: ${{ secrets.SIGNER_TOKEN }}
+        run: '[ ! -x tap/.github/workflows/signer.sh ] || tap/.github/workflows/signer.sh stop "$SIGNER_DIR"'
+      - name: Check what came back
         run: |
-          s=$(date +%s)
-          umask 077
-          mkdir -p "$RUNNER_TEMP/notary"
-          key=$RUNNER_TEMP/notary/key.p8
-          printf '%s' "$ASC_KEY_P8_BASE64" | base64 -d >"$key"
-          chmod 600 "$key"
-          zip=$RUNNER_TEMP/notary/$REPO.zip
-          if [ -n "${APP:-}" ]; then
-            ditto -c -k --keepParent "$APP" "$zip"
-          else
-            # shellcheck disable=SC2046 # the signed files are names without spaces
-            (cd "$OUT" && zip -q "$zip" $(xargs -n1 basename <"$RUNNER_TEMP/signed"))
-          fi
-          xcrun notarytool submit "$zip" --key "$key" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" \
-            --wait --timeout 30m --output-format json >"$RUNNER_TEMP/notary.json" || true
-          rm -f "$key"
-          id=$(jq -r '.id // empty' "$RUNNER_TEMP/notary.json")
-          status=$(jq -r '.status // empty' "$RUNNER_TEMP/notary.json")
-          echo "notary: submission $id is '$status' ($(( $(date +%s) - s ))s)"
-          echo "NOTARY_STATUS=$status" >>"$GITHUB_ENV"
-          [ "$status" = Accepted ] || { cat "$RUNNER_TEMP/notary.json"; echo "::error::notarization is '$status', not Accepted"; exit 1; }
-      - name: Verify
-        run: |
-          [ "$NOTARY_STATUS" = Accepted ]
-          while read -r f; do
-            binary=$f
-            if [ -n "${APP:-}" ]; then
-              xcrun stapler staple "$f"
-              xcrun stapler validate "$f"
-              spctl --assess --type execute --verbose=4 "$f"
-              binary=$f/Contents/MacOS/AdminPilot
-            fi
-            archs=$(lipo -archs "$binary")
-            [ "$archs" = "$ARCHS" ] || { echo "::error::$f holds '$archs', not '$ARCHS'"; exit 1; }
-            codesign --verify --strict --verbose=2 "$f"
-            d=$(codesign -dv --verbose=2 "$f" 2>&1)
-            printf '%s\n' "$d" | grep -E '^(Identifier|Format|CodeDirectory|Authority|Timestamp|TeamIdentifier)'
-            printf '%s\n' "$d" | grep -qxF "Authority=$IDENTITY" || { echo "::error::$f is not signed by $IDENTITY"; exit 1; }
-            printf '%s\n' "$d" | grep -q 'flags=0x10000(runtime)' || { echo "::error::$f has no hardened runtime"; exit 1; }
-          done <"$RUNNER_TEMP/signed"
-      - name: Remove the key and the identity
-        if: always()
-        run: |
-          kc=$RUNNER_TEMP/signing/signing.keychain-db
-          [ -e "$kc" ] && security delete-keychain "$kc" 2>/dev/null || true
-          eval "security list-keychains -d user -s $(security list-keychains -d user | grep -vF "$kc" | tr '\n' ' ')"
-          rm -rf "$RUNNER_TEMP/signing" "$RUNNER_TEMP/notary"
-          [ ! -e "$kc" ] && ! security list-keychains -d user | grep -qF "$kc" && echo "the keychain and the key are gone"
+          archive=$(tap/.github/workflows/signer.sh check "$REPO" "$TAG" "$ARCHS" "$SIGNER_DIR")
+          echo "ARCHIVE=$archive" >>"$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         if: needs.fits.result == 'success'
         with:
           pattern: fit-*
           path: ${{ runner.temp }}/fit
           merge-multiple: true
-      - name: Archive the verified app
-        if: inputs.repo == 'adminpilot'
-        run: |
-          archive=$REPO-$VERSION-macos-$PLATFORM.zip
-          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/$archive"
-          echo "ARCHIVE=$archive" >>"$GITHUB_ENV"
-      - name: Retain the stapled ZIP for publication retries
-        if: inputs.repo == 'adminpilot'
-        uses: actions/upload-artifact@v4
-        with:
-          name: notarized
-          path: ${{ runner.temp }}/${{ env.ARCHIVE }}
-          if-no-files-found: error
-          retention-days: 3
       - name: Publish the stapled ZIP and prepare a Cask PR branch
         if: inputs.repo == 'adminpilot'
         working-directory: tap
@@ -269,13 +130,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release=$REPO-$TAG
+          signed=$SIGNER_DIR/signed
           url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$ARCHIVE
           cask=Casks/$REPO.rb
+          if git ls-remote --exit-code origin "refs/heads/release/$release" >/dev/null; then
+            echo "::notice::release/$release was pushed already"
+            exit 0
+          fi
+          # A published ZIP is immutable: a rerun writes the Cask of that one.
+          published=$(gh release view "$release" --json isDraft --jq '.isDraft | not' 2>/dev/null || true)
+          if [ "$published" = true ]; then
+            gh release download "$release" -p "$ARCHIVE" -D "$signed" --clobber
+          fi
           # main can advance while Apple processes the app. Publish like the
           # formula workflow and base the Cask branch on the current tap.
           git fetch --quiet origin main
           git switch -c "release/$release" origin/main
-          sh .github/workflows/cask.sh "$OUT/$REPO.rb" "$RUNNER_TEMP/$ARCHIVE" "$url" "$VERSION" "$cask" >"$RUNNER_TEMP/cask.rb"
+          sh .github/workflows/cask.sh "$signed/$REPO.rb" "$signed/$ARCHIVE" "$url" "$VERSION" "$cask" >"$RUNNER_TEMP/cask.rb"
           ruby -c "$RUNNER_TEMP/cask.rb"
           cp "$RUNNER_TEMP/cask.rb" "$cask"
           .github/workflows/readme.sh write .
@@ -283,9 +154,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$cask" README.md
           git commit -m "$REPO $VERSION"
-          gh release create "$release" --title "AdminPilot $VERSION" \
-            --notes "Universal macOS app, Developer ID signed, notarized and stapled. Requires macOS 15 or later and SAP Privileges. [Source](https://github.com/sunfmin/AdminPilot/tree/$TAG)." \
-            "$RUNNER_TEMP/$ARCHIVE"
+          if [ "$published" = false ]; then
+            gh release upload "$release" --clobber "$signed/$ARCHIVE"
+            gh release edit "$release" --draft=false
+          elif [ -z "$published" ]; then
+            gh release create "$release" --title "AdminPilot $VERSION" \
+              --notes "Universal macOS app, Developer ID signed, notarized and stapled. Requires macOS 15 or later and SAP Privileges. [Source](https://github.com/sunfmin/AdminPilot/tree/$TAG)." \
+              "$signed/$ARCHIVE"
+          fi
           git push origin "HEAD:refs/heads/release/$release"
           echo "Open a PR from [release/$release](https://github.com/$GITHUB_REPOSITORY/compare/main...release/$release?expand=1)." >>"$GITHUB_STEP_SUMMARY"
       - name: Publish the release and the formula
@@ -295,30 +171,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release=$REPO-v$VERSION
-          archive=$REPO-$VERSION-macos-$PLATFORM.tar.gz
-          # shellcheck disable=SC2046 # the signed files are paths without spaces
-          tar -czf "$RUNNER_TEMP/$archive" -C "$OUT" $(xargs -n1 basename <"$RUNNER_TEMP/signed")
-          sha=$(shasum -a 256 "$RUNNER_TEMP/$archive" | cut -d' ' -f1)
-          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$archive
+          signed=$SIGNER_DIR/signed
+          sha=$(shasum -a 256 "$signed/$ARCHIVE" | cut -d' ' -f1)
+          url=https://github.com/$GITHUB_REPOSITORY/releases/download/$release/$ARCHIVE
           formula=Formula/$REPO.rb
           filled=$RUNNER_TEMP/$REPO.rb
-          set -- "$RUNNER_TEMP/$archive"
+          set -- "$signed/$ARCHIVE"
           notes="The binary the formula \`$REPO\` installs: $PLATFORM, Developer ID signed, notarized."
           case "$REPO" in
           slimfit|docfit|truefit)
             dir="$RUNNER_TEMP/fit"
-            cp "$RUNNER_TEMP/$archive" "$dir/$archive"
-            .github/workflows/fit-formula.sh "$REPO" "$TAG" "$(git -C ../tool rev-parse HEAD)" "$dir" "$OUT/$REPO.rb" >"$RUNNER_TEMP/platforms.rb"
+            cp "$signed/$ARCHIVE" "$dir/$ARCHIVE"
+            .github/workflows/fit-formula.sh "$REPO" "$TAG" "$(cat "$signed/SOURCE")" "$dir" "$signed/$REPO.rb" >"$RUNNER_TEMP/platforms.rb"
             set -- "$@" "$dir/$REPO-$VERSION-linux-arm64.tar.gz" "$dir/$REPO-$VERSION-linux-x86_64.tar.gz" "$dir/$REPO-$VERSION-windows-x86_64.zip" "$dir/SHA256SUMS" "$dir/SOURCE.txt"
             notes="Install with \`brew install sunfmin/tap/$REPO\` on macOS (signed and notarized) and Linux, or download the Windows x64 ZIP. Verify the archive against SHA256SUMS."
             ;;
-          *) .github/workflows/linux.sh "$REPO" "$TAG" "$OUT/$REPO.rb" >"$RUNNER_TEMP/platforms.rb" ;;
+          *) .github/workflows/linux.sh "$REPO" "$TAG" "$signed/$REPO.rb" >"$RUNNER_TEMP/platforms.rb" ;;
           esac
           sed -e "s|@URL@|$url|" -e "s|@SHA256@|$sha|" "$RUNNER_TEMP/platforms.rb" >"$filled"
           cp "$filled" "$formula"
           ! grep -n '@URL@\|@SHA256@\|@LINUX_\|@FIT_' "$formula" || { echo "::error::$formula still holds a placeholder"; exit 1; }
           { grep -qF "\"$sha\"" "$formula" && grep -qF "\"$url\"" "$formula"; } \
-            || { echo "::error::$OUT/$REPO.rb has no url \"@URL@\" and sha256 \"@SHA256@\""; exit 1; }
+            || { echo "::error::$signed/$REPO.rb has no url \"@URL@\" and sha256 \"@SHA256@\""; exit 1; }
           ruby -c "$formula" >/dev/null
           if gh release view "$release" >/dev/null 2>&1; then
             gh release upload "$release" --clobber "$@"

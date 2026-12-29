@@ -9,26 +9,28 @@ In the daytime, only release a tool at the owner's request:
 - a command-line tool without one: its own `packaging/release.sh`;
 - AdminPilot, an app: dispatch `release.yml` as below.
 
-`release.yml` is the one place in sunfmin's tools that signs a release: the
-Developer ID identity and the App Store Connect key are secrets of this repo
-only (a personal account has no account-wide secrets). A tool repo builds; this
-workflow signs, notarizes and publishes. First used by slimfit (sunfmin/slimfit
-ADR 0013), after sunfmin/mytokens ADR-0017.
+`release.yml` is the one entry to a release of sunfmin's tools. It publishes,
+and has the private repository `sunfmin/tap-signer` build, sign and notarize on
+the owner's own Mac. The Developer ID identity and the App Store Connect key are
+secrets of that repository only. This one is public, so it never gets a
+self-hosted runner: a stranger's pull request could run code on it.
 
 ## AdminPilot
 
 For a published source tag matching the app's version, run
 `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=adminpilot -f tag=vX.Y.Z`.
 Add `-f app_check=true` for a build check without signing or publishing.
-The app job tests and builds a universal AdminPilot.app and adminpilot.rb on a
-read-only runner. Only the release job uses the signing credentials. It signs
-the bundle, submits a ZIP, requires Accepted, staples and validates the ticket,
-and checks Gatekeeper. The tap release holds a new ZIP with the ticket inside.
+The signer builds and tests AdminPilot.app, signs and notarizes it, staples the
+ticket and checks Gatekeeper. Its artifact holds
+`adminpilot-X.Y.Z-macos-universal.zip` with the app, and `adminpilot.rb`, in
+place of a tool's archive and formula. `signer.sh check` looks for the ticket
+inside.
 
 The workflow pushes `release/adminpilot-vX.Y.Z` with the final ZIP's SHA-256
 in the Cask. The Cask check runs on pull requests that change
 `Casks/adminpilot.rb`. It installs the Cask, verifies the downloaded app and
-apsudo, then uninstalls both. Existing release assets stay immutable.
+apsudo, then uninstalls both. Existing release assets stay immutable:
+a run again after the ZIP was published writes the Cask of that ZIP.
 
 ## The command-line tool contract
 
@@ -48,30 +50,33 @@ apsudo, then uninstalls both. Existing release assets stay immutable.
 
    It signs nothing and needs no secret. The release script and the gate's dry
    run use the same `build`, so the gate checks the build that is released.
-2. **This tap signs and publishes.** `release.yml`, run by `workflow_dispatch`
-   with inputs `repo`, `tag` and `archs` (`x86_64 arm64`, the default, or
-   `arm64`; its run is named `<repo> <tag>`), on a GitHub-hosted macOS runner;
-   what differs by `archs` is in `arch.sh`, tested by `arch_test.sh` on every
-   change here:
-   - checks out `sunfmin/<repo>` at `refs/tags/<tag>` (public: no token) and
-     runs its `packaging/release.sh build`; for `arm64`, refuses a formula
-     without `depends_on arch: :arm64`;
-   - imports `DEVELOPER_ID_P12_BASE64` / `DEVELOPER_ID_P12_PASSWORD` into a
-     keychain of its own under `RUNNER_TEMP`;
-   - signs every Mach-O file the build left: `codesign --sign "Developer ID
-     Application: FENGMIN SUN (HL27PWAKDF)" --options runtime --timestamp`;
-   - notarizes them: `xcrun notarytool submit <zip> --wait` with `ASC_KEY_ID` /
-     `ASC_ISSUER_ID` / `ASC_KEY_P8_BASE64`, the `.p8` written mode 600 under
-     `RUNNER_TEMP`;
-   - verifies: `lipo -archs` is `archs`, `codesign --verify --strict`
-     passes, `codesign -dv` shows the Developer ID authority and
-     `flags=0x10000(runtime)`, and the notary status is `Accepted`;
-   - removes the keychain and the key in an `if: always()` step;
-   - packages `<repo>-<X.Y.Z>-macos-universal.tar.gz` (for `arm64`,
-     `<repo>-<X.Y.Z>-macos-arm64.tar.gz`), creates (or clobbers the
-     asset of) the release `<repo>-v<X.Y.Z>`, fills in the formula's url and
-     sha256, and commits `Formula/<repo>.rb`, all with this repo's own
-     `GITHUB_TOKEN`.
+2. **The signer builds and signs, this tap publishes.** `release.yml`, run by
+   `workflow_dispatch` with inputs `repo`, `tag` and `archs` (`x86_64 arm64`,
+   the default, or `arm64`; its run is named `<repo> <tag>`), on a
+   GitHub-hosted Linux runner. What differs by `archs` is in `arch.sh`. It
+   - has `signer.sh sign` dispatch `sign.yml` in `sunfmin/tap-signer` with the
+     same three inputs, wait for its run and download its artifact `signed`:
+     `<repo>-<X.Y.Z>-macos-universal.tar.gz` (for `arm64`,
+     `<repo>-<X.Y.Z>-macos-arm64.tar.gz`) with the signed Mach-O files at its
+     root, `<repo>.rb` as the build left it, and `SOURCE`, the full commit
+     that was built. How it builds, signs, notarizes and verifies is in that
+     repository's README;
+   - gives up on a run no machine takes in 40 minutes, and on any run after 50,
+     and says which with the run's link. `signer.sh stop` then cancels a run
+     that never started;
+   - has `signer.sh check` refuse another name, another commit than the tag's
+     now, a formula without its placeholders (for `arm64`, without
+     `depends_on arch: :arm64`), other architectures, and a file whose
+     signature is not by our team, not over its contents or without the
+     hardened runtime (`macho.rb`). Linux cannot tell that Apple issued the
+     certificate and has not revoked it, nor that the file is notarized: the
+     signer's `codesign` and `notarytool` do;
+   - creates (or clobbers the assets of) the release `<repo>-v<X.Y.Z>`, fills
+     in the formula's url and sha256, and commits `Formula/<repo>.rb`, all with
+     this repo's own `GITHUB_TOKEN`.
+
+   A failed run can be run again (`gh run rerun`), before or after its asset was
+   published: it has the tag signed anew and replaces the asset.
 3. **`sendoff` tags and dispatches.** It runs
    `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<tag>`,
    with `-f archs=arm64` for an arm64-only tool. What it does before and after,
@@ -89,7 +94,22 @@ Give the tool a `packaging/release.sh build` as above and a `sendoff.toml`
 
 The Developer ID Application certificate expires 2027-02-01. Export the new one
 with its private key as a `.p12` and replace `DEVELOPER_ID_P12_BASE64` and
-`DEVELOPER_ID_P12_PASSWORD` here; nothing else changes.
+`DEVELOPER_ID_P12_PASSWORD` in `sunfmin/tap-signer`; nothing changes here unless
+the team does (`TEAM` in `macho.rb`).
+
+## The signer's token
+
+The tap reaches the signer with the secret `SIGNER_TOKEN`. It can start, read
+and cancel runs of `sunfmin/tap-signer`, no more: whoever held it could only
+have a public tag signed. GitHub ends a fine-grained token on the day chosen
+when it is made, and a release then fails saying so. To make or renew it:
+
+1. As sunfmin, open <https://github.com/settings/personal-access-tokens/new>:
+   resource owner `sunfmin`, only the repository `sunfmin/tap-signer`,
+   repository permission Actions read and write, nothing else (GitHub adds
+   Metadata read by itself).
+2. `gh secret set SIGNER_TOKEN -R sunfmin/homebrew-tap`, and paste it when asked.
+3. Run the failed release again, then revoke the old token.
 
 ## The README's table
 
@@ -123,7 +143,9 @@ Tide formulas can also declare Linux arm64 and x86_64 URLs under the
 tool's own tagged GitHub release. The signed macOS archive still comes
 from the tap. `linux.sh` fills `@LINUX_ARM64_SHA256@` and
 `@LINUX_X86_64_SHA256@` only after both downloads match the release's
-`SHA256SUMS`. Formulas without these placeholders pass through unchanged.
+`SHA256SUMS`, and waits up to 40 minutes for them: the tool's own build can
+wait long for a runner. Formulas without these placeholders pass through
+unchanged.
 The AtomGit mirror rewrites both origins and checks each archive against
 its own hash.
 
@@ -131,8 +153,8 @@ its own hash.
 
 For these three tools, `release.yml` also calls `fit.yml` at the tool's
 tag. Read-only jobs test and package the CLI on Linux x86_64, Linux
-arm64 and Windows x64. The signing job downloads the three archives
-and checks each recorded source commit against its own checkout.
+arm64 and Windows x64. The release job downloads the three archives
+and checks each recorded source commit against the signer's `SOURCE`.
 `fit-formula.sh` fills the two Linux hashes in the formula and writes
 `SOURCE.txt` and `SHA256SUMS` for the tap release. Each archive contains
 one executable at its root. Scoop uses the Windows ZIP and checksums.
