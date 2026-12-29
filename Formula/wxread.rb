@@ -2,9 +2,9 @@
 class Wxread < Formula
   desc "Reads WeChat for Mac 4.x data directly, for an agent"
   homepage "https://github.com/sunfmin/wxread"
-  url "https://github.com/sunfmin/homebrew-tap/releases/download/wxread-v0.1.72/wxread-0.1.72-macos-universal.tar.gz"
-  sha256 "7ebcc090e7f24132536ac4c8ec3922ca12e15684b2ec41394afaefba36f6e3ad"
-  version "0.1.72"
+  url "https://github.com/sunfmin/homebrew-tap/releases/download/wxread-v0.1.73/wxread-0.1.73-macos-universal.tar.gz"
+  sha256 "13e8ee932a40d2661af982cd517ef9d1334cd4058d0dbac261cb1ab5525e93e7"
+  version "0.1.73"
   license "Apache-2.0"
 
   depends_on :macos
