@@ -1,8 +1,13 @@
 # The tap's release workflow
 
-Only release a tool at the owner's request. Whoever the owner asks dispatches
-`release.yml` in `sunfmin/homebrew-tap`. For a command-line tool, use its own
-`packaging/release.sh`.
+Each night `sendoff nightly run` releases every command-line tool that has new
+commits and tracks a `sendoff.toml`; `sendoff nightly --help` says when and how.
+In the daytime, only release a tool at the owner's request:
+
+- a tool with a `sendoff.toml`: `sendoff plan`, then `sendoff run`
+  (`sendoff --help`);
+- a command-line tool without one: its own `packaging/release.sh`;
+- AdminPilot, an app: dispatch `release.yml` as below.
 
 `release.yml` is the one place in sunfmin's tools that signs a release: the
 Developer ID identity and the App Store Connect key are secrets of this repo
@@ -38,7 +43,8 @@ apsudo, then uninstalls both. Existing release assets stay immutable.
    A tool no Mac can build for Intel (tide-cli: moon's runtime ships for arm64
    only) is **arm64-only**: it builds `aarch64-apple-darwin` alone, its
    binaries hold `arm64`, and its formula carries `depends_on arch: :arm64`.
-   Its release script passes `archs=arm64`. The default is universal.
+   Its release is dispatched with `archs=arm64`, which `sendoff` takes from
+   `archs` in the tool's `sendoff.toml`. The default is universal.
 
    It signs nothing and needs no secret. The release script and the gate's dry
    run use the same `build`, so the gate checks the build that is released.
@@ -66,24 +72,18 @@ apsudo, then uninstalls both. Existing release assets stay immutable.
      asset of) the release `<repo>-v<X.Y.Z>`, fills in the formula's url and
      sha256, and commits `Formula/<repo>.rb`, all with this repo's own
      `GITHUB_TOKEN`.
-3. **Dispatch from the tool repo.** Run the tool's release command, for
-   example `packaging/release.sh cut <vX.Y.Z>`.
-   - The script builds once on the host and pushes the tag to origin only if
-     the build passes.
-   - It runs `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<tag>`
-     with `-f archs=arm64` for an arm64-only tool.
-   - It waits with a timeout for the newest run named `<repo> <tag>`, ignoring
-     runs that existed before dispatch. On failure it exits with an error and prints
-     `gh run view <id> -R sunfmin/homebrew-tap --log-failed`.
-
-   A release that succeeds keeps its tag on origin. One that fails takes away
-   the tag it pushed, unless its run may still publish that version.
+3. **`sendoff` tags and dispatches.** It runs
+   `gh workflow run release.yml -R sunfmin/homebrew-tap -f repo=<repo> -f tag=<tag>`,
+   with `-f archs=arm64` for an arm64-only tool. What it does before and after,
+   and when it takes a failed release's tag away, is in `sendoff run --help`.
+   A tool without a `sendoff.toml` that is signed here dispatches the workflow
+   from its own `packaging/release.sh`.
    The host needs no signing secrets or tap token.
 
 ## Adding a tool
 
-Give the tool a `packaging/release.sh build` as above and a release command
-that dispatches this workflow. The first run replaces `Formula/<repo>.rb`.
+Give the tool a `packaging/release.sh build` as above and a `sendoff.toml`
+(`sendoff help repository`). The first run replaces `Formula/<repo>.rb`.
 
 ## When the certificate is renewed
 
