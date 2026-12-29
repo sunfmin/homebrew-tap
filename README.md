@@ -57,7 +57,7 @@ brew install md2json
 | [`roadtest`](Formula/roadtest.rb) | Tests installed Mac and iPhone apps on real devices before a release |  |
 | [`rolesmith`](Formula/rolesmith.rb) | Installs roles from git libraries into any coding agent and keeps them current |  |
 | [`rollcall`](Formula/rollcall.rb) | Shows which of a project's checks ran, where, and which did not |  |
-| [`sendoff`](Formula/sendoff.rb) | Releases command-line tools through a Homebrew tap, in order, once asked |  |
+| [`sendoff`](Formula/sendoff.rb) | Releases command-line tools through a Homebrew tap, when asked or every night |  |
 | [`sesame`](Formula/sesame.rb) | Signs in to SaaS APIs over OAuth and calls their REST endpoints |  |
 | [`simhangar`](Formula/simhangar.rb) | A pool of trimmed iOS simulators, each lease with only the services it needs |  |
 | [`slimfit`](Formula/slimfit.rb) | Keeps a codebase small and its tests few, fast and strong |  |
