@@ -3,22 +3,23 @@ class MattpocockCli < Formula
   # agent-when: Use when asked to grill a plan, turn it into a spec or tickets, do TDD, diagnose a bug, or when Matt Pocock is named.
   desc "Runs Matt Pocock's skills as steps: design-tree grilling, tickets, reviews"
   homepage "https://github.com/sunfmin/mattpocock-cli"
-  version "0.1.15"
+  version "0.1.16"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/mattpocock-cli-v0.1.15/mattpocock-cli-0.1.15-macos-arm64.tar.gz"
-    sha256 "11fe65a9aa4d638326e4bcc19513695835c6f3a8d97f88829b1ecfd341658534"
+    depends_on macos: :sonoma
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/mattpocock-cli-v0.1.16/mattpocock-cli-0.1.16-macos-arm64.tar.gz"
+    sha256 "1892bbfd3064ef3023b02cbc49fabe5c9edc93c377144e23d20d460b6c6132a4"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.15/mattpocock-cli-0.1.15-linux-arm64.tar.gz"
-      sha256 "2a92101763cdc2f5b5b1b4ba5c14235e2bff8dd4a7ed00e530702a4e14e4ec14"
+      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.16/mattpocock-cli-0.1.16-linux-arm64.tar.gz"
+      sha256 "11810d98ac56b36f7b645fa9bb2ef2d78e07a26271a533c1950022333e4d03af"
     end
     on_intel do
-      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.15/mattpocock-cli-0.1.15-linux-x86_64.tar.gz"
-      sha256 "800f677aeb94d2c26197ab6eda7112f1a9f3d3aaccc2fff29db1b32eceb71f33"
+      url "https://github.com/sunfmin/mattpocock-cli/releases/download/v0.1.16/mattpocock-cli-0.1.16-linux-x86_64.tar.gz"
+      sha256 "0079c5f8602538b5b55860d230e1efc671dc8a70d4f65251744a47bc4946f94f"
     end
   end
 
