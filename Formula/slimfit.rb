@@ -3,21 +3,21 @@ class Slimfit < Formula
   # agent-when: Use when keeping code small or tests few and fast, speeding up a slow gate, or when `slimfit check` fails.
   desc "Keeps a codebase small and its tests few, fast and strong"
   homepage "https://github.com/sunfmin/slimfit"
-  version "0.1.266"
+  version "0.1.267"
 
   on_macos do
-    url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.266/slimfit-0.1.266-macos-universal.tar.gz"
-    sha256 "02d59d96ab7c7b6bc7e1f15cc0df8b60482be6b1287a3a90a53f739f364ab0f0"
+    url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.267/slimfit-0.1.267-macos-universal.tar.gz"
+    sha256 "7102edd5e86aeb381cabe147fa574e373dd7a9a4d483cc4cfe0de0857268ab33"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.266/slimfit-0.1.266-linux-arm64.tar.gz"
-      sha256 "7be4513ce1180d7b14858687f3db3a0715ac3e39c7ee95219923e2630ac5818f"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.267/slimfit-0.1.267-linux-arm64.tar.gz"
+      sha256 "87c75d611a90b0b0d6ec5f31319d298ef720446ce47b98045ec13cd6ab37bfa2"
     end
     on_intel do
-      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.266/slimfit-0.1.266-linux-x86_64.tar.gz"
-      sha256 "0b1678fc6f3f6becb3cdb2790542ed078b21fa47cdb8c20e9d2c77119a4edfaa"
+      url "https://github.com/sunfmin/homebrew-tap/releases/download/slimfit-v0.1.267/slimfit-0.1.267-linux-x86_64.tar.gz"
+      sha256 "ce548813f928d6f2a27a2e6fbf7ce94ea40db74b53a386df68b634af0c4f03c1"
     end
   end
 
